@@ -1,0 +1,25 @@
+# Python & virtual environments
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Secrets & local configuration
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+*.pem
+*.key
+
+# Local caches, smoke outputs & OS artifacts
+.DS_Store
+outputs/
+*.log
+.coverage
+htmlcov/

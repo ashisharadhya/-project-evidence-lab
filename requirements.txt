@@ -1,0 +1,9 @@
+# Milestone 1 active dependencies (ingestion, schemas, AST evidence extraction, tests)
+pydantic>=2.7,<3.0
+httpx>=0.27,<1.0
+pytest>=8.0,<10.0
+
+# Milestone 2-3 dependencies (to be installed in Milestone 2+)
+# google-genai>=1.0
+# scikit-learn>=1.5
+# streamlit>=1.40
