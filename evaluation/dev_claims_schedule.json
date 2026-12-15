@@ -1,0 +1,73 @@
+{
+  "dataset_role": "development_only",
+  "repository": "dbader/schedule",
+  "repo_url": "https://github.com/dbader/schedule",
+  "commit_sha": "82a43db1b938d8fdf60103bd41f329e06c8d3651",
+  "license_spdx": "MIT",
+  "notes": "Verified directly against dbader/schedule source at commit 82a43db1b938d8fdf60103bd41f329e06c8d3651. Held-out repositories remain excluded.",
+  "claims": [
+    {
+      "claim_id": "C1",
+      "claim": "Scheduler.run_pending executes jobs whose should_run property indicates that they are due.",
+      "expected_classification": "supported",
+      "verification_basis": "schedule/__init__.py (Scheduler.run_pending iterates over jobs where job.should_run is truthy and calls self._run_job(job)).",
+      "challenge_type": "direct_implementation"
+    },
+    {
+      "claim_id": "C2",
+      "claim": "Scheduler.run_pending automatically executes every missed scheduled occurrence.",
+      "expected_classification": "contradicted",
+      "verification_basis": "schedule/__init__.py (Scheduler.run_pending docstring explicitly states it is intended behavior that run_pending() does not run missed jobs).",
+      "challenge_type": "direct_contradiction"
+    },
+    {
+      "claim_id": "C3",
+      "claim": "The module-level clear function delegates to the default scheduler instance.",
+      "expected_classification": "supported",
+      "verification_basis": "schedule/__init__.py (def clear calls default_scheduler.clear(tag)).",
+      "challenge_type": "direct_implementation"
+    },
+    {
+      "claim_id": "C4",
+      "claim": "The repository proves that the scheduler can execute one million jobs per second.",
+      "expected_classification": "insufficient_evidence",
+      "verification_basis": "No throughput benchmark or runtime measurement establishing 1,000,000 jobs/sec exists in the repository.",
+      "challenge_type": "unsubstantiated_performance_claim"
+    },
+    {
+      "claim_id": "C5",
+      "claim": "Pytest is listed as a development dependency.",
+      "expected_classification": "supported",
+      "verification_basis": "requirements-dev.txt explicitly lists pytest (alongside pytest-cov and pytest-flake8).",
+      "challenge_type": "dev_dependency_manifest"
+    },
+    {
+      "claim_id": "C6",
+      "claim": "Because Pytest appears in the development requirements, the complete test suite has passed.",
+      "expected_classification": "insufficient_evidence",
+      "verification_basis": "requirements-dev.txt declares pytest as a dev dependency and test_schedule.py defines tests, but static repository inspection contains no test execution results.",
+      "challenge_type": "static_vs_runtime_conflation"
+    },
+    {
+      "claim_id": "C7",
+      "claim": "The library provides a decorator that attaches a periodic job to a function.",
+      "expected_classification": "supported",
+      "verification_basis": "schedule/__init__.py defines repeat(job, *args, **kwargs) returning a decorator that schedules decorated_function via job.do(...).",
+      "challenge_type": "semantic_vocabulary_mismatch"
+    },
+    {
+      "claim_id": "C8",
+      "claim": "Timezone-aware scheduling via Job.at imports pytz on demand while declaring pytz as an optional dependency rather than a core runtime requirement.",
+      "expected_classification": "supported",
+      "verification_basis": "pyproject.toml sets dependencies=[] with [project.optional-dependencies] timezone=['pytz'], and schedule/__init__.py Job.at performs 'import pytz' only when tz is not None.",
+      "challenge_type": "multi_file_evidence"
+    },
+    {
+      "claim_id": "C9",
+      "claim": "Schedule includes a built-in background daemon thread runner out of the box so callers do not need to manage threading.",
+      "expected_classification": "contradicted",
+      "verification_basis": "docs/background-execution.rst explicitly states 'Out of the box it is not possible to run the schedule in the background' and shows user-managed threading.Thread code.",
+      "challenge_type": "documentation_contradiction"
+    }
+  ]
+}

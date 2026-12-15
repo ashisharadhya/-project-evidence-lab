@@ -1,0 +1,122 @@
+{
+  "dataset_role": "held_out_evaluation_only",
+  "notes": "Frozen held-out benchmark claims verified directly against pinned commits. No prompt or retrieval tuning was performed on these repositories.",
+  "repositories": [
+    {
+      "repository": "theskumar/python-dotenv",
+      "repo_url": "https://github.com/theskumar/python-dotenv",
+      "commit_sha": "4fbc6ff07215367ece731006855e732d1405992c",
+      "license_spdx": "BSD-3-Clause",
+      "snapshot_path": "outputs/heldout_dotenv.json",
+      "project_title": "python-dotenv",
+      "project_description": "Read key-value pairs from a .env file and set them as environment variables."
+    },
+    {
+      "repository": "nanotaboada/python-samples-fastapi-restful",
+      "repo_url": "https://github.com/nanotaboada/python-samples-fastapi-restful",
+      "commit_sha": "9cd33172d9238ad945cd0f7eda8bde30fb6c8666",
+      "license_spdx": "MIT",
+      "snapshot_path": "outputs/heldout_fastapi.json",
+      "project_title": "python-samples-fastapi-restful",
+      "project_description": "RESTful API proof of concept built with Python, FastAPI, SQLAlchemy, and Alembic."
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "H_DOT_1",
+      "repository": "theskumar/python-dotenv",
+      "claim": "load_dotenv accepts an override flag and defaults override to False and interpolate to True.",
+      "expected_classification": "supported",
+      "expected_evidence_ids": ["E159"],
+      "verification_basis": "src/dotenv/main.py:431-479 defines load_dotenv(..., override: bool = False, interpolate: bool = True, ...)."
+    },
+    {
+      "claim_id": "H_DOT_2",
+      "repository": "theskumar/python-dotenv",
+      "claim": "The CLI unset command calls unset_key and explicitly states it does not follow symlinks.",
+      "expected_classification": "supported",
+      "expected_evidence_ids": ["E135"],
+      "verification_basis": "src/dotenv/cli.py:157-177 defines unset calling unset_key(file, key, quote) with docstring noting it does not follow symlinks."
+    },
+    {
+      "claim_id": "H_DOT_3",
+      "repository": "theskumar/python-dotenv",
+      "claim": "resolve_variables always ignores os.environ when override is False.",
+      "expected_classification": "contradicted",
+      "expected_evidence_ids": ["E156"],
+      "verification_basis": "src/dotenv/main.py:333-355 else branch (when override is False) executes env.update(new_values); env.update(os.environ)."
+    },
+    {
+      "claim_id": "H_DOT_4",
+      "repository": "theskumar/python-dotenv",
+      "claim": "python-dotenv requires click as a mandatory core runtime dependency in pyproject.toml.",
+      "expected_classification": "contradicted",
+      "expected_evidence_ids": ["E118"],
+      "verification_basis": "pyproject.toml:1-50 declares click>=5.0 under [project.optional-dependencies] cli, not mandatory core dependencies."
+    },
+    {
+      "claim_id": "H_DOT_5",
+      "repository": "theskumar/python-dotenv",
+      "claim": "The repository includes benchmark measurements proving python-dotenv parses 100,000 .env files per second.",
+      "expected_classification": "insufficient_evidence",
+      "expected_evidence_ids": [],
+      "verification_basis": "No parsing throughput benchmark exists in the repository."
+    },
+    {
+      "claim_id": "H_DOT_6",
+      "repository": "theskumar/python-dotenv",
+      "claim": "Because pytest is listed in requirements.txt, the full test suite passed on Python 3.14.",
+      "expected_classification": "insufficient_evidence",
+      "expected_evidence_ids": ["E122"],
+      "verification_basis": "requirements.txt lists pytest statically, which does not establish test execution or pass status."
+    },
+    {
+      "claim_id": "H_FA_1",
+      "repository": "nanotaboada/python-samples-fastapi-restful",
+      "claim": "get_database_url reads DATABASE_URL first and falls back to a sqlite+aiosqlite URL using STORAGE_PATH.",
+      "expected_classification": "supported",
+      "expected_evidence_ids": ["E169"],
+      "verification_basis": "databases/player_database.py:23-33 checks os.getenv('DATABASE_URL') and falls back to f'sqlite+aiosqlite:///{storage_path}'."
+    },
+    {
+      "claim_id": "H_FA_2",
+      "repository": "nanotaboada/python-samples-fastapi-restful",
+      "claim": "The GET /health endpoint returns a JSON dictionary containing status='ok'.",
+      "expected_classification": "supported",
+      "expected_evidence_ids": ["E258"],
+      "verification_basis": "routes/health_route.py:13-19 defines @api_router.get('/health') returning {'status': 'ok'}."
+    },
+    {
+      "claim_id": "H_FA_3",
+      "repository": "nanotaboada/python-samples-fastapi-restful",
+      "claim": "The FastAPI sample declares no database or ORM dependencies in pyproject.toml and uses synchronous sqlite3 only.",
+      "expected_classification": "contradicted",
+      "expected_evidence_ids": ["E255", "E169"],
+      "verification_basis": "pyproject.toml:1-50 declares SQLAlchemy, aiosqlite, alembic, and asyncpg; databases/player_database.py uses sqlite+aiosqlite."
+    },
+    {
+      "claim_id": "H_FA_4",
+      "repository": "nanotaboada/python-samples-fastapi-restful",
+      "claim": "create_async raises an unhandled SQLAlchemyError without rolling back the async session on failure.",
+      "expected_classification": "contradicted",
+      "expected_evidence_ids": ["E273"],
+      "verification_basis": "services/player_service.py:34-58 catches SQLAlchemyError, logs it, calls await async_session.rollback(), and returns None."
+    },
+    {
+      "claim_id": "H_FA_5",
+      "repository": "nanotaboada/python-samples-fastapi-restful",
+      "claim": "Load tests in the repository demonstrate that the API sustains 5,000 requests per second under gunicorn.",
+      "expected_classification": "insufficient_evidence",
+      "expected_evidence_ids": [],
+      "verification_basis": "No load-testing results establishing 5,000 req/s exist in the repository."
+    },
+    {
+      "claim_id": "H_FA_6",
+      "repository": "nanotaboada/python-samples-fastapi-restful",
+      "claim": "Because pytest is declared in pyproject.toml dependency-groups, all integration tests have passed against PostgreSQL.",
+      "expected_classification": "insufficient_evidence",
+      "expected_evidence_ids": ["E255"],
+      "verification_basis": "pyproject.toml declares pytest under dependency-groups, which is static metadata and not execution evidence."
+    }
+  ]
+}

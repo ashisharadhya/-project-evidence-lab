@@ -38,10 +38,11 @@ def run_ingestion_smoke_test(
     out_path: Path,
     limits: IngestionLimits | None = None,
     include_tests: bool = False,
+    commit_sha: str | None = None,
 ) -> IngestionSummary:
-    """Ingest a public GitHub repository, extract evidence, and export JSON results."""
+    """Ingest a public GitHub repository (optionally at a pinned commit SHA), extract evidence, and export JSON results."""
     active_limits = limits or IngestionLimits()
-    fetched = fetch_github_repository(repo_url=repo_url, limits=active_limits)
+    fetched = fetch_github_repository(repo_url=repo_url, limits=active_limits, commit_sha=commit_sha)
 
     inventory, evidence_chunks = extract_evidence(
         repo_full_name=fetched.reference.full_name,
@@ -59,6 +60,8 @@ def run_ingestion_smoke_test(
     test_results = _run_pytest_summary(Path(__file__).resolve().parent) if include_tests else None
 
     summary = IngestionSummary(
+        snapshot_id=inventory.snapshot_id,
+        evidence_index_id=inventory.evidence_index_id,
         repository_name=fetched.reference.full_name,
         repo_url=fetched.reference.canonical_url,
         commit_sha=fetched.commit_sha,
@@ -96,13 +99,20 @@ def main() -> None:
         help="Output JSON file path (default: outputs/smoke_test_result.json)",
     )
     parser.add_argument(
+        "--commit",
+        default=None,
+        help="Optional 40-char pinned commit SHA to ingest instead of default branch HEAD.",
+    )
+    parser.add_argument(
         "--with-tests",
         action="store_true",
         help="Run pytest and embed actual test results in the exported JSON.",
     )
     args = parser.parse_args()
 
-    summary = run_ingestion_smoke_test(args.repo_url, Path(args.out), include_tests=args.with_tests)
+    summary = run_ingestion_smoke_test(
+        args.repo_url, Path(args.out), include_tests=args.with_tests, commit_sha=args.commit
+    )
     print(
         json.dumps(
             {

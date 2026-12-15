@@ -616,8 +616,9 @@ def fetch_github_repository(
     limits: Optional[IngestionLimits] = None,
     github_token: Optional[str] = None,
     transport: Optional[httpx.BaseTransport] = None,
+    commit_sha: Optional[str] = None,
 ) -> FetchedRepository:
-    """Resolve a public GitHub repository's default branch + commit SHA and ingest its archive."""
+    """Resolve a public GitHub repository's default branch + commit SHA (or validate a pinned SHA) and ingest its archive."""
     started = time.perf_counter()
     active_limits = limits or IngestionLimits()
     token = github_token if github_token is not None else os.environ.get("GITHUB_TOKEN")
@@ -646,8 +647,14 @@ def fetch_github_repository(
         license_info = meta_json.get("license") or {}
         license_spdx = license_info.get("spdx_id") if isinstance(license_info, dict) else None
 
-        # 2. Resolve exact commit SHA for the default branch
-        commit_url = f"https://api.github.com/repos/{ref.owner}/{ref.repo}/commits/{default_branch}"
+        # 2. Resolve exact commit SHA for the default branch (or verify caller-pinned commit SHA)
+        target_ref = default_branch
+        if commit_sha is not None:
+            cleaned_sha = commit_sha.strip()
+            if not re.match(r"^[0-9a-fA-F]{40}$", cleaned_sha):
+                raise IngestionError(f"Pinned commit_sha must be a 40-char hex SHA; got {commit_sha!r}")
+            target_ref = cleaned_sha
+        commit_url = f"https://api.github.com/repos/{ref.owner}/{ref.repo}/commits/{target_ref}"
         c_status, c_headers, c_body = _request_with_validated_redirects(
             client, commit_url, APPROVED_API_HOSTS, active_limits, token, audit_log
         )

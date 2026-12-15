@@ -1,0 +1,3 @@
+{
+  "Q1": "Scheduler.run_pending filters self.jobs using job.should_run, sorts the runnable jobs, and executes each via _run_job without replaying missed intervals."
+}

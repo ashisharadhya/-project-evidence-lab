@@ -261,7 +261,9 @@ def test_ast_extraction_imports_symbols_and_line_accuracy() -> None:
     )
 
     assert inventory.files_analysed == 3
-    assert inventory.discovered_dependencies == ["pydantic", "httpx"]
+    assert inventory.runtime_dependencies == ["pydantic", "httpx"]
+    assert inventory.dev_dependencies == []
+    assert inventory.snapshot_id != ""
     app_entry = next(f for f in inventory.analysed_files if f.file_path == "app.py")
     assert app_entry.parse_status == "ast_ok"
     assert any(imp.module == "hashlib" for imp in app_entry.imports)
@@ -270,6 +272,7 @@ def test_ast_extraction_imports_symbols_and_line_accuracy() -> None:
 
     # Verify exact line-range fidelity for every single extracted chunk
     for chunk in chunks:
+        assert chunk.snapshot_id == inventory.snapshot_id
         source_lines = files[chunk.file_path].splitlines()
         expected_slice = "\n".join(source_lines[chunk.start_line - 1 : chunk.end_line])
         assert chunk.content == expected_slice
@@ -280,6 +283,43 @@ def test_ast_extraction_imports_symbols_and_line_accuracy() -> None:
     fn_chunk = next(c for c in chunks if c.evidence_type == EvidenceType.PYTHON_FUNCTION)
     assert fn_chunk.symbols == ["compute_hash"]
     assert fn_chunk.imports == ["hashlib"]
+
+
+def test_dependency_roles_crlf_chunk_split_and_secret_redaction() -> None:
+    from core.evidence import sanitize_text_for_model
+
+    long_fn_lines = ["def big_fn():"] + [f"    x_{i} = {i}" for i in range(95)] + ["    return x_0"]
+    crlf_py = "\r\n".join(long_fn_lines) + "\r\n"
+    pyproject = '[project]\nname="x"\ndependencies=["httpx>=0.27"]\n[project.optional-dependencies]\ntimezone=["pytz"]\ndev=["pytest"]\n'
+    req_dev = "pytest\nblack\n"
+
+    inventory, chunks = extract_evidence(
+        repo_full_name="owner/demo",
+        repo_url="https://github.com/owner/demo",
+        default_branch="main",
+        commit_sha=TEST_SHA,
+        license_spdx="MIT",
+        files={"big.py": crlf_py, "pyproject.toml": pyproject, "requirements-dev.txt": req_dev},
+        files_discovered=3,
+        skipped_files=[],
+    )
+    assert inventory.runtime_dependencies == ["httpx"]
+    assert inventory.optional_dependencies == ["pytz"]
+    assert inventory.dev_dependencies == ["pytest", "black"]
+
+    big_chunks = [c for c in chunks if c.file_path == "big.py"]
+    assert len(big_chunks) == 2
+    assert all((c.end_line - c.start_line + 1) <= 60 for c in big_chunks)
+    assert big_chunks[0].content.startswith("def big_fn():")
+
+    # Secret redaction at model-input boundary without exposing raw credential
+    leaky = 'API_KEY = "AIzaSyDummySecretTokenValue1234567890"\nNEW_KEY = "AQ.DummySecretTokenValue1234567890abcdefghij"\nGITHUB = "ghp_1234567890abcdefghij1234567890"\n'
+    sanitized, notices = sanitize_text_for_model(leaky, evidence_id="E001", file_path="config.py")
+    assert "AIzaSyDummySecretTokenValue1234567890" not in sanitized
+    assert "AQ.DummySecretTokenValue1234567890abcdefghij" not in sanitized
+    assert "ghp_1234567890abcdefghij1234567890" not in sanitized
+    assert "[REDACTED_SECRET:" in sanitized
+    assert len(notices) >= 3
 
 
 def test_syntax_error_triggers_safe_fallback() -> None:

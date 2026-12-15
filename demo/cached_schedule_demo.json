@@ -1,0 +1,1508 @@
+{
+  "report_version": "m2-v1.1",
+  "generated_at_utc": "2026-12-14T17:02:01.679921+00:00",
+  "execution_mode": "live_gemini",
+  "repository": "dbader/schedule",
+  "commit_sha": "82a43db1b938d8fdf60103bd41f329e06c8d3651",
+  "snapshot_id": "565f2c24576e",
+  "evidence_index_id": "4e849da2985d0b48",
+  "llm_config": {
+    "model_id": "gemini-3.5-flash-lite",
+    "thinking_level": "medium",
+    "timeout_seconds": 25.0,
+    "max_output_tokens": 16384,
+    "max_retries": 2,
+    "max_model_calls": 25,
+    "input_context_char_budget": 24000,
+    "prompt_version": "m2-v1.0"
+  },
+  "sdk_version": "3.9.0",
+  "dependency_versions": {
+    "python": "3.12.3",
+    "pydantic": "2.14.4",
+    "httpx": "0.29.0",
+    "scikit-learn": "1.10.0",
+    "google-genai": "3.9.0",
+    "pytest": "9.2.0"
+  },
+  "retrieval_config": {
+    "top_k": 5,
+    "min_score_threshold": 0.04,
+    "max_context_chars": 12000
+  },
+  "inventory_summary": {
+    "files_discovered": 32,
+    "files_analysed": 23,
+    "files_excluded": 9,
+    "partial_coverage": false,
+    "runtime_dependencies": [],
+    "optional_dependencies": [
+      "pytz"
+    ],
+    "dev_dependencies": [
+      "docutils",
+      "Pygments",
+      "pytest",
+      "pytest-cov",
+      "pytest-flake8",
+      "Sphinx",
+      "black",
+      "click",
+      "mypy",
+      "pytz",
+      "types-pytz"
+    ],
+    "test_files": [
+      "test_schedule.py"
+    ],
+    "analysis_limitations": []
+  },
+  "redaction_notices": [],
+  "retrievals": [
+    {
+      "claim_id": "C1",
+      "query": "Scheduler.run_pending executes jobs whose should_run property indicates that they are due.",
+      "snapshot_id": "565f2c24576e",
+      "evidence_index_id": "4e849da2985d0b48",
+      "repository": "dbader/schedule",
+      "commit_sha": "82a43db1b938d8fdf60103bd41f329e06c8d3651",
+      "sub_queries": [
+        "Scheduler.run_pending executes jobs whose should_run property indicates that they are due."
+      ],
+      "match_strength": "strong",
+      "items": [
+        {
+          "evidence_id": "E052",
+          "snapshot_id": "565f2c24576e",
+          "evidence_index_id": "4e849da2985d0b48",
+          "repository": "dbader/schedule",
+          "commit_sha": "82a43db1b938d8fdf60103bd41f329e06c8d3651",
+          "file_path": "schedule/__init__.py",
+          "start_line": 89,
+          "end_line": 101,
+          "excerpt": "    def run_pending(self) -> None:\n        \"\"\"\n        Run all jobs that are scheduled to run.\n\n        Please note that it is *intended behavior that run_pending()\n        does not run missed jobs*. For example, if you've registered a job\n        that should run every minute and you only call run_pending()\n        in one hour increments then your job won't be run 60 times in\n        between but only once.\n        \"\"\"\n        runnable_jobs = (job for job in self.jobs if job.should_run)\n        for job in sorted(runnable_jobs):\n            self._run_job(job)",
+          "raw_score": 0.5044,
+          "lexical_score": 0.2044,
+          "ast_boost_score": 0.3,
+          "symbols": [
+            "Scheduler.run_pending"
+          ],
+          "imports": [],
+          "evidence_type": "python_method",
+          "permalink": "https://github.com/dbader/schedule/blob/82a43db1b938d8fdf60103bd41f329e06c8d3651/schedule/__init__.py#L89-L101",
+          "is_test": false,
+          "redactions": []
+        },
+        {
+          "evidence_id": "E098",
+          "snapshot_id": "565f2c24576e",
+          "evidence_index_id": "4e849da2985d0b48",
+          "repository": "dbader/schedule",
+          "commit_sha": "82a43db1b938d8fdf60103bd41f329e06c8d3651",
+          "file_path": "schedule/__init__.py",
+          "start_line": 850,
+          "end_line": 854,
+          "excerpt": "def run_pending() -> None:\n    \"\"\"Calls :meth:`run_pending <Scheduler.run_pending>` on the\n    :data:`default scheduler instance <default_scheduler>`.\n    \"\"\"\n    default_scheduler.run_pending()",
+          "raw_score": 0.4453,
+          "lexical_score": 0.2053,
+          "ast_boost_score": 0.24,
+          "symbols": [
+            "run_pending"
+          ],
+          "imports": [],
+          "evidence_type": "python_function",
+          "permalink": "https://github.com/dbader/schedule/blob/82a43db1b938d8fdf60103bd41f329e06c8d3651/schedule/__init__.py#L850-L854",
+          "is_test": false,
+          "redactions": []
+        },
+        {
+          "evidence_id": "E089",
+          "snapshot_id": "565f2c24576e",
+          "evidence_index_id": "4e849da2985d0b48",
+          "repository": "dbader/schedule",
+          "commit_sha": "82a43db1b938d8fdf60103bd41f329e06c8d3651",
+          "file_path": "schedule/__init__.py",
+          "start_line": 666,
+          "end_line": 672,
+          "excerpt": "    @property\n    def should_run(self) -> bool:\n        \"\"\"\n        :return: ``True`` if the job should be run now.\n        \"\"\"\n        assert self.next_run is not None, \"must run _schedule_next_run before\"\n        return datetime.datetime.now() >= self.next_run",
+          "raw_score": 0.4408,
+          "lexical_score": 0.2008,
+          "ast_boost_score": 0.24,
+          "symbols": [
+            "Job.should_run"
+          ],
+          "imports": [
+            "datetime"
+          ],
+          "evidence_type": "python_method",
+          "permalink": "https://github.com/dbader/schedule/blob/82a43db1b938d8fdf60103bd41f329e06c8d3651/schedule/__init__.py#L666-L672",
+          "is_test": false,
+          "redactions": []
+        },
+        {
+          "evidence_id": "E191",
+          "snapshot_id": "565f2c24576e",
+          "evidence_index_id": "4e849da2985d0b48",
+          "repository": "dbader/schedule",
+          "commit_sha": "82a43db1b938d8fdf60103bd41f329e06c8d3651",
+          "file_path": "test_schedule.py",
+          "start_line": 1387,
+          "end_line": 1425,
+          "excerpt": "    def test_run_pending(self):\n        \"\"\"Check that run_pending() runs pending jobs.\n        We do this by overriding datetime.datetime with mock objects\n        that represent increasing system times.\n\n        Please note that it is *intended behavior that run_pending() does not\n        run missed jobs*. For example, if you've registered a job that\n        should run every minute and you only call run_pending() in one hour\n        increments then your job won't be run 60 times in between but\n        only once.\n        \"\"\"\n        mock_job = make_mock_job()\n\n        with mock_datetime(2010, 1, 6, 12, 15):\n            every().minute.do(mock_job)\n            every().hour.do(mock_job)\n            every().day.do(mock_job)\n            every().sunday.do(mock_job)\n            schedule.run_pending()\n            assert mock_job.call_count == 0\n\n        with mock_datetime(2010, 1, 6, 12, 16):\n            schedule.run_pending()\n            assert mock_job.call_count == 1\n\n        with mock_datetime(2010, 1, 6, 13, 16):\n            mock_job.reset_mock()\n            schedule.run_pending()\n            assert mock_job.call_count == 2\n\n        with mock_datetime(2010, 1, 7, 13, 16):\n            mock_job.reset_mock()\n            schedule.run_pending()\n            assert mock_job.call_count == 3\n\n        with mock_datetime(2010, 1, 10, 13, 16):\n            mock_job.reset_mock()\n            schedule.run_pending()\n            assert mock_job.call_count == 4",
+          "raw_score": 0.3685,
+          "lexical_score": 0.1085,
+          "ast_boost_score": 0.26,
+          "symbols": [
+            "SchedulerTests.test_run_pending"
+          ],
+          "imports": [
+            "schedule",
+            "schedule.every"
+          ],
+          "evidence_type": "test_code",
+          "permalink": "https://github.com/dbader/schedule/blob/82a43db1b938d8fdf60103bd41f329e06c8d3651/test_schedule.py#L1387-L1425",
+          "is_test": true,
+          "redactions": []
+        },
+        {
+          "evidence_id": "E053",
+          "snapshot_id": "565f2c24576e",
+          "evidence_index_id": "4e849da2985d0b48",
+          "repository": "dbader/schedule",
+          "commit_sha": "82a43db1b938d8fdf60103bd41f329e06c8d3651",
+          "file_path": "schedule/__init__.py",
+          "start_line": 103,
+          "end_line": 120,
+          "excerpt": "    def run_all(self, delay_seconds: int = 0) -> None:\n        \"\"\"\n        Run all jobs regardless if they are scheduled to run or not.\n\n        A delay of `delay` seconds is added between each job. This helps\n        distribute system load generated by the jobs more evenly\n        over time.\n\n        :param delay_seconds: A delay added between every executed job\n        \"\"\"\n        logger.debug(\n            \"Running *all* %i jobs with %is delay in between\",\n            len(self.jobs),\n            delay_seconds,\n        )\n        for job in self.jobs[:]:\n            self._run_job(job)\n            time.sleep(delay_seconds)",
+          "raw_score": 0.3317,
+          "lexical_score": 0.0917,
+          "ast_boost_score": 0.24,
+          "symbols": [
+            "Scheduler.run_all"
+          ],
+          "imports": [
+            "time"
+          ],
+          "evidence_type": "python_method",
+          "permalink": "https://github.com/dbader/schedule/blob/82a43db1b938d8fdf60103bd41f329e06c8d3651/schedule/__init__.py#L103-L120",
+          "is_test": false,
+          "redactions": []
+        }
+      ],
+      "context_budget_used_chars": 3111,
+      "truncated_by_budget": false,
+      "coverage_limitations": []
+    },
+    {
+      "claim_id": "C2",
+      "query": "Scheduler.run_pending automatically executes every missed scheduled occurrence.",
+      "snapshot_id": "565f2c24576e",
+      "evidence_index_id": "4e849da2985d0b48",
+      "repository": "dbader/schedule",
+      "commit_sha": "82a43db1b938d8fdf60103bd41f329e06c8d3651",
+      "sub_queries": [
+        "Scheduler.run_pending automatically executes every missed scheduled occurrence."
+      ],
+      "match_strength": "strong",
+      "items": [
+        {
+          "evidence_id": "E052",
+          "snapshot_id": "565f2c24576e",
+          "evidence_index_id": "4e849da2985d0b48",
+          "repository": "dbader/schedule",
+          "commit_sha": "82a43db1b938d8fdf60103bd41f329e06c8d3651",
+          "file_path": "schedule/__init__.py",
+          "start_line": 89,
+          "end_line": 101,
+          "excerpt": "    def run_pending(self) -> None:\n        \"\"\"\n        Run all jobs that are scheduled to run.\n\n        Please note that it is *intended behavior that run_pending()\n        does not run missed jobs*. For example, if you've registered a job\n        that should run every minute and you only call run_pending()\n        in one hour increments then your job won't be run 60 times in\n        between but only once.\n        \"\"\"\n        runnable_jobs = (job for job in self.jobs if job.should_run)\n        for job in sorted(runnable_jobs):\n            self._run_job(job)",
+          "raw_score": 0.5594,
+          "lexical_score": 0.2594,
+          "ast_boost_score": 0.3,
+          "symbols": [
+            "Scheduler.run_pending"
+          ],
+          "imports": [],
+          "evidence_type": "python_method",
+          "permalink": "https://github.com/dbader/schedule/blob/82a43db1b938d8fdf60103bd41f329e06c8d3651/schedule/__init__.py#L89-L101",
+          "is_test": false,
+          "redactions": []
+        },
+        {
+          "evidence_id": "E191",
+          "snapshot_id": "565f2c24576e",
+          "evidence_index_id": "4e849da2985d0b48",
+          "repository": "dbader/schedule",
+          "commit_sha": "82a43db1b938d8fdf60103bd41f329e06c8d3651",
+          "file_path": "test_schedule.py",
+          "start_line": 1387,
+          "end_line": 1425,
+          "excerpt": "    def test_run_pending(self):\n        \"\"\"Check that run_pending() runs pending jobs.\n        We do this by overriding datetime.datetime with mock objects\n        that represent increasing system times.\n\n        Please note that it is *intended behavior that run_pending() does not\n        run missed jobs*. For example, if you've registered a job that\n        should run every minute and you only call run_pending() in one hour\n        increments then your job won't be run 60 times in between but\n        only once.\n        \"\"\"\n        mock_job = make_mock_job()\n\n        with mock_datetime(2010, 1, 6, 12, 15):\n            every().minute.do(mock_job)\n            every().hour.do(mock_job)\n            every().day.do(mock_job)\n            every().sunday.do(mock_job)\n            schedule.run_pending()\n            assert mock_job.call_count == 0\n\n        with mock_datetime(2010, 1, 6, 12, 16):\n            schedule.run_pending()\n            assert mock_job.call_count == 1\n\n        with mock_datetime(2010, 1, 6, 13, 16):\n            mock_job.reset_mock()\n            schedule.run_pending()\n            assert mock_job.call_count == 2\n\n        with mock_datetime(2010, 1, 7, 13, 16):\n            mock_job.reset_mock()\n            schedule.run_pending()\n            assert mock_job.call_count == 3\n\n        with mock_datetime(2010, 1, 10, 13, 16):\n            mock_job.reset_mock()\n            schedule.run_pending()\n            assert mock_job.call_count == 4",
+          "raw_score": 0.5046,
+          "lexical_score": 0.1446,
+          "ast_boost_score": 0.36,
+          "symbols": [
+            "SchedulerTests.test_run_pending"
+          ],
+          "imports": [
+            "schedule",
+            "schedule.every"
+          ],
+          "evidence_type": "test_code",
+          "permalink": "https://github.com/dbader/schedule/blob/82a43db1b938d8fdf60103bd41f329e06c8d3651/test_schedule.py#L1387-L1425",
+          "is_test": true,
+          "redactions": []
+        },
+        {
+          "evidence_id": "E098",
+          "snapshot_id": "565f2c24576e",
+          "evidence_index_id": "4e849da2985d0b48",
+          "repository": "dbader/schedule",
+          "commit_sha": "82a43db1b938d8fdf60103bd41f329e06c8d3651",
+          "file_path": "schedule/__init__.py",
+          "start_line": 850,
+          "end_line": 854,
+          "excerpt": "def run_pending() -> None:\n    \"\"\"Calls :meth:`run_pending <Scheduler.run_pending>` on the\n    :data:`default scheduler instance <default_scheduler>`.\n    \"\"\"\n    default_scheduler.run_pending()",
+          "raw_score": 0.4762,
+          "lexical_score": 0.2362,
+          "ast_boost_score": 0.24,
+          "symbols": [
+            "run_pending"
+          ],
+          "imports": [],
+          "evidence_type": "python_function",
+          "permalink": "https://github.com/dbader/schedule/blob/82a43db1b938d8fdf60103bd41f329e06c8d3651/schedule/__init__.py#L850-L854",
+          "is_test": false,
+          "redactions": []
+        },
+        {
+          "evidence_id": "E194",
+          "snapshot_id": "565f2c24576e",
+          "evidence_index_id": "4e849da2985d0b48",
+          "repository": "dbader/schedule",
+          "commit_sha": "82a43db1b938d8fdf60103bd41f329e06c8d3651",
+          "file_path": "test_schedule.py",
+          "start_line": 1453,
+          "end_line": 1478,
+          "excerpt": "    def test_run_every_n_days_at_specific_time(self):\n        mock_job = make_mock_job()\n        with mock_datetime(2010, 1, 6, 11, 29):\n            every(2).days.at(\"11:30\").do(mock_job)\n            schedule.run_pending()\n            assert mock_job.call_count == 0\n\n        with mock_datetime(2010, 1, 6, 11, 31):\n            schedule.run_pending()\n            assert mock_job.call_count == 0\n\n        with mock_datetime(2010, 1, 7, 11, 31):\n            schedule.run_pending()\n            assert mock_job.call_count == 0\n\n        with mock_datetime(2010, 1, 8, 11, 29):\n            schedule.run_pending()\n            assert mock_job.call_count == 0\n\n        with mock_datetime(2010, 1, 8, 11, 31):\n            schedule.run_pending()\n            assert mock_job.call_count == 1\n\n        with mock_datetime(2010, 1, 10, 11, 31):\n            schedule.run_pending()\n            assert mock_job.call_count == 2",
+          "raw_score": 0.4374,
+          "lexical_score": 0.0774,
+          "ast_boost_score": 0.36,
+          "symbols": [
+            "SchedulerTests.test_run_every_n_days_at_specific_time"
+          ],
+          "imports": [
+            "schedule",
+            "schedule.every"
+          ],
+          "evidence_type": "test_code",
+          "permalink": "https://github.com/dbader/schedule/blob/82a43db1b938d8fdf60103bd41f329e06c8d3651/test_schedule.py#L1453-L1478",
+          "is_test": true,
+          "redactions": []
+        },
+        {
+          "evidence_id": "E193",
+          "snapshot_id": "565f2c24576e",
+          "evidence_index_id": "4e849da2985d0b48",
+          "repository": "dbader/schedule",
+          "commit_sha": "82a43db1b938d8fdf60103bd41f329e06c8d3651",
+          "file_path": "test_schedule.py",
+          "start_line": 1438,
+          "end_line": 1451,
+          "excerpt": "    def test_run_every_weekday_at_specific_time_past_today(self):\n        mock_job = make_mock_job()\n        with mock_datetime(2010, 1, 6, 13, 16):\n            every().wednesday.at(\"13:15\").do(mock_job)\n            schedule.run_pending()\n            assert mock_job.call_count == 0\n\n        with mock_datetime(2010, 1, 13, 13, 14):\n            schedule.run_pending()\n            assert mock_job.call_count == 0\n\n        with mock_datetime(2010, 1, 13, 13, 16):\n            schedule.run_pending()\n            assert mock_job.call_count == 1",
+          "raw_score": 0.433,
+          "lexical_score": 0.073,
+          "ast_boost_score": 0.36,
+          "symbols": [
+            "SchedulerTests.test_run_every_weekday_at_specific_time_past_today"
+          ],
+          "imports": [
+            "schedule",
+            "schedule.every"
+          ],
+          "evidence_type": "test_code",
+          "permalink": "https://github.com/dbader/schedule/blob/82a43db1b938d8fdf60103bd41f329e06c8d3651/test_schedule.py#L1438-L1451",
+          "is_test": true,
+          "redactions": []
+        }
+      ],
+      "context_budget_used_chars": 3667,
+      "truncated_by_budget": false,
+      "coverage_limitations": []
+    },
+    {
+      "claim_id": "C6",
+      "query": "Because Pytest appears in the development requirements, the complete test suite has passed.",
+      "snapshot_id": "565f2c24576e",
+      "evidence_index_id": "4e849da2985d0b48",
+      "repository": "dbader/schedule",
+      "commit_sha": "82a43db1b938d8fdf60103bd41f329e06c8d3651",
+      "sub_queries": [
+        "Because Pytest appears in the development requirements, the complete test suite has passed.",
+        "Because Pytest appears in the development requirements",
+        "the complete test suite has passed."
+      ],
+      "match_strength": "strong",
+      "items": [
+        {
+          "evidence_id": "E044",
+          "snapshot_id": "565f2c24576e",
+          "evidence_index_id": "4e849da2985d0b48",
+          "repository": "dbader/schedule",
+          "commit_sha": "82a43db1b938d8fdf60103bd41f329e06c8d3651",
+          "file_path": "requirements-dev.txt",
+          "start_line": 1,
+          "end_line": 11,
+          "excerpt": "docutils\nPygments\npytest\npytest-cov\npytest-flake8\nSphinx\nblack==20.8b1\nclick==8.0.4\nmypy\npytz\ntypes-pytz",
+          "raw_score": 0.6373,
+          "lexical_score": 0.2273,
+          "ast_boost_score": 0.41,
+          "symbols": [
+            "docutils",
+            "Pygments",
+            "pytest",
+            "pytest-cov",
+            "pytest-flake8",
+            "Sphinx",
+            "black",
+            "click",
+            "mypy",
+            "pytz",
+            "types-pytz"
+          ],
+          "imports": [],
+          "evidence_type": "dependency_manifest",
+          "permalink": "https://github.com/dbader/schedule/blob/82a43db1b938d8fdf60103bd41f329e06c8d3651/requirements-dev.txt#L1-L11",
+          "is_test": false,
+          "redactions": []
+        },
+        {
+          "evidence_id": "E185",
+          "snapshot_id": "565f2c24576e",
+          "evidence_index_id": "4e849da2985d0b48",
+          "repository": "dbader/schedule",
+          "commit_sha": "82a43db1b938d8fdf60103bd41f329e06c8d3651",
+          "file_path": "test_schedule.py",
+          "start_line": 1319,
+          "end_line": 1323,
+          "excerpt": "    def test_job_func_args_are_passed_on(self):\n        mock_job = make_mock_job()\n        every().second.do(mock_job, 1, 2, \"three\", foo=23, bar={})\n        schedule.run_all()\n        mock_job.assert_called_once_with(1, 2, \"three\", foo=23, bar={})",
+          "raw_score": 0.5095,
+          "lexical_score": 0.1405,
+          "ast_boost_score": 0.369,
+          "symbols": [
+            "SchedulerTests.test_job_func_args_are_passed_on"
+          ],
+          "imports": [
+            "schedule",
+            "schedule.every"
+          ],
+          "evidence_type": "test_code",
+          "permalink": "https://github.com/dbader/schedule/blob/82a43db1b938d8fdf60103bd41f329e06c8d3651/test_schedule.py#L1319-L1323",
+          "is_test": true,
+          "redactions": []
+        },
+        {
+          "evidence_id": "E111",
+          "snapshot_id": "565f2c24576e",
+          "evidence_index_id": "4e849da2985d0b48",
+          "repository": "dbader/schedule",
+          "commit_sha": "82a43db1b938d8fdf60103bd41f329e06c8d3651",
+          "file_path": "test_schedule.py",
+          "start_line": 1,
+          "end_line": 30,
+          "excerpt": "\"\"\"Unit tests for schedule.py\"\"\"\n\nimport datetime\nimport functools\nfrom unittest import mock, TestCase\nimport os\nimport time\n\n# Silence \"missing docstring\", \"method could be a function\",\n# \"class already defined\", and \"too many public methods\" messages:\n# pylint: disable-msg=R0201,C0111,E0102,R0904,R0901\n\nimport schedule\nfrom schedule import (\n    every,\n    repeat,\n    ScheduleError,\n    ScheduleValueError,\n    IntervalError,\n)\n\n# POSIX TZ string format\nTZ_BERLIN = \"CET-1CEST,M3.5.0,M10.5.0/3\"\nTZ_AUCKLAND = \"NZST-12NZDT,M9.5.0,M4.1.0/3\"\nTZ_CHATHAM = \"<+1245>-12:45<+1345>,M9.5.0/2:45,M4.1.0/3:45\"\nTZ_UTC = \"UTC0\"\n\n# Set timezone to Europe/Berlin (CEST) to ensure global reproducibility\nos.environ[\"TZ\"] = TZ_BERLIN\ntime.tzset()",
+          "raw_score": 0.3963,
+          "lexical_score": 0.0063,
+          "ast_boost_score": 0.39,
+          "symbols": [
+            "test_schedule"
+          ],
+          "imports": [
+            "datetime",
+            "functools",
+            "os",
+            "pytz",
+            "schedule",
+            "schedule.IntervalError",
+            "schedule.ScheduleError",
+            "schedule.ScheduleValueError",
+            "schedule.every",
+            "schedule.repeat",
+            "time",
+            "unittest.TestCase",
+            "unittest.mock"
+          ],
+          "evidence_type": "test_code",
+          "permalink": "https://github.com/dbader/schedule/blob/82a43db1b938d8fdf60103bd41f329e06c8d3651/test_schedule.py#L1-L30",
+          "is_test": true,
+          "redactions": []
+        },
+        {
+          "evidence_id": "E142",
+          "snapshot_id": "565f2c24576e",
+          "evidence_index_id": "4e849da2985d0b48",
+          "repository": "dbader/schedule",
+          "commit_sha": "82a43db1b938d8fdf60103bd41f329e06c8d3651",
+          "file_path": "test_schedule.py",
+          "start_line": 647,
+          "end_line": 664,
+          "excerpt": "    def test_tz_daily_dst_skip_hour(self):\n        mock_job = self.make_tz_mock_job()\n        # Test the DST-case that is described in the documentation\n        with mock_datetime(2023, 3, 26, 1, 30):\n            # Current Berlin time: 01:30 (NOT during daylight saving)\n            # Expected to run: 02:30 - this time doesn't exist\n            #  because clock moves from 02:00 to 03:00\n            # Next run: 03:30\n            job = every().day.at(\"02:30\", \"Europe/Berlin\").do(mock_job)\n            assert job.next_run.day == 26\n            assert job.next_run.hour == 3\n            assert job.next_run.minute == 30\n        with mock_datetime(2023, 3, 27, 1, 30):\n            # the next day the job shall again run at 02:30\n            job.run()\n            assert job.next_run.day == 27\n            assert job.next_run.hour == 2\n            assert job.next_run.minute == 30",
+          "raw_score": 0.344,
+          "lexical_score": 0.054,
+          "ast_boost_score": 0.29,
+          "symbols": [
+            "SchedulerTests.test_tz_daily_dst_skip_hour"
+          ],
+          "imports": [
+            "schedule.every"
+          ],
+          "evidence_type": "test_code",
+          "permalink": "https://github.com/dbader/schedule/blob/82a43db1b938d8fdf60103bd41f329e06c8d3651/test_schedule.py#L647-L664",
+          "is_test": true,
+          "redactions": []
+        },
+        {
+          "evidence_id": "E143",
+          "snapshot_id": "565f2c24576e",
+          "evidence_index_id": "4e849da2985d0b48",
+          "repository": "dbader/schedule",
+          "commit_sha": "82a43db1b938d8fdf60103bd41f329e06c8d3651",
+          "file_path": "test_schedule.py",
+          "start_line": 666,
+          "end_line": 683,
+          "excerpt": "    def test_tz_daily_dst_overlap_hour(self):\n        mock_job = self.make_tz_mock_job()\n        # Test the DST-case that is described in the documentation\n        with mock_datetime(2023, 10, 29, 1, 30):\n            # Current Berlin time: 01:30 (during daylight saving)\n            # Expected to run: 02:30 - this time exists twice\n            #  because clock moves from 03:00 to 02:00\n            # Next run should be at the first occurrence of 02:30\n            job = every().day.at(\"02:30\", \"Europe/Berlin\").do(mock_job)\n            assert job.next_run.day == 29\n            assert job.next_run.hour == 2\n            assert job.next_run.minute == 30\n        with mock_datetime(2023, 10, 29, 2, 35):\n            # After the job runs, the next run should be scheduled on the next day at 02:30\n            job.run()\n            assert job.next_run.day == 30\n            assert job.next_run.hour == 2\n            assert job.next_run.minute == 30",
+          "raw_score": 0.3424,
+          "lexical_score": 0.0524,
+          "ast_boost_score": 0.29,
+          "symbols": [
+            "SchedulerTests.test_tz_daily_dst_overlap_hour"
+          ],
+          "imports": [
+            "schedule.every"
+          ],
+          "evidence_type": "test_code",
+          "permalink": "https://github.com/dbader/schedule/blob/82a43db1b938d8fdf60103bd41f329e06c8d3651/test_schedule.py#L666-L683",
+          "is_test": true,
+          "redactions": []
+        }
+      ],
+      "context_budget_used_chars": 2910,
+      "truncated_by_budget": false,
+      "coverage_limitations": []
+    },
+    {
+      "claim_id": "C8",
+      "query": "Timezone-aware scheduling via Job.at imports pytz on demand while declaring pytz as an optional dependency rather than a core runtime requirement.",
+      "snapshot_id": "565f2c24576e",
+      "evidence_index_id": "4e849da2985d0b48",
+      "repository": "dbader/schedule",
+      "commit_sha": "82a43db1b938d8fdf60103bd41f329e06c8d3651",
+      "sub_queries": [
+        "Timezone-aware scheduling via Job.at imports pytz on demand while declaring pytz as an optional dependency rather than a core runtime requirement.",
+        "Timezone-aware scheduling via Job.at imports pytz on demand",
+        "declaring pytz as an optional dependency rather than a core runtime requirement."
+      ],
+      "match_strength": "strong",
+      "items": [
+        {
+          "evidence_id": "E084",
+          "snapshot_id": "565f2c24576e",
+          "evidence_index_id": "4e849da2985d0b48",
+          "repository": "dbader/schedule",
+          "commit_sha": "82a43db1b938d8fdf60103bd41f329e06c8d3651",
+          "file_path": "schedule/__init__.py",
+          "start_line": 471,
+          "end_line": 530,
+          "excerpt": "    def at(self, time_str: str, tz: Optional[str] = None):\n        \"\"\"\n        Specify a particular time that the job should be run at.\n\n        :param time_str: A string in one of the following formats:\n\n            - For daily jobs -> `HH:MM:SS` or `HH:MM`\n            - For hourly jobs -> `MM:SS` or `:MM`\n            - For minute jobs -> `:SS`\n\n            The format must make sense given how often the job is\n            repeating; for example, a job that repeats every minute\n            should not be given a string in the form `HH:MM:SS`. The\n            difference between `:MM` and `:SS` is inferred from the\n            selected time-unit (e.g. `every().hour.at(':30')` vs.\n            `every().minute.at(':30')`).\n\n        :param tz: The timezone that this timestamp refers to. Can be\n            a string that can be parsed by pytz.timezone(), or a pytz.BaseTzInfo object\n\n        :return: The invoked job instance\n        \"\"\"\n        if self.unit not in (\"days\", \"hours\", \"minutes\") and not self.start_day:\n            raise ScheduleValueError(\n                \"Invalid unit (valid units are `days`, `hours`, and `minutes`)\"\n            )\n\n        if tz is not None:\n            import pytz\n\n            if isinstance(tz, str):\n                self.at_time_zone = pytz.timezone(tz)  # type: ignore\n            elif isinstance(tz, pytz.BaseTzInfo):\n                self.at_time_zone = tz\n            else:\n                raise ScheduleValueError(\n                    \"Timezone must be string or pytz.timezone object\"\n                )\n\n        if not isinstance(time_str, str):\n            raise TypeError(\"at() should be passed a string\")\n        if self.unit == \"days\" or self.start_day:\n            if not re.match(r\"^[0-2]\\d:[0-5]\\d(:[0-5]\\d)?$\", time_str):\n                raise ScheduleValueError(\n                    \"Invalid time format for a daily job (valid format is HH:MM(:SS)?)\"\n                )\n        if self.unit == \"hours\":\n            if not re.match(r\"^([0-5]\\d)?:[0-5]\\d$\", time_str):\n                raise ScheduleValueError(\n                    \"Invalid time format for an hourly job (valid format is (MM)?:SS)\"\n                )\n\n        if self.unit == \"minutes\":\n            if not re.match(r\"^:[0-5]\\d$\", time_str):\n                raise ScheduleValueError(\n                    \"Invalid time format for a minutely job (valid format is :SS)\"\n                )\n        time_values = time_str.split(\":\")\n        hour: Union[str, int]\n        minute: Union[str, int]",
+          "raw_score": 0.5238,
+          "lexical_score": 0.0838,
+          "ast_boost_score": 0.44,
+          "symbols": [
+            "Job.at"
+          ],
+          "imports": [
+            "datetime",
+            "pytz",
+            "re",
+            "typing.Optional",
+            "typing.Union"
+          ],
+          "evidence_type": "python_method",
+          "permalink": "https://github.com/dbader/schedule/blob/82a43db1b938d8fdf60103bd41f329e06c8d3651/schedule/__init__.py#L471-L530",
+          "is_test": false,
+          "redactions": []
+        },
+        {
+          "evidence_id": "E085",
+          "snapshot_id": "565f2c24576e",
+          "evidence_index_id": "4e849da2985d0b48",
+          "repository": "dbader/schedule",
+          "commit_sha": "82a43db1b938d8fdf60103bd41f329e06c8d3651",
+          "file_path": "schedule/__init__.py",
+          "start_line": 531,
+          "end_line": 559,
+          "excerpt": "        second: Union[str, int]\n        if len(time_values) == 3:\n            hour, minute, second = time_values\n        elif len(time_values) == 2 and self.unit == \"minutes\":\n            hour = 0\n            minute = 0\n            _, second = time_values\n        elif len(time_values) == 2 and self.unit == \"hours\" and len(time_values[0]):\n            hour = 0\n            minute, second = time_values\n        else:\n            hour, minute = time_values\n            second = 0\n        if self.unit == \"days\" or self.start_day:\n            hour = int(hour)\n            if not (0 <= hour <= 23):\n                raise ScheduleValueError(\n                    \"Invalid number of hours ({} is not between 0 and 23)\"\n                )\n        elif self.unit == \"hours\":\n            hour = 0\n        elif self.unit == \"minutes\":\n            hour = 0\n            minute = 0\n        hour = int(hour)\n        minute = int(minute)\n        second = int(second)\n        self.at_time = datetime.time(hour, minute, second)\n        return self",
+          "raw_score": 0.515,
+          "lexical_score": 0.075,
+          "ast_boost_score": 0.44,
+          "symbols": [
+            "Job.at"
+          ],
+          "imports": [
+            "datetime",
+            "pytz",
+            "re",
+            "typing.Optional",
+            "typing.Union"
+          ],
+          "evidence_type": "python_method",
+          "permalink": "https://github.com/dbader/schedule/blob/82a43db1b938d8fdf60103bd41f329e06c8d3651/schedule/__init__.py#L531-L559",
+          "is_test": false,
+          "redactions": []
+        },
+        {
+          "evidence_id": "E043",
+          "snapshot_id": "565f2c24576e",
+          "evidence_index_id": "4e849da2985d0b48",
+          "repository": "dbader/schedule",
+          "commit_sha": "82a43db1b938d8fdf60103bd41f329e06c8d3651",
+          "file_path": "pyproject.toml",
+          "start_line": 1,
+          "end_line": 26,
+          "excerpt": "[build-system]\nrequires = [\"setuptools >= 61.0\"]\nbuild-backend = \"setuptools.build_meta\"\n\n[project]\nname = \"schedule\"\ndescription = \"Job scheduling for humans.\"\ndynamic = [\"version\", \"classifiers\", \"keywords\", \"authors\"]\nreadme = \"README.rst\"\nlicense = {text = \"MIT License\"}\n\nrequires-python = \">= 3.7\"\ndependencies = []\n\nmaintainers = [\n  {name = \"Sijmen Huizenga\"}\n]\n\n[project.optional-dependencies]\ntimezone = [\"pytz\"]\n\n[project.urls]\nDocumentation = \"https://schedule.readthedocs.io\"\nRepository = \"https://github.com/dbader/schedule.git\"\nIssues = \"https://github.com/dbader/schedule/issues\"\nChangelog = \"https://github.com/dbader/schedule/blob/master/HISTORY.rst\"",
+          "raw_score": 0.4243,
+          "lexical_score": 0.0843,
+          "ast_boost_score": 0.34,
+          "symbols": [
+            "pytz"
+          ],
+          "imports": [],
+          "evidence_type": "dependency_manifest",
+          "permalink": "https://github.com/dbader/schedule/blob/82a43db1b938d8fdf60103bd41f329e06c8d3651/pyproject.toml#L1-L26",
+          "is_test": false,
+          "redactions": []
+        },
+        {
+          "evidence_id": "E044",
+          "snapshot_id": "565f2c24576e",
+          "evidence_index_id": "4e849da2985d0b48",
+          "repository": "dbader/schedule",
+          "commit_sha": "82a43db1b938d8fdf60103bd41f329e06c8d3651",
+          "file_path": "requirements-dev.txt",
+          "start_line": 1,
+          "end_line": 11,
+          "excerpt": "docutils\nPygments\npytest\npytest-cov\npytest-flake8\nSphinx\nblack==20.8b1\nclick==8.0.4\nmypy\npytz\ntypes-pytz",
+          "raw_score": 0.3903,
+          "lexical_score": 0.0503,
+          "ast_boost_score": 0.34,
+          "symbols": [
+            "docutils",
+            "Pygments",
+            "pytest",
+            "pytest-cov",
+            "pytest-flake8",
+            "Sphinx",
+            "black",
+            "click",
+            "mypy",
+            "pytz",
+            "types-pytz"
+          ],
+          "imports": [],
+          "evidence_type": "dependency_manifest",
+          "permalink": "https://github.com/dbader/schedule/blob/82a43db1b938d8fdf60103bd41f329e06c8d3651/requirements-dev.txt#L1-L11",
+          "is_test": false,
+          "redactions": []
+        },
+        {
+          "evidence_id": "E061",
+          "snapshot_id": "565f2c24576e",
+          "evidence_index_id": "4e849da2985d0b48",
+          "repository": "dbader/schedule",
+          "commit_sha": "82a43db1b938d8fdf60103bd41f329e06c8d3651",
+          "file_path": "schedule/__init__.py",
+          "start_line": 209,
+          "end_line": 226,
+          "excerpt": "class Job:\n    \"\"\"\n    A periodic job as used by :class:`Scheduler`.\n\n    :param interval: A quantity of a certain time unit\n    :param scheduler: The :class:`Scheduler <Scheduler>` instance that\n                      this job will register itself with once it has\n                      been fully configured in :meth:`Job.do()`.\n\n    Every job runs at a given fixed time interval that is defined by:\n\n    * a :meth:`time unit <Job.second>`\n    * a quantity of `time units` defined by `interval`\n\n    A job is usually created and returned by :meth:`Scheduler.every`\n    method, which also defines its `interval`.\n    \"\"\"\n",
+          "raw_score": 0.3565,
+          "lexical_score": 0.0365,
+          "ast_boost_score": 0.32,
+          "symbols": [
+            "Job"
+          ],
+          "imports": [
+            "collections.abc.Hashable",
+            "datetime",
+            "functools",
+            "pytz",
+            "random",
+            "re",
+            "typing.Callable",
+            "typing.List",
+            "typing.Optional",
+            "typing.Set",
+            "typing.Union"
+          ],
+          "evidence_type": "python_class",
+          "permalink": "https://github.com/dbader/schedule/blob/82a43db1b938d8fdf60103bd41f329e06c8d3651/schedule/__init__.py#L209-L226",
+          "is_test": false,
+          "redactions": []
+        }
+      ],
+      "context_budget_used_chars": 4927,
+      "truncated_by_budget": false,
+      "coverage_limitations": []
+    },
+    {
+      "claim_id": "C9",
+      "query": "Schedule includes a built-in background daemon thread runner out of the box so callers do not need to manage threading.",
+      "snapshot_id": "565f2c24576e",
+      "evidence_index_id": "4e849da2985d0b48",
+      "repository": "dbader/schedule",
+      "commit_sha": "82a43db1b938d8fdf60103bd41f329e06c8d3651",
+      "sub_queries": [
+        "Schedule includes a built-in background daemon thread runner out of the box so callers do not need to manage threading."
+      ],
+      "match_strength": "moderate",
+      "items": [
+        {
+          "evidence_id": "E008",
+          "snapshot_id": "565f2c24576e",
+          "evidence_index_id": "4e849da2985d0b48",
+          "repository": "dbader/schedule",
+          "commit_sha": "82a43db1b938d8fdf60103bd41f329e06c8d3651",
+          "file_path": "docs/background-execution.rst",
+          "start_line": 1,
+          "end_line": 50,
+          "excerpt": "Run in the background\n=====================\n\nOut of the box it is not possible to run the schedule in the background.\nHowever, you can create a thread yourself and use it to run jobs without blocking the main thread.\nThis is an example of how you could do this:\n\n.. code-block:: python\n\n    import threading\n    import time\n\n    import schedule\n\n\n    def run_continuously(interval=1):\n        \"\"\"Continuously run, while executing pending jobs at each\n        elapsed time interval.\n        @return cease_continuous_run: threading. Event which can\n        be set to cease continuous run. Please note that it is\n        *intended behavior that run_continuously() does not run\n        missed jobs*. For example, if you've registered a job that\n        should run every minute and you set a continuous run\n        interval of one hour then your job won't be run 60 times\n        at each interval but only once.\n        \"\"\"\n        cease_continuous_run = threading.Event()\n\n        class ScheduleThread(threading.Thread):\n            @classmethod\n            def run(cls):\n                while not cease_continuous_run.is_set():\n                    schedule.run_pending()\n                    time.sleep(interval)\n\n        continuous_thread = ScheduleThread()\n        continuous_thread.start()\n        return cease_continuous_run\n\n\n    def background_job():\n        print('Hello from the background thread')\n\n\n    schedule.every().second.do(background_job)\n\n    # Start the background thread\n    stop_run_continuously = run_continuously()\n\n    # Do some other things...",
+          "raw_score": 0.3042,
+          "lexical_score": 0.2342,
+          "ast_boost_score": 0.07,
+          "symbols": [],
+          "imports": [],
+          "evidence_type": "documentation",
+          "permalink": "https://github.com/dbader/schedule/blob/82a43db1b938d8fdf60103bd41f329e06c8d3651/docs/background-execution.rst#L1-L50",
+          "is_test": false,
+          "redactions": []
+        },
+        {
+          "evidence_id": "E009",
+          "snapshot_id": "565f2c24576e",
+          "evidence_index_id": "4e849da2985d0b48",
+          "repository": "dbader/schedule",
+          "commit_sha": "82a43db1b938d8fdf60103bd41f329e06c8d3651",
+          "file_path": "docs/background-execution.rst",
+          "start_line": 51,
+          "end_line": 56,
+          "excerpt": "    time.sleep(10)\n\n    # Stop the background thread\n    stop_run_continuously.set()\n\n",
+          "raw_score": 0.3021,
+          "lexical_score": 0.2321,
+          "ast_boost_score": 0.07,
+          "symbols": [],
+          "imports": [],
+          "evidence_type": "documentation",
+          "permalink": "https://github.com/dbader/schedule/blob/82a43db1b938d8fdf60103bd41f329e06c8d3651/docs/background-execution.rst#L51-L56",
+          "is_test": false,
+          "redactions": []
+        },
+        {
+          "evidence_id": "E111",
+          "snapshot_id": "565f2c24576e",
+          "evidence_index_id": "4e849da2985d0b48",
+          "repository": "dbader/schedule",
+          "commit_sha": "82a43db1b938d8fdf60103bd41f329e06c8d3651",
+          "file_path": "test_schedule.py",
+          "start_line": 1,
+          "end_line": 30,
+          "excerpt": "\"\"\"Unit tests for schedule.py\"\"\"\n\nimport datetime\nimport functools\nfrom unittest import mock, TestCase\nimport os\nimport time\n\n# Silence \"missing docstring\", \"method could be a function\",\n# \"class already defined\", and \"too many public methods\" messages:\n# pylint: disable-msg=R0201,C0111,E0102,R0904,R0901\n\nimport schedule\nfrom schedule import (\n    every,\n    repeat,\n    ScheduleError,\n    ScheduleValueError,\n    IntervalError,\n)\n\n# POSIX TZ string format\nTZ_BERLIN = \"CET-1CEST,M3.5.0,M10.5.0/3\"\nTZ_AUCKLAND = \"NZST-12NZDT,M9.5.0,M4.1.0/3\"\nTZ_CHATHAM = \"<+1245>-12:45<+1345>,M9.5.0/2:45,M4.1.0/3:45\"\nTZ_UTC = \"UTC0\"\n\n# Set timezone to Europe/Berlin (CEST) to ensure global reproducibility\nos.environ[\"TZ\"] = TZ_BERLIN\ntime.tzset()",
+          "raw_score": 0.2542,
+          "lexical_score": 0.0042,
+          "ast_boost_score": 0.25,
+          "symbols": [
+            "test_schedule"
+          ],
+          "imports": [
+            "datetime",
+            "functools",
+            "os",
+            "pytz",
+            "schedule",
+            "schedule.IntervalError",
+            "schedule.ScheduleError",
+            "schedule.ScheduleValueError",
+            "schedule.every",
+            "schedule.repeat",
+            "time",
+            "unittest.TestCase",
+            "unittest.mock"
+          ],
+          "evidence_type": "test_code",
+          "permalink": "https://github.com/dbader/schedule/blob/82a43db1b938d8fdf60103bd41f329e06c8d3651/test_schedule.py#L1-L30",
+          "is_test": true,
+          "redactions": []
+        },
+        {
+          "evidence_id": "E047",
+          "snapshot_id": "565f2c24576e",
+          "evidence_index_id": "4e849da2985d0b48",
+          "repository": "dbader/schedule",
+          "commit_sha": "82a43db1b938d8fdf60103bd41f329e06c8d3651",
+          "file_path": "schedule/__init__.py",
+          "start_line": 59,
+          "end_line": 62,
+          "excerpt": "class ScheduleValueError(ScheduleError):\n    \"\"\"Base schedule value error\"\"\"\n\n    pass",
+          "raw_score": 0.1998,
+          "lexical_score": 0.0098,
+          "ast_boost_score": 0.19,
+          "symbols": [
+            "ScheduleValueError"
+          ],
+          "imports": [],
+          "evidence_type": "python_class",
+          "permalink": "https://github.com/dbader/schedule/blob/82a43db1b938d8fdf60103bd41f329e06c8d3651/schedule/__init__.py#L59-L62",
+          "is_test": false,
+          "redactions": []
+        },
+        {
+          "evidence_id": "E046",
+          "snapshot_id": "565f2c24576e",
+          "evidence_index_id": "4e849da2985d0b48",
+          "repository": "dbader/schedule",
+          "commit_sha": "82a43db1b938d8fdf60103bd41f329e06c8d3651",
+          "file_path": "schedule/__init__.py",
+          "start_line": 53,
+          "end_line": 56,
+          "excerpt": "class ScheduleError(Exception):\n    \"\"\"Base schedule exception\"\"\"\n\n    pass",
+          "raw_score": 0.1995,
+          "lexical_score": 0.0095,
+          "ast_boost_score": 0.19,
+          "symbols": [
+            "ScheduleError"
+          ],
+          "imports": [],
+          "evidence_type": "python_class",
+          "permalink": "https://github.com/dbader/schedule/blob/82a43db1b938d8fdf60103bd41f329e06c8d3651/schedule/__init__.py#L53-L56",
+          "is_test": false,
+          "redactions": []
+        }
+      ],
+      "context_budget_used_chars": 2545,
+      "truncated_by_budget": false,
+      "coverage_limitations": []
+    }
+  ],
+  "claim_audits": [
+    {
+      "claim_id": "C1",
+      "original_claim": "Scheduler.run_pending executes jobs whose should_run property indicates that they are due.",
+      "status": "validated",
+      "classification": "supported",
+      "raw_model_classification": "supported",
+      "referenced_evidence_ids": [
+        "E052",
+        "E089"
+      ],
+      "citations": [
+        {
+          "evidence_id": "E052",
+          "snapshot_id": "565f2c24576e",
+          "evidence_index_id": "4e849da2985d0b48",
+          "file_path": "schedule/__init__.py",
+          "start_line": 89,
+          "end_line": 101,
+          "permalink": "https://github.com/dbader/schedule/blob/82a43db1b938d8fdf60103bd41f329e06c8d3651/schedule/__init__.py#L89-L101",
+          "evidence_type": "python_method",
+          "excerpt": "    def run_pending(self) -> None:\n        \"\"\"\n        Run all jobs that are scheduled to run.\n\n        Please note that it is *intended behavior that run_pending()\n        does not run missed jobs*. For example, if you've registered a job\n        that should run every minute and you only call run_pending()\n        in one hour increments then your job won't be run 60 times in\n        between but only once.\n        \"\"\"\n        runnable_jobs = (job for job in self.jobs if job.should_run)\n        for job in sorted(runnable_jobs):\n            self._run_job(job)"
+        },
+        {
+          "evidence_id": "E089",
+          "snapshot_id": "565f2c24576e",
+          "evidence_index_id": "4e849da2985d0b48",
+          "file_path": "schedule/__init__.py",
+          "start_line": 666,
+          "end_line": 672,
+          "permalink": "https://github.com/dbader/schedule/blob/82a43db1b938d8fdf60103bd41f329e06c8d3651/schedule/__init__.py#L666-L672",
+          "evidence_type": "python_method",
+          "excerpt": "    @property\n    def should_run(self) -> bool:\n        \"\"\"\n        :return: ``True`` if the job should be run now.\n        \"\"\"\n        assert self.next_run is not None, \"must run _schedule_next_run before\"\n        return datetime.datetime.now() >= self.next_run"
+        }
+      ],
+      "explanation": "Visible evidence in schedule/__init__.py demonstrates that Scheduler.run_pending filters self.jobs using `if job.should_run` and iterates over those runnable jobs to execute them.",
+      "missing_evidence": [],
+      "limitations": [],
+      "human_review_recommended": false,
+      "human_review_reason": null,
+      "validation_errors": [],
+      "correction_attempted": false,
+      "execution_error": null,
+      "is_mock": false
+    },
+    {
+      "claim_id": "C2",
+      "original_claim": "Scheduler.run_pending automatically executes every missed scheduled occurrence.",
+      "status": "validated",
+      "classification": "contradicted",
+      "raw_model_classification": "contradicted",
+      "referenced_evidence_ids": [
+        "E052",
+        "E191"
+      ],
+      "citations": [
+        {
+          "evidence_id": "E052",
+          "snapshot_id": "565f2c24576e",
+          "evidence_index_id": "4e849da2985d0b48",
+          "file_path": "schedule/__init__.py",
+          "start_line": 89,
+          "end_line": 101,
+          "permalink": "https://github.com/dbader/schedule/blob/82a43db1b938d8fdf60103bd41f329e06c8d3651/schedule/__init__.py#L89-L101",
+          "evidence_type": "python_method",
+          "excerpt": "    def run_pending(self) -> None:\n        \"\"\"\n        Run all jobs that are scheduled to run.\n\n        Please note that it is *intended behavior that run_pending()\n        does not run missed jobs*. For example, if you've registered a job\n        that should run every minute and you only call run_pending()\n        in one hour increments then your job won't be run 60 times in\n        between but only once.\n        \"\"\"\n        runnable_jobs = (job for job in self.jobs if job.should_run)\n        for job in sorted(runnable_jobs):\n            self._run_job(job)"
+        },
+        {
+          "evidence_id": "E191",
+          "snapshot_id": "565f2c24576e",
+          "evidence_index_id": "4e849da2985d0b48",
+          "file_path": "test_schedule.py",
+          "start_line": 1387,
+          "end_line": 1425,
+          "permalink": "https://github.com/dbader/schedule/blob/82a43db1b938d8fdf60103bd41f329e06c8d3651/test_schedule.py#L1387-L1425",
+          "evidence_type": "test_code",
+          "excerpt": "    def test_run_pending(self):\n        \"\"\"Check that run_pending() runs pending jobs.\n        We do this by overriding datetime.datetime with mock objects\n        that represent increasing system times.\n\n        Please note that it is *intended behavior that run_pending() does not\n        run missed jobs*. For example, if you've registered a job that\n        should run every minute and you only call run_pending() in one hour\n        increments then your job won't be run 60 times in between but\n        only once.\n        \"\"\"\n        mock_job = make_mock_job()\n\n        with mock_datetime(2010, 1, 6, 12, 15):\n            every().minute.do(mock_job)\n            every().hour.do(mock_job)\n            every().day.do(mock_job)\n            every().sunday.do(mock_job)\n            schedule.run_pending()\n            assert mock_job.call_count == 0\n\n        with mock_datetime(2010, 1, 6, 12, 16):\n            schedule.run_pending()\n            assert mock_job.call_count == 1\n\n        with mock_datetime(2010, 1, 6, 13, 16):\n            mock_job.reset_mock()\n            schedule.run_pending()\n            assert mock_job.call_count == 2\n\n        with mock_datetime(2010, 1, 7, 13, 16):\n            mock_job.reset_mock()\n            schedule.run_pending()\n            assert mock_job.call_count == 3\n\n        with mock_datetime(2010, 1, 10, 13, 16):\n            mock_job.reset_mock()\n            schedule.run_pending()\n            assert mock_job.call_count == 4"
+        }
+      ],
+      "explanation": "The source code implementation and documentation for Scheduler.run_pending explicitly state that it is intended behavior that run_pending does not run missed jobs.",
+      "missing_evidence": [],
+      "limitations": [],
+      "human_review_recommended": false,
+      "human_review_reason": null,
+      "validation_errors": [],
+      "correction_attempted": false,
+      "execution_error": null,
+      "is_mock": false
+    },
+    {
+      "claim_id": "C6",
+      "original_claim": "Because Pytest appears in the development requirements, the complete test suite has passed.",
+      "status": "validated",
+      "classification": "insufficient_evidence",
+      "raw_model_classification": "insufficient_evidence",
+      "referenced_evidence_ids": [
+        "E044"
+      ],
+      "citations": [
+        {
+          "evidence_id": "E044",
+          "snapshot_id": "565f2c24576e",
+          "evidence_index_id": "4e849da2985d0b48",
+          "file_path": "requirements-dev.txt",
+          "start_line": 1,
+          "end_line": 11,
+          "permalink": "https://github.com/dbader/schedule/blob/82a43db1b938d8fdf60103bd41f329e06c8d3651/requirements-dev.txt#L1-L11",
+          "evidence_type": "dependency_manifest",
+          "excerpt": "docutils\nPygments\npytest\npytest-cov\npytest-flake8\nSphinx\nblack==20.8b1\nclick==8.0.4\nmypy\npytz\ntypes-pytz"
+        }
+      ],
+      "explanation": "While pytest is listed in the development requirements manifest (E044), a dependency declaration does not prove that tests were executed or that the test suite passed.",
+      "missing_evidence": [
+        "Test execution logs or CI run results demonstrating that the test suite was run and passed successfully."
+      ],
+      "limitations": [],
+      "human_review_recommended": false,
+      "human_review_reason": null,
+      "validation_errors": [],
+      "correction_attempted": false,
+      "execution_error": null,
+      "is_mock": false
+    },
+    {
+      "claim_id": "C8",
+      "original_claim": "Timezone-aware scheduling via Job.at imports pytz on demand while declaring pytz as an optional dependency rather than a core runtime requirement.",
+      "status": "validated",
+      "classification": "supported",
+      "raw_model_classification": "supported",
+      "referenced_evidence_ids": [
+        "E084",
+        "E043"
+      ],
+      "citations": [
+        {
+          "evidence_id": "E084",
+          "snapshot_id": "565f2c24576e",
+          "evidence_index_id": "4e849da2985d0b48",
+          "file_path": "schedule/__init__.py",
+          "start_line": 471,
+          "end_line": 530,
+          "permalink": "https://github.com/dbader/schedule/blob/82a43db1b938d8fdf60103bd41f329e06c8d3651/schedule/__init__.py#L471-L530",
+          "evidence_type": "python_method",
+          "excerpt": "    def at(self, time_str: str, tz: Optional[str] = None):\n        \"\"\"\n        Specify a particular time that the job should be run at.\n\n        :param time_str: A string in one of the following formats:\n\n            - For daily jobs -> `HH:MM:SS` or `HH:MM`\n            - For hourly jobs -> `MM:SS` or `:MM`\n            - For minute jobs -> `:SS`\n\n            The format must make sense given how often the job is\n            repeating; for example, a job that repeats every minute\n            should not be given a string in the form `HH:MM:SS`. The\n            difference between `:MM` and `:SS` is inferred from the\n            selected time-unit (e.g. `every().hour.at(':30')` vs.\n            `every().minute.at(':30')`).\n\n        :param tz: The timezone that this timestamp refers to. Can be\n            a string that can be parsed by pytz.timezone(), or a pytz.BaseTzInfo object\n\n        :return: The invoked job instance\n        \"\"\"\n        if self.unit not in (\"days\", \"hours\", \"minutes\") and not self.start_day:\n            raise ScheduleValueError(\n                \"Invalid unit (valid units are `days`, `hours`, and `minutes`)\"\n            )\n\n        if tz is not None:\n            import pytz\n\n            if isinstance(tz, str):\n                self.at_time_zone = pytz.timezone(tz)  # type: ignore\n            elif isinstance(tz, pytz.BaseTzInfo):\n                self.at_time_zone = tz\n            else:\n                raise ScheduleValueError(\n                    \"Timezone must be string or pytz.timezone object\"\n                )\n\n        if not isinstance(time_str, str):\n            raise TypeError(\"at() should be passed a string\")\n        if self.unit == \"days\" or self.start_day:\n            if not re.match(r\"^[0-2]\\d:[0-5]\\d(:[0-5]\\d)?$\", time_str):\n                raise ScheduleValueError(\n                    \"Invalid time format for a daily job (valid format is HH:MM(:SS)?)\"\n                )\n        if self.unit == \"hours\":\n            if not re.match(r\"^([0-5]\\d)?:[0-5]\\d$\", time_str):\n                raise ScheduleValueError(\n                    \"Invalid time format for an hourly job (valid format is (MM)?:SS)\"\n                )\n\n        if self.unit == \"minutes\":\n            if not re.match(r\"^:[0-5]\\d$\", time_str):\n                raise ScheduleValueError(\n                    \"Invalid time format for a minutely job (valid format is :SS)\"\n                )\n        time_values = time_str.split(\":\")\n        hour: Union[str, int]\n        minute: Union[str, int]"
+        },
+        {
+          "evidence_id": "E043",
+          "snapshot_id": "565f2c24576e",
+          "evidence_index_id": "4e849da2985d0b48",
+          "file_path": "pyproject.toml",
+          "start_line": 1,
+          "end_line": 26,
+          "permalink": "https://github.com/dbader/schedule/blob/82a43db1b938d8fdf60103bd41f329e06c8d3651/pyproject.toml#L1-L26",
+          "evidence_type": "dependency_manifest",
+          "excerpt": "[build-system]\nrequires = [\"setuptools >= 61.0\"]\nbuild-backend = \"setuptools.build_meta\"\n\n[project]\nname = \"schedule\"\ndescription = \"Job scheduling for humans.\"\ndynamic = [\"version\", \"classifiers\", \"keywords\", \"authors\"]\nreadme = \"README.rst\"\nlicense = {text = \"MIT License\"}\n\nrequires-python = \">= 3.7\"\ndependencies = []\n\nmaintainers = [\n  {name = \"Sijmen Huizenga\"}\n]\n\n[project.optional-dependencies]\ntimezone = [\"pytz\"]\n\n[project.urls]\nDocumentation = \"https://schedule.readthedocs.io\"\nRepository = \"https://github.com/dbader/schedule.git\"\nIssues = \"https://github.com/dbader/schedule/issues\"\nChangelog = \"https://github.com/dbader/schedule/blob/master/HISTORY.rst\""
+        }
+      ],
+      "explanation": "Evidence E084 demonstrates that Job.at imports pytz on demand inside the conditional block when a timezone is provided. Evidence E043 confirms that pyproject.toml lists no core runtime dependencies while declaring pytz as an optional dependency under [project.optional-dependencies].",
+      "missing_evidence": [],
+      "limitations": [],
+      "human_review_recommended": false,
+      "human_review_reason": null,
+      "validation_errors": [],
+      "correction_attempted": false,
+      "execution_error": null,
+      "is_mock": false
+    },
+    {
+      "claim_id": "C9",
+      "original_claim": "Schedule includes a built-in background daemon thread runner out of the box so callers do not need to manage threading.",
+      "status": "validated",
+      "classification": "contradicted",
+      "raw_model_classification": "contradicted",
+      "referenced_evidence_ids": [
+        "E008"
+      ],
+      "citations": [
+        {
+          "evidence_id": "E008",
+          "snapshot_id": "565f2c24576e",
+          "evidence_index_id": "4e849da2985d0b48",
+          "file_path": "docs/background-execution.rst",
+          "start_line": 1,
+          "end_line": 50,
+          "permalink": "https://github.com/dbader/schedule/blob/82a43db1b938d8fdf60103bd41f329e06c8d3651/docs/background-execution.rst#L1-L50",
+          "evidence_type": "documentation",
+          "excerpt": "Run in the background\n=====================\n\nOut of the box it is not possible to run the schedule in the background.\nHowever, you can create a thread yourself and use it to run jobs without blocking the main thread.\nThis is an example of how you could do this:\n\n.. code-block:: python\n\n    import threading\n    import time\n\n    import schedule\n\n\n    def run_continuously(interval=1):\n        \"\"\"Continuously run, while executing pending jobs at each\n        elapsed time interval.\n        @return cease_continuous_run: threading. Event which can\n        be set to cease continuous run. Please note that it is\n        *intended behavior that run_continuously() does not run\n        missed jobs*. For example, if you've registered a job that\n        should run every minute and you set a continuous run\n        interval of one hour then your job won't be run 60 times\n        at each interval but only once.\n        \"\"\"\n        cease_continuous_run = threading.Event()\n\n        class ScheduleThread(threading.Thread):\n            @classmethod\n            def run(cls):\n                while not cease_continuous_run.is_set():\n                    schedule.run_pending()\n                    time.sleep(interval)\n\n        continuous_thread = ScheduleThread()\n        continuous_thread.start()\n        return cease_continuous_run\n\n\n    def background_job():\n        print('Hello from the background thread')\n\n\n    schedule.every().second.do(background_job)\n\n    # Start the background thread\n    stop_run_continuously = run_continuously()\n\n    # Do some other things..."
+        }
+      ],
+      "explanation": "The documentation in docs/background-execution.rst explicitly states that out of the box it is not possible to run the schedule in the background and that callers must create and manage threads themselves.",
+      "missing_evidence": [],
+      "limitations": [],
+      "human_review_recommended": false,
+      "human_review_reason": null,
+      "validation_errors": [],
+      "correction_attempted": false,
+      "execution_error": null,
+      "is_mock": false
+    }
+  ],
+  "questions": [
+    {
+      "question_id": "Q1",
+      "is_follow_up": false,
+      "parent_question_id": null,
+      "related_claim_id": "C2",
+      "relevant_evidence_ids": [
+        "E052",
+        "E191"
+      ],
+      "citations": [
+        {
+          "evidence_id": "E052",
+          "snapshot_id": "565f2c24576e",
+          "evidence_index_id": "4e849da2985d0b48",
+          "file_path": "schedule/__init__.py",
+          "start_line": 89,
+          "end_line": 101,
+          "permalink": "https://github.com/dbader/schedule/blob/82a43db1b938d8fdf60103bd41f329e06c8d3651/schedule/__init__.py#L89-L101",
+          "evidence_type": "python_method",
+          "excerpt": "    def run_pending(self) -> None:\n        \"\"\"\n        Run all jobs that are scheduled to run.\n\n        Please note that it is *intended behavior that run_pending()\n        does not run missed jobs*. For example, if you've registered a job\n        that should run every minute and you only call run_pending()\n        in one hour increments then your job won't be run 60 times in\n        between but only once.\n        \"\"\"\n        runnable_jobs = (job for job in self.jobs if job.should_run)\n        for job in sorted(runnable_jobs):\n            self._run_job(job)"
+        },
+        {
+          "evidence_id": "E191",
+          "snapshot_id": "565f2c24576e",
+          "evidence_index_id": "4e849da2985d0b48",
+          "file_path": "test_schedule.py",
+          "start_line": 1387,
+          "end_line": 1425,
+          "permalink": "https://github.com/dbader/schedule/blob/82a43db1b938d8fdf60103bd41f329e06c8d3651/test_schedule.py#L1387-L1425",
+          "evidence_type": "test_code",
+          "excerpt": "    def test_run_pending(self):\n        \"\"\"Check that run_pending() runs pending jobs.\n        We do this by overriding datetime.datetime with mock objects\n        that represent increasing system times.\n\n        Please note that it is *intended behavior that run_pending() does not\n        run missed jobs*. For example, if you've registered a job that\n        should run every minute and you only call run_pending() in one hour\n        increments then your job won't be run 60 times in between but\n        only once.\n        \"\"\"\n        mock_job = make_mock_job()\n\n        with mock_datetime(2010, 1, 6, 12, 15):\n            every().minute.do(mock_job)\n            every().hour.do(mock_job)\n            every().day.do(mock_job)\n            every().sunday.do(mock_job)\n            schedule.run_pending()\n            assert mock_job.call_count == 0\n\n        with mock_datetime(2010, 1, 6, 12, 16):\n            schedule.run_pending()\n            assert mock_job.call_count == 1\n\n        with mock_datetime(2010, 1, 6, 13, 16):\n            mock_job.reset_mock()\n            schedule.run_pending()\n            assert mock_job.call_count == 2\n\n        with mock_datetime(2010, 1, 7, 13, 16):\n            mock_job.reset_mock()\n            schedule.run_pending()\n            assert mock_job.call_count == 3\n\n        with mock_datetime(2010, 1, 10, 13, 16):\n            mock_job.reset_mock()\n            schedule.run_pending()\n            assert mock_job.call_count == 4"
+        }
+      ],
+      "technical_question": "Explain how Scheduler.run_pending() handles jobs that were scheduled to run multiple times while the scheduler was inactive (e.g. if a job is scheduled every minute and run_pending() is called only once an hour).",
+      "assessment_objective": "Evaluate understanding of how missed job occurrences are handled by Scheduler.run_pending and its intentional design to avoid catch-up execution.",
+      "expected_answer_criteria": [
+        "Identifies that run_pending evaluates job.should_run without catching up on missed executions.",
+        "Explains that if multiple intervals pass, the job runs only once rather than being executed multiple times to make up for missed periods.",
+        "References the design documentation or docstring behavior indicating this is intentional."
+      ],
+      "common_misconceptions": [
+        "Assuming the scheduler queues up all missed executions and runs them sequentially in a catch-up loop."
+      ],
+      "provisional_rubric": [
+        {
+          "score": 0,
+          "description": "Fails to answer or claims that missed jobs are automatically caught up and executed multiple times."
+        },
+        {
+          "score": 1,
+          "description": "Vaguely mentions execution but is confused about whether missed runs occur."
+        },
+        {
+          "score": 2,
+          "description": "Correctly states that missed jobs are not run multiple times, but lacks detail on how should_run works."
+        },
+        {
+          "score": 3,
+          "description": "Clearly explains that run_pending iterates over runnable jobs based on should_run and intentionally drops/ignores intermediate missed intervals."
+        },
+        {
+          "score": 4,
+          "description": "Comprehensive explanation referencing the specific design behavior and code logic where only current due jobs execute once per check interval."
+        }
+      ]
+    },
+    {
+      "question_id": "Q2",
+      "is_follow_up": false,
+      "parent_question_id": null,
+      "related_claim_id": "C9",
+      "relevant_evidence_ids": [
+        "E008"
+      ],
+      "citations": [
+        {
+          "evidence_id": "E008",
+          "snapshot_id": "565f2c24576e",
+          "evidence_index_id": "4e849da2985d0b48",
+          "file_path": "docs/background-execution.rst",
+          "start_line": 1,
+          "end_line": 50,
+          "permalink": "https://github.com/dbader/schedule/blob/82a43db1b938d8fdf60103bd41f329e06c8d3651/docs/background-execution.rst#L1-L50",
+          "evidence_type": "documentation",
+          "excerpt": "Run in the background\n=====================\n\nOut of the box it is not possible to run the schedule in the background.\nHowever, you can create a thread yourself and use it to run jobs without blocking the main thread.\nThis is an example of how you could do this:\n\n.. code-block:: python\n\n    import threading\n    import time\n\n    import schedule\n\n\n    def run_continuously(interval=1):\n        \"\"\"Continuously run, while executing pending jobs at each\n        elapsed time interval.\n        @return cease_continuous_run: threading. Event which can\n        be set to cease continuous run. Please note that it is\n        *intended behavior that run_continuously() does not run\n        missed jobs*. For example, if you've registered a job that\n        should run every minute and you set a continuous run\n        interval of one hour then your job won't be run 60 times\n        at each interval but only once.\n        \"\"\"\n        cease_continuous_run = threading.Event()\n\n        class ScheduleThread(threading.Thread):\n            @classmethod\n            def run(cls):\n                while not cease_continuous_run.is_set():\n                    schedule.run_pending()\n                    time.sleep(interval)\n\n        continuous_thread = ScheduleThread()\n        continuous_thread.start()\n        return cease_continuous_run\n\n\n    def background_job():\n        print('Hello from the background thread')\n\n\n    schedule.every().second.do(background_job)\n\n    # Start the background thread\n    stop_run_continuously = run_continuously()\n\n    # Do some other things..."
+        }
+      ],
+      "technical_question": "Describe how background execution of scheduled jobs is supported out-of-the-box by the library, and what responsibility falls on the caller regarding thread management.",
+      "assessment_objective": "Assess knowledge of background execution capabilities and threading requirements in the schedule library.",
+      "expected_answer_criteria": [
+        "Clarifies that there is no built-in background daemon thread runner included out-of-the-box in the library core.",
+        "Explains that callers must implement their own threading mechanism (such as using threading.Thread with schedule.run_pending()) if non-blocking execution is required."
+      ],
+      "common_misconceptions": [
+        "Believing that schedule provides native background worker threads or built-in async runners without manual thread setup."
+      ],
+      "provisional_rubric": [
+        {
+          "score": 0,
+          "description": "Incorrectly asserts that a built-in background runner is provided out of the box."
+        },
+        {
+          "score": 1,
+          "description": "Provides conflicting or unclear statements about threading."
+        },
+        {
+          "score": 2,
+          "description": "Recognizes that threading is needed, but is unsure whether it is built-in or custom."
+        },
+        {
+          "score": 3,
+          "description": "Correctly identifies that no built-in background thread runner exists and custom thread management is required."
+        },
+        {
+          "score": 4,
+          "description": "Thoroughly details the lack of native background execution and references standard user-space patterns for running continuous threads."
+        }
+      ]
+    },
+    {
+      "question_id": "Q3",
+      "is_follow_up": false,
+      "parent_question_id": null,
+      "related_claim_id": "C6",
+      "relevant_evidence_ids": [
+        "E044"
+      ],
+      "citations": [
+        {
+          "evidence_id": "E044",
+          "snapshot_id": "565f2c24576e",
+          "evidence_index_id": "4e849da2985d0b48",
+          "file_path": "requirements-dev.txt",
+          "start_line": 1,
+          "end_line": 11,
+          "permalink": "https://github.com/dbader/schedule/blob/82a43db1b938d8fdf60103bd41f329e06c8d3651/requirements-dev.txt#L1-L11",
+          "evidence_type": "dependency_manifest",
+          "excerpt": "docutils\nPygments\npytest\npytest-cov\npytest-flake8\nSphinx\nblack==20.8b1\nclick==8.0.4\nmypy\npytz\ntypes-pytz"
+        }
+      ],
+      "technical_question": "Explain why the presence of pytest in requirements-dev.txt is insufficient to prove that the test suite has successfully passed.",
+      "assessment_objective": "Evaluate reasoning regarding dependency declarations versus actual empirical test execution and test results verification.",
+      "expected_answer_criteria": [
+        "Distinguishes between declaring development dependencies (like pytest) and executing the test suite.",
+        "Explains that dependency listing only indicates availability of testing tools, not that tests were run or passed."
+      ],
+      "common_misconceptions": [
+        "Assuming that having testing frameworks installed or listed in requirements guarantees successful test execution."
+      ],
+      "provisional_rubric": [
+        {
+          "score": 0,
+          "description": "Argues that listing pytest in requirements proves tests have passed."
+        },
+        {
+          "score": 1,
+          "description": "Confuses package installation with test execution results."
+        },
+        {
+          "score": 2,
+          "description": "Acknowledges they are separate concepts but fails to articulate why one doesn't imply the other."
+        },
+        {
+          "score": 3,
+          "description": "Clearly explains that requirements specify dependencies, while test passage requires execution logs or CI results."
+        },
+        {
+          "score": 4,
+          "description": "Articulates rigorous evidence standards, distinguishing static configuration/dependencies from dynamic test execution outcomes."
+        }
+      ]
+    }
+  ],
+  "answer_evaluations": [
+    {
+      "question_id": "Q1",
+      "status": "evaluated",
+      "correct_concepts_demonstrated": [
+        "Identifies that missed jobs are not run multiple times and that only a single execution occurs after an extended delay."
+      ],
+      "missing_or_incorrect_concepts": [
+        "Fails to explain how job.should_run determines due jobs or the exact mechanism preventing catch-up executions."
+      ],
+      "reasoning_feedback": "The student correctly identifies the core behavior that the job runs only once after an hour instead of catching up on all missed intervals. However, they explicitly note uncertainty regarding the internal check or property (job.should_run), which prevents them from scoring higher.",
+      "provisional_score": 2,
+      "recommended_learning_intervention": "Review schedule library's run_pending method implementation and the job.should_run property to understand how execution intervals are checked without catch-up queuing.",
+      "follow_up_justified": true,
+      "follow_up_focus": "Ask the student to explain how job.should_run determines whether a job is ready to run.",
+      "referenced_evidence_ids": [
+        "E052"
+      ],
+      "citations": [
+        {
+          "evidence_id": "E052",
+          "snapshot_id": "565f2c24576e",
+          "evidence_index_id": "4e849da2985d0b48",
+          "file_path": "schedule/__init__.py",
+          "start_line": 89,
+          "end_line": 101,
+          "permalink": "https://github.com/dbader/schedule/blob/82a43db1b938d8fdf60103bd41f329e06c8d3651/schedule/__init__.py#L89-L101",
+          "evidence_type": "python_method",
+          "excerpt": "    def run_pending(self) -> None:\n        \"\"\"\n        Run all jobs that are scheduled to run.\n\n        Please note that it is *intended behavior that run_pending()\n        does not run missed jobs*. For example, if you've registered a job\n        that should run every minute and you only call run_pending()\n        in one hour increments then your job won't be run 60 times in\n        between but only once.\n        \"\"\"\n        runnable_jobs = (job for job in self.jobs if job.should_run)\n        for job in sorted(runnable_jobs):\n            self._run_job(job)"
+        }
+      ],
+      "validation_errors": [],
+      "execution_error": null,
+      "is_mock": false
+    }
+  ],
+  "follow_up_questions": [
+    {
+      "question_id": "Q1_F1",
+      "is_follow_up": true,
+      "parent_question_id": "Q1",
+      "related_claim_id": "C2",
+      "relevant_evidence_ids": [
+        "E052"
+      ],
+      "citations": [
+        {
+          "evidence_id": "E052",
+          "snapshot_id": "565f2c24576e",
+          "evidence_index_id": "4e849da2985d0b48",
+          "file_path": "schedule/__init__.py",
+          "start_line": 89,
+          "end_line": 101,
+          "permalink": "https://github.com/dbader/schedule/blob/82a43db1b938d8fdf60103bd41f329e06c8d3651/schedule/__init__.py#L89-L101",
+          "evidence_type": "python_method",
+          "excerpt": "    def run_pending(self) -> None:\n        \"\"\"\n        Run all jobs that are scheduled to run.\n\n        Please note that it is *intended behavior that run_pending()\n        does not run missed jobs*. For example, if you've registered a job\n        that should run every minute and you only call run_pending()\n        in one hour increments then your job won't be run 60 times in\n        between but only once.\n        \"\"\"\n        runnable_jobs = (job for job in self.jobs if job.should_run)\n        for job in sorted(runnable_jobs):\n            self._run_job(job)"
+        }
+      ],
+      "technical_question": "Explain how the job.should_run property is evaluated within Scheduler.run_pending() to determine if a job is ready to run, and how this mechanism prevents the execution of missed jobs when the scheduler is inactive.",
+      "assessment_objective": "Assess understanding of how job.should_run filters runnable jobs and prevents catch-up executions during delayed run_pending() calls.",
+      "expected_answer_criteria": [
+        "Identifies that run_pending filters self.jobs using job.should_run.",
+        "Explains that should_run checks if the current time is greater than or equal to the job's next run time.",
+        "Connects this evaluation to why missed intervals do not trigger multiple catch-up runs."
+      ],
+      "common_misconceptions": [
+        "Believing that run_pending iterates over all missed timestamps and executes jobs retroactively.",
+        "Assuming that job.should_run counts the exact number of missed intervals rather than a simple boolean threshold check."
+      ],
+      "provisional_rubric": [
+        {
+          "score": 0,
+          "description": "Provides no answer or completely incorrect statements unrelated to job.should_run."
+        },
+        {
+          "score": 1,
+          "description": "Mentions job.should_run exists but fails to explain how it determines if a job is due or how it prevents catch-up executions."
+        },
+        {
+          "score": 2,
+          "description": "Identifies that should_run checks if the job is due based on time, but provides a weak explanation of how it avoids running missed intervals multiple times."
+        },
+        {
+          "score": 3,
+          "description": "Correctly explains that should_run evaluates whether the current time meets or exceeds the scheduled next run time, preventing multiple executions for skipped intervals."
+        },
+        {
+          "score": 4,
+          "description": "Comprehensively explains that run_pending uses job.should_run as a boolean filter comparing current time against the next scheduled run, ensuring only a single execution occurs even if multiple intervals have passed."
+        }
+      ]
+    }
+  ],
+  "reassessment": null,
+  "call_metrics": [
+    {
+      "call_id": "call_001",
+      "stage": "claim_audit:C1",
+      "attempt_number": 1,
+      "status": "succeeded",
+      "error_detail": null,
+      "model_id": "gemini-3.5-flash-lite",
+      "thinking_level": "medium",
+      "is_mock": false,
+      "latency_ms": 46539.14,
+      "input_tokens": 2654,
+      "output_tokens": 106,
+      "thought_tokens": 559,
+      "total_tokens": 3319,
+      "estimated_paid_usd": 0.002459
+    },
+    {
+      "call_id": "call_002",
+      "stage": "claim_audit:C2",
+      "attempt_number": 1,
+      "status": "succeeded",
+      "error_detail": null,
+      "model_id": "gemini-3.5-flash-lite",
+      "thinking_level": "medium",
+      "is_mock": false,
+      "latency_ms": 4048.77,
+      "input_tokens": 2990,
+      "output_tokens": 123,
+      "thought_tokens": 255,
+      "total_tokens": 3368,
+      "estimated_paid_usd": 0.001842
+    },
+    {
+      "call_id": "call_003",
+      "stage": "claim_audit:C3",
+      "attempt_number": 1,
+      "status": "succeeded",
+      "error_detail": null,
+      "model_id": "gemini-3.5-flash-lite",
+      "thinking_level": "medium",
+      "is_mock": false,
+      "latency_ms": 50232.0,
+      "input_tokens": 2336,
+      "output_tokens": 111,
+      "thought_tokens": 298,
+      "total_tokens": 2745,
+      "estimated_paid_usd": 0.001723
+    },
+    {
+      "call_id": "call_004",
+      "stage": "claim_audit:C4",
+      "attempt_number": 1,
+      "status": "succeeded",
+      "error_detail": null,
+      "model_id": "gemini-3.5-flash-lite",
+      "thinking_level": "medium",
+      "is_mock": false,
+      "latency_ms": 5815.86,
+      "input_tokens": 2221,
+      "output_tokens": 149,
+      "thought_tokens": 354,
+      "total_tokens": 2724,
+      "estimated_paid_usd": 0.001924
+    },
+    {
+      "call_id": "call_005",
+      "stage": "claim_audit:C5",
+      "attempt_number": 1,
+      "status": "succeeded",
+      "error_detail": null,
+      "model_id": "gemini-3.5-flash-lite",
+      "thinking_level": "medium",
+      "is_mock": false,
+      "latency_ms": 4840.43,
+      "input_tokens": 2443,
+      "output_tokens": 104,
+      "thought_tokens": 310,
+      "total_tokens": 2857,
+      "estimated_paid_usd": 0.001768
+    },
+    {
+      "call_id": "call_006",
+      "stage": "claim_audit:C6",
+      "attempt_number": 1,
+      "status": "succeeded",
+      "error_detail": null,
+      "model_id": "gemini-3.5-flash-lite",
+      "thinking_level": "medium",
+      "is_mock": false,
+      "latency_ms": 15052.05,
+      "input_tokens": 2944,
+      "output_tokens": 144,
+      "thought_tokens": 846,
+      "total_tokens": 3934,
+      "estimated_paid_usd": 0.003358
+    },
+    {
+      "call_id": "call_007",
+      "stage": "claim_audit:C7",
+      "attempt_number": 1,
+      "status": "succeeded",
+      "error_detail": null,
+      "model_id": "gemini-3.5-flash-lite",
+      "thinking_level": "medium",
+      "is_mock": false,
+      "latency_ms": 4712.68,
+      "input_tokens": 2432,
+      "output_tokens": 128,
+      "thought_tokens": 329,
+      "total_tokens": 2889,
+      "estimated_paid_usd": 0.001872
+    },
+    {
+      "call_id": "call_008",
+      "stage": "claim_audit:C8",
+      "attempt_number": 1,
+      "status": "succeeded",
+      "error_detail": null,
+      "model_id": "gemini-3.5-flash-lite",
+      "thinking_level": "medium",
+      "is_mock": false,
+      "latency_ms": 4693.0,
+      "input_tokens": 3241,
+      "output_tokens": 151,
+      "thought_tokens": 347,
+      "total_tokens": 3739,
+      "estimated_paid_usd": 0.002217
+    },
+    {
+      "call_id": "call_009",
+      "stage": "claim_audit:C9",
+      "attempt_number": 1,
+      "status": "succeeded",
+      "error_detail": null,
+      "model_id": "gemini-3.5-flash-lite",
+      "thinking_level": "medium",
+      "is_mock": false,
+      "latency_ms": 4599.62,
+      "input_tokens": 2496,
+      "output_tokens": 124,
+      "thought_tokens": 360,
+      "total_tokens": 2980,
+      "estimated_paid_usd": 0.001959
+    },
+    {
+      "call_id": "call_010",
+      "stage": "question_generation",
+      "attempt_number": 1,
+      "status": "succeeded",
+      "error_detail": null,
+      "model_id": "gemini-3.5-flash-lite",
+      "thinking_level": "medium",
+      "is_mock": false,
+      "latency_ms": 50490.22,
+      "input_tokens": 4512,
+      "output_tokens": 1291,
+      "thought_tokens": 1755,
+      "total_tokens": 7558,
+      "estimated_paid_usd": 0.008969
+    },
+    {
+      "call_id": "call_001",
+      "stage": "answer_eval:Q1",
+      "attempt_number": 1,
+      "status": "succeeded",
+      "error_detail": null,
+      "model_id": "gemini-3.5-flash-lite",
+      "thinking_level": "medium",
+      "is_mock": false,
+      "latency_ms": 41963.68,
+      "input_tokens": 1492,
+      "output_tokens": 252,
+      "thought_tokens": 0,
+      "total_tokens": 1744,
+      "estimated_paid_usd": 0.001078
+    },
+    {
+      "call_id": "call_002",
+      "stage": "answer_eval:Q1",
+      "attempt_number": 1,
+      "status": "succeeded",
+      "error_detail": null,
+      "model_id": "gemini-3.5-flash-lite",
+      "thinking_level": "medium",
+      "is_mock": false,
+      "latency_ms": 37920.49,
+      "input_tokens": 1468,
+      "output_tokens": 297,
+      "thought_tokens": 136,
+      "total_tokens": 1901,
+      "estimated_paid_usd": 0.001183
+    },
+    {
+      "call_id": "call_003",
+      "stage": "answer_eval:Q1",
+      "attempt_number": 1,
+      "status": "succeeded",
+      "error_detail": null,
+      "model_id": "gemini-3.5-flash-lite",
+      "thinking_level": "medium",
+      "is_mock": false,
+      "latency_ms": 6321.95,
+      "input_tokens": 1473,
+      "output_tokens": 269,
+      "thought_tokens": 393,
+      "total_tokens": 2135,
+      "estimated_paid_usd": 0.002097
+    },
+    {
+      "call_id": "call_004",
+      "stage": "follow_up:Q1_F1",
+      "attempt_number": 1,
+      "status": "succeeded",
+      "error_detail": null,
+      "model_id": "gemini-3.5-flash-lite",
+      "thinking_level": "medium",
+      "is_mock": false,
+      "latency_ms": 7076.62,
+      "input_tokens": 938,
+      "output_tokens": 533,
+      "thought_tokens": 0,
+      "total_tokens": 1471,
+      "estimated_paid_usd": 0.001614
+    },
+    {
+      "call_id": "call_005",
+      "stage": "answer_eval:Q1",
+      "attempt_number": 1,
+      "status": "succeeded",
+      "error_detail": null,
+      "model_id": "gemini-3.5-flash-lite",
+      "thinking_level": "medium",
+      "is_mock": false,
+      "latency_ms": 40638.04,
+      "input_tokens": 1492,
+      "output_tokens": 209,
+      "thought_tokens": 994,
+      "total_tokens": 2695,
+      "estimated_paid_usd": 0.003455
+    }
+  ],
+  "total_latency_ms": 324944.55,
+  "total_input_tokens": 35132,
+  "total_output_tokens": 3991,
+  "total_thought_tokens": 6936,
+  "estimated_paid_usd": 0.037518
+}
