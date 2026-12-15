@@ -1,0 +1,35 @@
+{
+  "dataset_role": "live_demonstration_scenario",
+  "repository": "pallets/itsdangerous",
+  "repo_url": "https://github.com/pallets/itsdangerous",
+  "pinned_commit_sha": "672971d66a2ef9f85151e53283113f33d642dabd",
+  "license_spdx": "BSD-3-Clause",
+  "project_title": "ItsDangerous — Cryptographic Data Signing in Python",
+  "project_description": "Sign untrusted strings and JSON payloads with HMAC and timestamps so tampering or expiration is detected before deserializing.",
+  "claims": [
+    {
+      "claim_id": "C1",
+      "claim": "TimestampSigner.unsign checks signature age against max_age and raises SignatureExpired when expired.",
+      "expected_classification": "supported",
+      "verified_source": "src/itsdangerous/timed.py#L132-L158 (E103)"
+    },
+    {
+      "claim_id": "C2",
+      "claim": "HMACAlgorithm uses SHA-512 as its default_digest_method out of the box.",
+      "expected_classification": "contradicted",
+      "verified_source": "src/itsdangerous/signer.py#L48-L64 (E084: defaults to _lazy_sha1 / SHA1)"
+    },
+    {
+      "claim_id": "C3",
+      "claim": "The repository includes side-channel timing benchmarks proving verify_signature resists remote network jitter attacks.",
+      "expected_classification": "insufficient_evidence",
+      "verified_source": "No remote network jitter benchmark exists in the repository."
+    }
+  ],
+  "sample_defence_answers": {
+    "if_asked_about_HMACAlgorithm_partial": "HMACAlgorithm stores digest_method and calls hmac.new in get_signature, defaulting to a hash helper via default_digest_method rather than SHA-512, though I am not completely sure whether it uses SHA-1 or SHA-256 or why staticmethod is used.",
+    "if_asked_about_HMACAlgorithm_revised": "HMACAlgorithm.default_digest_method defaults to staticmethod(_lazy_sha1) (SHA1), and __init__ falls back to self.default_digest_method when digest_method is None before get_signature calls hmac.new(key, msg=value, digestmod=self.digest_method).",
+    "if_asked_about_TimestampSigner_partial": "TimestampSigner.unsign checks max_age against the decoded timestamp and raises SignatureExpired if it is too old, though I have not checked how malformed or missing timestamps are handled.",
+    "if_asked_about_TimestampSigner_revised": "TimestampSigner.unsign first raises BadTimeSignature if ts_int is None (missing/malformed timestamp), then computes age = self.get_timestamp() - ts_int and raises SignatureExpired if age > max_age."
+  }
+}

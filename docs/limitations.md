@@ -1,6 +1,25 @@
-# Known Limitations & Security Controls
+# Known Limitations, Prior Art & Security Controls
 
-## Security Controls Enforced (Milestones 1–3)
+## Positioning & Non-Claims
+
+Project Evidence Lab is a **repository-grounded technical claim-auditing and formative assessment system** designed as a potential **complementary aid** to human mentors and existing institutional ecosystems (such as Atrisi), **not** as an automated replacement for human evaluation.
+
+Accordingly, Project Evidence Lab explicitly does **not** claim:
+- World-first innovation or absence of prior art.
+- General `100%` classification or retrieval accuracy across arbitrary repositories.
+- Proof of individual authorship or cheating/AI-usage detection.
+- Psychometrically validated automated grading or autonomous hiring/placement decisions.
+
+## Prior Art Context
+
+Technical assessment, portfolio inspection, and repository-grounded viva workflows have established prior art across industry platforms and tooling—including coding assessment platforms (e.g., HackerRank, CodeSignal) and AI-assisted viva/portfolio tools (e.g., Project Viva, ProofFolio). Rather than claiming an unprecedented category, Project Evidence Lab focuses on combining five bounded engineering controls in one open, reproducible workflow:
+1. Explicit claim-by-claim classification (`supported` / `contradicted` / `insufficient_evidence`).
+2. Snapshot- and evidence-index-pinned structural citation validation.
+3. Unrevealed pre-submission 0–4 formative rubrics.
+4. Targeted learning interventions + bounded single-gap reassessment (`<=2` follow-ups).
+5. Reproducible comparative evaluation (`B0` vs. `B1` vs. `S1`) separating execution errors from semantic classifications.
+
+## Security Controls Enforced (Milestones 1–4 Prep)
 
 1. **Approved Hosts & Manual Redirects:** Outbound ingestion requests are restricted to approved HTTPS GitHub hosts with manual `follow_redirects=False` validation.
 2. **No Untrusted Code Execution or Model Tools:** Repository code is parsed statically via `ast.parse` and `tomllib.loads` only; Gemini calls disable web browsing, code execution, and filesystem tools.
@@ -13,14 +32,15 @@
    - `validate_evidence_references` and `validate_loaded_snapshot` verify IDs against `visible_ids`, `snapshot_id`, `evidence_index_id`, `inventory` file line counts, excerpt line counts, and regenerated `https://github.com/...` permalinks.
    - Structural validation confirms consistency against the loaded snapshot; it does **not** constitute independent proof of source authenticity or semantic evidence relevance.
    - Repair prompts include actual complete source evidence blocks and validate against the repair prompt's actual `visible_ids`.
-7. **API Credential & Public Demo Isolation:** `GEMINI_API_KEY` and `APP_ACCESS_CODE` stay strictly server-side in gitignored `.env` / host secrets, never printed or logged. Public visitors default to Cached Demonstration Mode (`demo/cached_schedule_demo.json`, clearly badged `NOT LIVE INFERENCE`); Live Repository Analysis, Screen 3 submissions, and reassessments **fail closed** when `APP_ACCESS_CODE` is unset, verify `hmac.compare_digest`, prevent duplicate reruns via fingerprinting, and enforce a cumulative session request budget (`MAX_SESSION_MODEL_CALLS=25`) across all client instances, failed attempts, and retries.
+7. **Fail-Closed Access Control & Cumulative Quota Protection:** `GEMINI_API_KEY` and `APP_ACCESS_CODE` stay strictly server-side in gitignored `.env` / host secrets, never printed or logged. Public visitors default to Cached Demonstration Mode (`demo/cached_schedule_demo.json`, clearly badged `NOT LIVE INFERENCE`); Live Repository Analysis, Screen 3 submissions, and reassessments **fail closed** when `APP_ACCESS_CODE` is unset, verify `hmac.compare_digest`, prevent duplicate reruns via fingerprinting, assign instance-unique `call_id`s across separate clients, and enforce a cumulative session request budget (`MAX_SESSION_MODEL_CALLS=25`, including failed attempts and retries).
 8. **Report Export Hardening:** `core/report.py` HTML-escapes all untrusted titles, descriptions, claims, repository excerpts, model explanations, and student answers (`html.escape(..., quote=True)`), strips/blocks non-`https://github.com` links (`safe_github_href`), and re-runs `sanitize_text_for_model` before export.
 
-## Current Scope & Analytical Limitations
+## Analytical, Benchmark & Educational Limitations
 
-- **Live Model Availability & Latency Variance:** During live API verification (`gemini-3.5-flash-lite`, `google-genai 3.9.0`, `interactions.create`, `thinking_level="medium"`), individual calls succeeded cleanly without execution errors across development and benchmark runs, though per-call latency varied noticeably (`4.3s` to `70.4s`, benchmark average `28.35s`/claim for S1 vs `20.71s` B0 and `19.34s` B1). Also, `google-genai` `interactions.create(..., timeout=...)` did not abort a ~70s queued server response at 60s.
-- **Benchmark Sample Size & Naive B1 Scope:** The held-out benchmark evaluated `12` claims across `2` Python repositories (`theskumar/python-dotenv`, `nanotaboada/python-samples-fastapi-restful`). While S1 achieved `12/12` (`1.0000` Macro F1) vs `5/12` for both B0 (`0.3111` Macro F1) and B1 (`0.3443` Macro F1), a 12-claim benchmark is a small-scale controlled evaluation rather than proof of production generalization. Additionally, B1 packed repository files alphabetically within an 18,000-char cap (which on `python-dotenv` filled entirely with `CHANGELOG.md` and `README.md`, illustrating why naive alphabetical truncation misses implementation files).
-- **Automated Verification Bounds:** The `55` `pytest` tests include `AppTest` integration checks on fail-closed `APP_ACCESS_CODE`, cumulative multi-client budgets, unique `call_id`s, `_refresh_report_object()` telemetry updates, and report sanitization. In the live browser check (`localhost:8509`), fail-closed Screen 1 gating and clicking `"Download HTML Capability Report"` (`HTTP 200 OK`, `text/html; charset=utf-8`, `6,614` compressed bytes) were directly observed, though the agent browser blocks saving `text/html` files locally to disk and caps body inspection previews at 2,048 characters.
+- **Unvalidated Educational Outcomes:** The 0–4 rubric descriptors, formative recommendations, single-gap reassessment workflow, and illustrative mentor time/ROI calculations have **not** been validated in a classroom study, comparative pedagogy experiment, or psychometric reliability audit. All scores remain provisional formative indicators subject to human mentor review.
+- **Benchmark Sample Size & Naive B1 Scope:** The held-out benchmark evaluated `12` claims across `2` Python repositories (`theskumar/python-dotenv`, `nanotaboada/python-samples-fastapi-restful`), alongside `9` development claims on `dbader/schedule`. While S1 achieved `12/12` (`1.0000` Macro F1) vs. `5/12` for both B0 (`0.3111` Macro F1) and B1 (`0.3443` Macro F1), a 12-claim benchmark is a small-scale controlled evaluation rather than proof of general production accuracy or universal `100%` reliability. Additionally, B1 packed repository files alphabetically within an 18,000-char cap (which on `python-dotenv` filled entirely with `CHANGELOG.md` and `README.md`, illustrating why naive alphabetical truncation misses implementation files).
+- **Live Model Availability & Latency Variance:** During live API verification (`gemini-3.5-flash-lite`, `google-genai 3.9.0`, `interactions.create`, `thinking_level="medium"`), individual calls succeeded cleanly across development and benchmark runs, though per-call latency varied noticeably (`4.3s` to `70.4s`; benchmark average `28.35s`/claim for S1 vs. `20.71s` B0 and `19.34s` B1). Also, `google-genai` `interactions.create(..., timeout=...)` did not abort a ~70s queued server response at 60s.
+- **Automated Verification Bounds:** The `55` `pytest` tests verify deterministic engineering, fail-closed `APP_ACCESS_CODE`, cumulative multi-client budgets, unique `call_id`s, `_refresh_report_object()` telemetry updates, and report sanitization using synthetic fixtures / mocked SDK responses. Live browser checks (`localhost:8509`) observed fail-closed Screen 1 gating and `"Download HTML Capability Report"` (`HTTP 200 OK`, `text/html; charset=utf-8`, `6,614` compressed bytes), while saving `text/html` to disk in the automated browser sandbox is blocked by sandbox policy.
 - **Language Coverage:** Only Python (`.py`), Markdown/reStructuredText (`.md`, `.rst`, `README*`), and Python dependency manifests are indexed.
 - **Static Analysis Only:** Static inspection cannot prove runtime execution, test pass/fail status, throughput benchmarks, or individual student authorship/honesty.
 - **Prompt Injection Defense Boundary:** Tag delimiters, system-instruction separation, tool removal, strict `ConfigDict(extra="forbid")` schemas, ID consistency checks, and citation validation reduce injection risk but do not provide complete immunity.

@@ -235,7 +235,7 @@ def build_html_report(
     </header>
 
     <div class="disclaimer">
-      <strong>Scope &amp; Human-Review Notice:</strong> This report summarizes static AST evidence and structured rubric evaluations. It does not prove individual authorship, detect cheating, or replace human mentor evaluation.
+      <strong>Scope &amp; Human-Review Notice:</strong> Project Evidence Lab is a complementary formative assessment and claim-auditing aid, not a replacement for human mentors or validated automated grading. This report summarizes static AST evidence and unvalidated 0–4 formative rubric evaluations; small-scale benchmark results do not establish general accuracy, prove individual authorship, detect cheating, or determine hiring eligibility.
     </div>
 
     <div class="metrics">

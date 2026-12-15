@@ -209,7 +209,7 @@ def _render_header_and_nav() -> None:
         """
         <div class="pel-header">
           <p class="pel-title">Project Evidence Lab</p>
-          <p class="pel-subtitle">From project submissions to demonstrable human capability — Claim → Evidence → Defence → Intervention → Reassessment</p>
+          <p class="pel-subtitle">Repository-grounded technical claim-auditing and formative assessment — converting project claims into traceable evidence, technical defence, and targeted learning interventions.</p>
         </div>
         """,
         unsafe_allow_html=True,
@@ -782,8 +782,10 @@ def _render_screen_4_report() -> None:
     is_demo = bool(st.session_state.get("is_cached_demo"))
 
     st.warning(
-        "**Human-Review & Scope Notice:** Project Evidence Lab connects repository evidence with rubric-based defence "
-        "evaluations. It does not establish individual authorship, detect cheating, or make automated hiring decisions."
+        "**Human-Review & Scope Notice:** Project Evidence Lab is a formative claim-auditing and technical defence aid "
+        "designed to complement institutional mentor workflows rather than replace them. Outcomes from its 0–4 rubric and "
+        "small-scale benchmark are not psychometrically validated; it does not establish individual authorship, detect "
+        "cheating, provide validated automated grading, or make hiring decisions."
     )
 
     c1, c2, c3, c4, c5 = st.columns(5)
