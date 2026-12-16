@@ -490,3 +490,46 @@ def test_concurrent_slot_reservation_prevents_oversubscription(monkeypatch) -> N
     used_after, _ = app_mod._get_app_wide_budget()
     assert used_after == 0
     st.cache_resource.clear()
+
+
+def test_html_report_displays_zero_initial_reassessment_score() -> None:
+    from core.schemas import AnswerEvaluationResult, ReassessmentRecord
+
+    report = Milestone2Report.model_validate_json(DEMO_PATH.read_text(encoding="utf-8"))
+    zero_eval = AnswerEvaluationResult(
+        question_id="Q1",
+        status="evaluated",
+        correct_concepts_demonstrated=[],
+        missing_or_incorrect_concepts=["Missed core mechanism"],
+        reasoning_feedback="Initial response scored zero.",
+        provisional_score=0,
+        recommended_learning_intervention="Review source code.",
+        follow_up_justified=True,
+    )
+    improved_eval = zero_eval.model_copy(
+        update={
+            "provisional_score": 4,
+            "reasoning_feedback": "Revised response covers all criteria.",
+        }
+    )
+    report_with_zero = report.model_copy(
+        update={
+            "answer_evaluations": [zero_eval],
+            "reassessment": ReassessmentRecord(
+                question_id="Q1",
+                prior_score=0,
+                revised_student_answer="Revised complete explanation.",
+                evaluation=improved_eval,
+            ),
+        }
+    )
+    html_out = build_html_report(
+        report=report_with_zero,
+        project_title="Zero Score Regression",
+        project_description="Check 0 / 4 formatting.",
+        student_answers={"Q1": "Initial incomplete answer."},
+        is_cached_demo=False,
+    )
+    assert "0 / 4 &rarr; 4 / 4" in html_out
+    assert "Score Change:</strong>  / 4" not in html_out
+

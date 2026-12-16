@@ -13,7 +13,8 @@ from core.schemas import ClaimClassification, Milestone2Report
 
 def _esc(val: object) -> str:
     """Escape untrusted text for safe HTML rendering and sanitize any residual secret patterns."""
-    sanitized, _ = sanitize_text_for_model(str(val or ""), evidence_id="report", file_path="html_export")
+    text = "" if val is None else str(val)
+    sanitized, _ = sanitize_text_for_model(text, evidence_id="report", file_path="html_export")
     return html.escape(sanitized, quote=True)
 
 
@@ -168,11 +169,13 @@ def build_html_report(
     if report.reassessment is not None:
         ra = report.reassessment
         new_score = ra.evaluation.provisional_score
+        prior_disp = f"{ra.prior_score} / 4" if ra.prior_score is not None else "N/A"
+        new_disp = f"{new_score} / 4" if new_score is not None else f"Not Scored ({ra.evaluation.status})"
         reassess_html = f"""
         <section>
           <h2>Single-Gap Reassessment</h2>
           <div class="card">
-            <p><strong>Question:</strong> {_esc(ra.question_id)} · <strong>Score Change:</strong> {_esc(ra.prior_score)} / 4 &rarr; {_esc(new_score)} / 4</p>
+            <p><strong>Question:</strong> {_esc(ra.question_id)} · <strong>Score Change:</strong> {_esc(prior_disp)} &rarr; {_esc(new_disp)}</p>
             <p><strong>Revised Answer:</strong> {_esc(ra.revised_student_answer)}</p>
             <p><strong>Updated Feedback:</strong> {_esc(ra.evaluation.reasoning_feedback)}</p>
           </div>
