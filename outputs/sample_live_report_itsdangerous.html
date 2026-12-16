@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Project Evidence Lab — Capability Evidence Report (ItsDangerous — Cryptographic Data Signing in Python)</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background:#F8FAFC; color:#0F172A; margin:0; padding:32px 16px; line-height:1.55; }
+    .container { max-width:960px; margin:0 auto; }
+    header { background:#FFFFFF; border:1px solid #E2E8F0; border-radius:12px; padding:24px; margin-bottom:20px; }
+    h1 { margin:0 0 6px 0; font-size:24px; }
+    h2 { font-size:18px; margin:24px 0 12px 0; border-bottom:1px solid #E2E8F0; padding-bottom:6px; }
+    .mode-banner { display:inline-block; background:#EFF6FF; color:#1D4ED8; border:1px solid #BFDBFE; padding:4px 10px; border-radius:6px; font-size:12px; font-weight:700; margin-bottom:10px; }
+    .disclaimer { background:#FFFBEB; border:1px solid #FDE68A; color:#92400E; padding:12px 16px; border-radius:8px; font-size:13px; margin-bottom:20px; }
+    .metrics { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:12px; margin-bottom:20px; }
+    .metric { background:#FFFFFF; border:1px solid #E2E8F0; border-radius:10px; padding:14px; }
+    .metric .num { font-size:22px; font-weight:700; }
+    .metric .lbl { font-size:12px; color:#475569; }
+    .card { background:#FFFFFF; border:1px solid #E2E8F0; border-radius:10px; padding:18px; margin-bottom:14px; }
+    .card-head { display:flex; align-items:center; gap:10px; margin-bottom:8px; flex-wrap:wrap; }
+    .id-pill { font-weight:700; font-size:13px; background:#F1F5F9; padding:2px 8px; border-radius:6px; }
+    .score-pill { font-weight:700; background:#EFF6FF; color:#1D4ED8; padding:2px 8px; border-radius:6px; }
+    .claim-text { font-size:15px; font-weight:600; margin:6px 0 10px 0; }
+    .citation { background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; padding:10px; margin-top:8px; }
+    .cit-meta { font-size:13px; margin-bottom:6px; }
+    pre { background:#0F172A; color:#E2E8F0; padding:10px; border-radius:6px; overflow-x:auto; font-size:12px; margin:0; }
+    .two-col { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .intervention { background:#F0FDF4; border-left:3px solid #16A34A; padding:8px 12px; border-radius:4px; }
+    .warn { background:#FEF2F2; border-left:3px solid #DC2626; padding:8px 12px; }
+    .note { background:#FFFBEB; border-left:3px solid #D97706; padding:8px 12px; }
+    .muted { color:#475569; font-size:13px; }
+    a { color:#1D4ED8; text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    @media (max-width:640px) { .two-col { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="mode-banner">LIVE GEMINI INFERENCE</div>
+      <h1>Project Evidence Lab — Capability Evidence Report</h1>
+      <p><strong>Project:</strong> ItsDangerous — Cryptographic Data Signing in Python</p>
+      <p class="muted">Sign untrusted strings and JSON payloads with HMAC and timestamps so tampering or expiration is detected before deserializing.</p>
+      <p class="muted">
+        <strong>Repository:</strong> <a href="https://github.com/pallets/itsdangerous/tree/672971d66a2ef9f85151e53283113f33d642dabd" target="_blank" rel="noopener noreferrer">pallets/itsdangerous</a> ·
+        <strong>Commit:</strong> <code>672971d66a2e</code> ·
+        <strong>Snapshot ID:</strong> <code>8f1a816e40b3</code> ·
+        <strong>Index ID:</strong> <code>e09db93c04a617fa</code> ·
+        <strong>Model:</strong> <code>gemini-3.5-flash-lite</code>
+      </p>
+    </header>
+
+    <div class="disclaimer">
+      <strong>Scope &amp; Human-Review Notice:</strong> Project Evidence Lab is a complementary formative assessment and claim-auditing aid, not a replacement for human mentors or validated automated grading. This report summarizes static AST evidence and unvalidated 0–4 formative rubric evaluations; small-scale benchmark results do not establish general accuracy, prove individual authorship, detect cheating, or determine hiring eligibility.
+    </div>
+
+    <div class="metrics">
+      <div class="metric"><div class="num">1</div><div class="lbl">Supported Claims</div></div>
+      <div class="metric"><div class="num">1</div><div class="lbl">Contradicted Claims</div></div>
+      <div class="metric"><div class="num">1</div><div class="lbl">Insufficient Evidence</div></div>
+      <div class="metric"><div class="num">31/50</div><div class="lbl">Files Analysed</div></div>
+    </div>
+
+    <section>
+      <h2>Repository Coverage &amp; Dependencies</h2>
+      <div class="card">
+        <p><strong>Runtime Dependencies:</strong> (none declared)</p>
+        <p><strong>Optional Dependencies:</strong> (none declared)</p>
+        <p><strong>Development Dependencies:</strong> (none declared)</p>
+        <p><strong>Analysis Limitations:</strong> None reported for indexed Python/doc/manifest files.</p>
+        <p class="muted"><strong>Secret Redaction Notices:</strong> 0 boundary redaction event(s) recorded (raw secrets omitted).</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Technical Claim Audits</h2>
+      
+            <div class="card">
+              <div class="card-head">
+                <span class="id-pill">C1</span>
+                <span style="display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;background:#DCFCE7;color:#166534;">SUPPORTED</span>
+              </div>
+              <p class="claim-text">TimestampSigner.unsign checks signature age against max_age and raises SignatureExpired when expired.</p>
+              <p><strong>Evidence Explanation:</strong> Visible implementation code in src/itsdangerous/timed.py and test code in tests/test_itsdangerous/test_timed.py establish that TimestampSigner.unsign checks signature age against max_age and raises SignatureExpired when expired.</p>
+              
+              
+              <div class="sub"><strong>Missing Evidence:</strong><p class='muted'>None listed.</p></div>
+              <div class="sub"><strong>Validated Source Citations:</strong><div class="citation"><div class="cit-meta"><strong>E103</strong> · <a href="https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/src/itsdangerous/timed.py#L132-L158" target="_blank" rel="noopener noreferrer">src/itsdangerous/timed.py#L132-L158</a> (python_method)</div><pre><code>        # Signature was okay but the timestamp is actually not there or
+        # malformed. Should not happen, but we handle it anyway.
+        if ts_int is None:
+            raise BadTimeSignature(&quot;Malformed timestamp&quot;, payload=value)
+
+        # Check timestamp is not older than max_age
+        if max_age is not None:
+            age = self.get_timestamp() - ts_int
+
+            if age &gt; max_age:
+                raise SignatureExpired(
+                    f&quot;Signature age {age} &gt; {max_age} seconds&quot;,
+                    payload=value,
+                    date_signed=self.timestamp_to_datetime(ts_int),
+                )
+
+            if age &lt; 0:
+                raise SignatureExpired(
+                    f&quot;Signature age {age} &lt; 0 seconds&quot;,
+                    payload=value,
+                    date_signed=self.timestamp_to_datetime(ts_int),
+                )
+
+        if return_timestamp:
+            return value, self.timestamp_to_datetime(ts_int)
+
+        return value</code></pre></div><div class="citation"><div class="cit-meta"><strong>E156</strong> · <a href="https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/tests/test_itsdangerous/test_timed.py#L34-L43" target="_blank" rel="noopener noreferrer">tests/test_itsdangerous/test_timed.py#L34-L43</a> (test_code)</div><pre><code>    def test_max_age(self, signer, ts, freeze):
+        signed = signer.sign(&quot;value&quot;)
+        freeze.tick()
+        assert signer.unsign(signed, max_age=10) == b&quot;value&quot;
+        freeze.tick(timedelta(seconds=10))
+
+        with pytest.raises(SignatureExpired) as exc_info:
+            signer.unsign(signed, max_age=10)
+
+        assert exc_info.value.date_signed == ts</code></pre></div></div>
+            </div>
+            
+            <div class="card">
+              <div class="card-head">
+                <span class="id-pill">C2</span>
+                <span style="display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;background:#FEE2E2;color:#991B1B;">CONTRADICTED</span>
+              </div>
+              <p class="claim-text">HMACAlgorithm uses SHA-512 as its default_digest_method out of the box.</p>
+              <p><strong>Evidence Explanation:</strong> Visible evidence E084 explicitly shows that HMACAlgorithm.default_digest_method defaults to staticmethod(_lazy_sha1) (SHA-1), not SHA-512.</p>
+              
+              
+              <div class="sub"><strong>Missing Evidence:</strong><p class='muted'>None listed.</p></div>
+              <div class="sub"><strong>Validated Source Citations:</strong><div class="citation"><div class="cit-meta"><strong>E084</strong> · <a href="https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/src/itsdangerous/signer.py#L48-L64" target="_blank" rel="noopener noreferrer">src/itsdangerous/signer.py#L48-L64</a> (python_class)</div><pre><code>class HMACAlgorithm(SigningAlgorithm):
+    &quot;&quot;&quot;Provides signature generation using HMACs.&quot;&quot;&quot;
+
+    #: The digest method to use with the MAC algorithm. This defaults to
+    #: SHA1, but can be changed to any other function in the hashlib
+    #: module.
+    default_digest_method: t.Any = staticmethod(_lazy_sha1)
+
+    def __init__(self, digest_method: t.Any = None):
+        if digest_method is None:
+            digest_method = self.default_digest_method
+
+        self.digest_method: t.Any = digest_method
+
+    def get_signature(self, key: bytes, value: bytes) -&gt; bytes:
+        mac = hmac.new(key, msg=value, digestmod=self.digest_method)
+        return mac.digest()</code></pre></div></div>
+            </div>
+            
+            <div class="card">
+              <div class="card-head">
+                <span class="id-pill">C3</span>
+                <span style="display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;background:#FEF3C7;color:#92400E;">INSUFFICIENT EVIDENCE</span>
+              </div>
+              <p class="claim-text">The repository includes side-channel timing benchmarks proving verify_signature resists remote network jitter attacks.</p>
+              <p><strong>Evidence Explanation:</strong> The repository inventory and visible test files contain standard unit tests but do not include any side-channel timing benchmarks or evaluations of remote network jitter attacks.</p>
+              
+              
+              <div class="sub"><strong>Missing Evidence:</strong><ul><li>Side-channel timing benchmarks and jitter resistance test scripts</li></ul></div>
+              <div class="sub"><strong>Validated Source Citations:</strong><p class='muted'>No citations attached.</p></div>
+            </div>
+            
+    </section>
+
+    <section>
+      <h2>Adaptive Technical Defence</h2>
+      
+            <div class="card">
+              <div class="card-head">
+                <span class="id-pill">Q1</span>
+                <span style="display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;background:#E2E8F0;color:#334155;">CORE QUESTION</span>
+                <span class="muted">Related claim: C2</span>
+              </div>
+              <p class="claim-text">Examine HMACAlgorithm in src/itsdangerous/signer.py. What is its actual default digest method out of the box, and what evidence refutes the claim that SHA-512 is used?</p>
+              <p class="muted"><strong>Grounded Citations:</strong> <a href="https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/src/itsdangerous/signer.py#L48-L64" target="_blank" rel="noopener noreferrer">E084 (src/itsdangerous/signer.py#L48-L64)</a></p>
+              
+              <p><strong>Submitted Answer:</strong> HMACAlgorithm stores a digest_method and uses hmac.new in get_signature, though I am not sure what default digest function _lazy helper it uses.</p>
+              <p><strong>Provisional Rubric Score:</strong> <span class="score-pill">0 / 4</span></p>
+              <p><strong>Reasoning Feedback:</strong> The student mentions HMACAlgorithm and hmac.new but explicitly states they are unsure of the default digest function or lazy helper used, failing to identify SHA-1 and cite E084.</p>
+              <div class="two-col">
+                <div><strong>Demonstrated Concepts</strong><ul><li>Recognizes that HMACAlgorithm uses hmac.new in get_signature</li></ul></div>
+                <div><strong>Gaps / Misconceptions</strong><ul><li>Fails to identify SHA-1 / _lazy_sha1 as the default digest method</li><li>Fails to cite E084 for default_digest_method</li></ul></div>
+              </div>
+              <p class="intervention"><strong>Recommended Learning Intervention:</strong> Review the source code of HMACAlgorithm in itsdangerous to see how default_digest_method is configured using staticmethod(_lazy_sha1).</p>
+            
+            </div>
+            
+            <div class="card">
+              <div class="card-head">
+                <span class="id-pill">Q2</span>
+                <span style="display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;background:#E2E8F0;color:#334155;">CORE QUESTION</span>
+                <span class="muted">Related claim: C3</span>
+              </div>
+              <p class="claim-text">Review the repository inventory and Signer implementation. What evidence exists regarding side-channel timing benchmarks or network jitter resistance for verify_signature, and why is the claim unsubstantiated?</p>
+              <p class="muted"><strong>Grounded Citations:</strong> <a href="https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/src/itsdangerous/signer.py#L76-L128" target="_blank" rel="noopener noreferrer">E086 (src/itsdangerous/signer.py#L76-L128)</a></p>
+              <p class='muted'>Question generated; no response evaluated in this export.</p>
+            </div>
+            
+            <div class="card">
+              <div class="card-head">
+                <span class="id-pill">Q3</span>
+                <span style="display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;background:#E2E8F0;color:#334155;">CORE QUESTION</span>
+                <span class="muted">Related claim: C1</span>
+              </div>
+              <p class="claim-text">Analyze TimestampSigner.unsign in src/itsdangerous/timed.py and the test in test_timed.py. How does max_age validation handle expiration and what exception is raised when the signature age exceeds max_age?</p>
+              <p class="muted"><strong>Grounded Citations:</strong> <a href="https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/src/itsdangerous/timed.py#L132-L158" target="_blank" rel="noopener noreferrer">E103 (src/itsdangerous/timed.py#L132-L158)</a>, <a href="https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/tests/test_itsdangerous/test_timed.py#L34-L43" target="_blank" rel="noopener noreferrer">E156 (tests/test_itsdangerous/test_timed.py#L34-L43)</a></p>
+              <p class='muted'>Question generated; no response evaluated in this export.</p>
+            </div>
+            
+            <div class="card">
+              <div class="card-head">
+                <span class="id-pill">Q1_F1</span>
+                <span style="display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;background:#E2E8F0;color:#334155;">FOLLOW-UP</span>
+                <span class="muted">Related claim: C2</span>
+              </div>
+              <p class="claim-text">Looking closely at evidence [E084] in src/itsdangerous/signer.py, what specific function or method is assigned to default_digest_method for HMACAlgorithm out of the box?</p>
+              <p class="muted"><strong>Grounded Citations:</strong> <a href="https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/src/itsdangerous/signer.py#L48-L64" target="_blank" rel="noopener noreferrer">E084 (src/itsdangerous/signer.py#L48-L64)</a></p>
+              <p class='muted'>Question generated; no response evaluated in this export.</p>
+            </div>
+            
+    </section>
+
+    
+        <section>
+          <h2>Single-Gap Reassessment</h2>
+          <div class="card">
+            <p><strong>Question:</strong> Q1 · <strong>Score Change:</strong>  / 4 &rarr; 3 / 4</p>
+            <p><strong>Revised Answer:</strong> HMACAlgorithm.default_digest_method defaults to _lazy_sha1 (SHA1), and TimestampSigner.unsign raises BadTimeSignature on missing/malformed ts_int and SignatureExpired when age &gt; max_age.</p>
+            <p><strong>Updated Feedback:</strong> The student correctly identifies SHA-1 via _lazy_sha1 and references the implementation matching E084, but includes extraneous information about TimestampSigner that was not asked.</p>
+          </div>
+        </section>
+        
+
+    <section>
+      <h2>Telemetry &amp; Reproducibility Metadata</h2>
+      <div class="card">
+        <p class="muted">
+          <strong>Generated (UTC):</strong> 2026-12-16T05:02:13.933200+00:00 ·
+          <strong>Calls:</strong> 7 ·
+          <strong>Total Latency:</strong> 109275.5 ms ·
+          <strong>Tokens (In/Out/Thought):</strong> 20072 / 2567 / 4653 ·
+          <strong>Paid-Tier Ref Estimate:</strong> $0.024072
+        </p>
+        <p class="muted"><strong>Dependencies:</strong> {&quot;python&quot;: &quot;3.12.3&quot;, &quot;pydantic&quot;: &quot;2.14.4&quot;, &quot;httpx&quot;: &quot;0.29.0&quot;, &quot;scikit-learn&quot;: &quot;1.10.0&quot;, &quot;google-genai&quot;: &quot;3.9.0&quot;, &quot;pytest&quot;: &quot;9.2.0&quot;}</p>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

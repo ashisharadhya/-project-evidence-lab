@@ -1,0 +1,4 @@
+condition,claims_count,accuracy,macro_f1,false_supported_rate,structural_citation_validity_rate,retrieval_recall_at_5,failures,avg_latency_ms,total_input_tokens,total_output_tokens,total_thought_tokens,estimated_paid_usd
+B0,12,0.4167,0.3111,0.0,,,0,20712.15,1550,1729,6551,0.021164
+B1,12,0.4167,0.3443,0.0,1.0,,0,19335.14,70784,1761,9130,0.048464
+S1,12,1.0,1.0,0.0,1.0,0.95,0,28349.06,49457,1688,6212,0.034589

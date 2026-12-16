@@ -83,6 +83,7 @@ def test_streamlit_app_cached_demo_workflow_and_live_guardrails(monkeypatch) -> 
     assert len(at.get("download_button")) == 2
 
     # Switch back to Screen 1 and test invalid access code & invalid URL guardrails
+    monkeypatch.setenv("ENABLE_LIVE_INFERENCE", "true")
     monkeypatch.setenv("APP_ACCESS_CODE", "secret-judge-code")
     monkeypatch.setenv("GEMINI_API_KEY", "AQ.DummyKeyForAppTest1234567890abcdef")
     nav_1 = next(b for b in at.button if b.label == "1. Intake")
@@ -99,6 +100,7 @@ def test_streamlit_app_cached_demo_workflow_and_live_guardrails(monkeypatch) -> 
 def test_live_analysis_fails_closed_when_access_code_missing(monkeypatch) -> None:
     import core.llm as llm_mod
 
+    monkeypatch.setenv("ENABLE_LIVE_INFERENCE", "true")
     monkeypatch.setenv("APP_ACCESS_CODE", "")
     monkeypatch.setenv("GEMINI_API_KEY", "AQ.DummyKeyForAppTest1234567890abcdef")
     # Ensure .env cannot re-populate APP_ACCESS_CODE if one exists on developer machine
@@ -125,6 +127,7 @@ def test_app_cumulative_budget_unique_ids_and_report_telemetry_refresh(monkeypat
     from core.evidence import extract_evidence
     from core.ingestion import ExtractedArchive, FetchedRepository, RepoReference
 
+    monkeypatch.setenv("ENABLE_LIVE_INFERENCE", "true")
     monkeypatch.setenv("APP_ACCESS_CODE", "judge-pass-2026")
     monkeypatch.setenv("GEMINI_API_KEY", "AQ.DummyKeyForAppTest1234567890abcdef")
 
@@ -343,6 +346,7 @@ def test_app_wide_quota_blocks_second_browser_session(monkeypatch) -> None:
     from core.ingestion import ExtractedArchive, FetchedRepository, RepoReference
 
     st.cache_resource.clear()
+    monkeypatch.setenv("ENABLE_LIVE_INFERENCE", "true")
     monkeypatch.setenv("APP_ACCESS_CODE", "judge-pass-2026")
     monkeypatch.setenv("GEMINI_API_KEY", "AQ.DummyKeyForAppTest1234567890abcdef")
     monkeypatch.setenv("APP_MAX_MODEL_CALLS", "2")
@@ -447,4 +451,42 @@ def test_app_wide_quota_blocks_second_browser_session(monkeypatch) -> None:
     at2.checkbox[0].check().run()
     next(b for b in at2.button if "Analyse Project" in b.label).click().run()
     assert any("Application-wide API request budget reached" in e.value for e in at2.error)
+    st.cache_resource.clear()
+
+
+def test_live_analysis_fails_closed_when_public_live_disabled(monkeypatch) -> None:
+    import core.llm as llm_mod
+
+    monkeypatch.setenv("ENABLE_LIVE_INFERENCE", "false")
+    monkeypatch.setenv("APP_ACCESS_CODE", "judge-pass-2026")
+    monkeypatch.setenv("GEMINI_API_KEY", "AQ.DummyKeyForAppTest1234567890abcdef")
+    monkeypatch.setattr(llm_mod, "load_local_env_if_present", lambda env_path=None: None)
+
+    app_path = str(Path(__file__).resolve().parent.parent / "app.py")
+    at = AppTest.from_file(app_path, default_timeout=15).run()
+    at.radio[0].set_value("Live Repository Analysis").run()
+    assert any("live inference is **disabled**" in e.value.lower() or "enable_live_inference" in e.value.lower() for e in at.error)
+    # Access code field is not even rendered when live inference is disabled
+    assert not any(t.label == "Server Access Code" for t in at.text_input)
+    at.checkbox[0].check().run()
+    next(b for b in at.button if "Analyse Project" in b.label).click().run()
+    assert any("enable_live_inference" in e.value.lower() for e in at.error)
+    assert at.session_state["live_runs_count"] == 0
+
+
+def test_concurrent_slot_reservation_prevents_oversubscription(monkeypatch) -> None:
+    from concurrent.futures import ThreadPoolExecutor
+    import streamlit as st
+    import app as app_mod
+
+    st.cache_resource.clear()
+    monkeypatch.setenv("APP_MAX_MODEL_CALLS", "5")
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        grants = list(pool.map(lambda _: app_mod._reserve_app_wide_slots(2), range(12)))
+    assert sum(grants) == 5
+    used, cap = app_mod._get_app_wide_budget()
+    assert used == 5 and cap == 5
+    app_mod._commit_client_telemetry(None, reserved_slots=5)
+    used_after, _ = app_mod._get_app_wide_budget()
+    assert used_after == 0
     st.cache_resource.clear()

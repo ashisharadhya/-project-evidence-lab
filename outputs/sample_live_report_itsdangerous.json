@@ -1,0 +1,1043 @@
+{
+  "report_version": "m2-v1.1",
+  "generated_at_utc": "2026-12-16T05:02:13.933200+00:00",
+  "execution_mode": "live_gemini",
+  "repository": "pallets/itsdangerous",
+  "commit_sha": "672971d66a2ef9f85151e53283113f33d642dabd",
+  "snapshot_id": "8f1a816e40b3",
+  "evidence_index_id": "e09db93c04a617fa",
+  "llm_config": {
+    "model_id": "gemini-3.5-flash-lite",
+    "thinking_level": "medium",
+    "timeout_seconds": 45.0,
+    "max_output_tokens": 16384,
+    "max_retries": 2,
+    "max_model_calls": 25,
+    "input_context_char_budget": 24000,
+    "prompt_version": "m2-v1.0"
+  },
+  "sdk_version": "3.9.0",
+  "dependency_versions": {
+    "python": "3.12.3",
+    "pydantic": "2.14.4",
+    "httpx": "0.29.0",
+    "scikit-learn": "1.10.0",
+    "google-genai": "3.9.0",
+    "pytest": "9.2.0"
+  },
+  "retrieval_config": {
+    "top_k": 5,
+    "min_score_threshold": 0.04,
+    "max_context_chars": 12000
+  },
+  "inventory_summary": {
+    "files_discovered": 50,
+    "files_analysed": 31,
+    "files_excluded": 19,
+    "partial_coverage": false,
+    "runtime_dependencies": [],
+    "optional_dependencies": [],
+    "dev_dependencies": [],
+    "test_files": [
+      "tests/test_itsdangerous/__init__.py",
+      "tests/test_itsdangerous/test_encoding.py",
+      "tests/test_itsdangerous/test_serializer.py",
+      "tests/test_itsdangerous/test_signer.py",
+      "tests/test_itsdangerous/test_timed.py",
+      "tests/test_itsdangerous/test_url_safe.py"
+    ],
+    "analysis_limitations": []
+  },
+  "redaction_notices": [],
+  "retrievals": [
+    {
+      "claim_id": "C1",
+      "query": "TimestampSigner.unsign checks signature age against max_age and raises SignatureExpired when expired.",
+      "snapshot_id": "8f1a816e40b3",
+      "evidence_index_id": "e09db93c04a617fa",
+      "repository": "pallets/itsdangerous",
+      "commit_sha": "672971d66a2ef9f85151e53283113f33d642dabd",
+      "sub_queries": [
+        "TimestampSigner.unsign checks signature age against max_age and raises SignatureExpired when expired.",
+        "TimestampSigner.unsign checks signature age against max_age",
+        "raises SignatureExpired when expired."
+      ],
+      "match_strength": "strong",
+      "items": [
+        {
+          "evidence_id": "E103",
+          "snapshot_id": "8f1a816e40b3",
+          "evidence_index_id": "e09db93c04a617fa",
+          "repository": "pallets/itsdangerous",
+          "commit_sha": "672971d66a2ef9f85151e53283113f33d642dabd",
+          "file_path": "src/itsdangerous/timed.py",
+          "start_line": 132,
+          "end_line": 158,
+          "excerpt": "        # Signature was okay but the timestamp is actually not there or\n        # malformed. Should not happen, but we handle it anyway.\n        if ts_int is None:\n            raise BadTimeSignature(\"Malformed timestamp\", payload=value)\n\n        # Check timestamp is not older than max_age\n        if max_age is not None:\n            age = self.get_timestamp() - ts_int\n\n            if age > max_age:\n                raise SignatureExpired(\n                    f\"Signature age {age} > {max_age} seconds\",\n                    payload=value,\n                    date_signed=self.timestamp_to_datetime(ts_int),\n                )\n\n            if age < 0:\n                raise SignatureExpired(\n                    f\"Signature age {age} < 0 seconds\",\n                    payload=value,\n                    date_signed=self.timestamp_to_datetime(ts_int),\n                )\n\n        if return_timestamp:\n            return value, self.timestamp_to_datetime(ts_int)\n\n        return value",
+          "raw_score": 0.8245,
+          "lexical_score": 0.2345,
+          "ast_boost_score": 0.59,
+          "symbols": [
+            "TimestampSigner.unsign"
+          ],
+          "imports": [
+            ".encoding.base64_decode",
+            ".encoding.bytes_to_int",
+            ".encoding.want_bytes",
+            ".exc.BadSignature",
+            ".exc.BadTimeSignature",
+            ".exc.SignatureExpired",
+            "datetime.datetime"
+          ],
+          "evidence_type": "python_method",
+          "permalink": "https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/src/itsdangerous/timed.py#L132-L158",
+          "is_test": false,
+          "redactions": []
+        },
+        {
+          "evidence_id": "E096",
+          "snapshot_id": "8f1a816e40b3",
+          "evidence_index_id": "e09db93c04a617fa",
+          "repository": "pallets/itsdangerous",
+          "commit_sha": "672971d66a2ef9f85151e53283113f33d642dabd",
+          "file_path": "src/itsdangerous/timed.py",
+          "start_line": 22,
+          "end_line": 28,
+          "excerpt": "class TimestampSigner(Signer):\n    \"\"\"Works like the regular :class:`.Signer` but also records the time\n    of the signing and can be used to expire signatures. The\n    :meth:`unsign` method can raise :exc:`.SignatureExpired` if the\n    unsigning failed because the signature is expired.\n    \"\"\"\n",
+          "raw_score": 0.7836,
+          "lexical_score": 0.1936,
+          "ast_boost_score": 0.59,
+          "symbols": [
+            "TimestampSigner"
+          ],
+          "imports": [
+            ".encoding.base64_decode",
+            ".encoding.base64_encode",
+            ".encoding.bytes_to_int",
+            ".encoding.int_to_bytes",
+            ".encoding.want_bytes",
+            ".exc.BadSignature",
+            ".exc.BadTimeSignature",
+            ".exc.SignatureExpired",
+            ".signer.Signer",
+            "datetime.datetime",
+            "datetime.timezone",
+            "time",
+            "typing as t"
+          ],
+          "evidence_type": "python_class",
+          "permalink": "https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/src/itsdangerous/timed.py#L22-L28",
+          "is_test": false,
+          "redactions": []
+        },
+        {
+          "evidence_id": "E102",
+          "snapshot_id": "8f1a816e40b3",
+          "evidence_index_id": "e09db93c04a617fa",
+          "repository": "pallets/itsdangerous",
+          "commit_sha": "672971d66a2ef9f85151e53283113f33d642dabd",
+          "file_path": "src/itsdangerous/timed.py",
+          "start_line": 72,
+          "end_line": 131,
+          "excerpt": "    def unsign(\n        self,\n        signed_value: str | bytes,\n        max_age: int | None = None,\n        return_timestamp: bool = False,\n    ) -> tuple[bytes, datetime] | bytes:\n        \"\"\"Works like the regular :meth:`.Signer.unsign` but can also\n        validate the time. See the base docstring of the class for\n        the general behavior. If ``return_timestamp`` is ``True`` the\n        timestamp of the signature will be returned as an aware\n        :class:`datetime.datetime` object in UTC.\n\n        .. versionchanged:: 2.0\n            The timestamp is returned as a timezone-aware ``datetime``\n            in UTC rather than a naive ``datetime`` assumed to be UTC.\n        \"\"\"\n        try:\n            result = super().unsign(signed_value)\n            sig_error = None\n        except BadSignature as e:\n            sig_error = e\n            result = e.payload or b\"\"\n\n        sep = want_bytes(self.sep)\n\n        # If there is no timestamp in the result there is something\n        # seriously wrong. In case there was a signature error, we raise\n        # that one directly, otherwise we have a weird situation in\n        # which we shouldn't have come except someone uses a time-based\n        # serializer on non-timestamp data, so catch that.\n        if sep not in result:\n            if sig_error:\n                raise sig_error\n\n            raise BadTimeSignature(\"timestamp missing\", payload=result)\n\n        value, ts_bytes = result.rsplit(sep, 1)\n        ts_int: int | None = None\n        ts_dt: datetime | None = None\n\n        try:\n            ts_int = bytes_to_int(base64_decode(ts_bytes))\n        except Exception:\n            pass\n\n        # Signature is *not* okay. Raise a proper error now that we have\n        # split the value and the timestamp.\n        if sig_error is not None:\n            if ts_int is not None:\n                try:\n                    ts_dt = self.timestamp_to_datetime(ts_int)\n                except (ValueError, OSError, OverflowError) as exc:\n                    # Windows raises OSError\n                    # 32-bit raises OverflowError\n                    raise BadTimeSignature(\n                        \"Malformed timestamp\", payload=value\n                    ) from exc\n\n            raise BadTimeSignature(str(sig_error), payload=value, date_signed=ts_dt)\n",
+          "raw_score": 0.7317,
+          "lexical_score": 0.1417,
+          "ast_boost_score": 0.59,
+          "symbols": [
+            "TimestampSigner.unsign"
+          ],
+          "imports": [
+            ".encoding.base64_decode",
+            ".encoding.bytes_to_int",
+            ".encoding.want_bytes",
+            ".exc.BadSignature",
+            ".exc.BadTimeSignature",
+            ".exc.SignatureExpired",
+            "datetime.datetime"
+          ],
+          "evidence_type": "python_method",
+          "permalink": "https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/src/itsdangerous/timed.py#L72-L131",
+          "is_test": false,
+          "redactions": []
+        },
+        {
+          "evidence_id": "E156",
+          "snapshot_id": "8f1a816e40b3",
+          "evidence_index_id": "e09db93c04a617fa",
+          "repository": "pallets/itsdangerous",
+          "commit_sha": "672971d66a2ef9f85151e53283113f33d642dabd",
+          "file_path": "tests/test_itsdangerous/test_timed.py",
+          "start_line": 34,
+          "end_line": 43,
+          "excerpt": "    def test_max_age(self, signer, ts, freeze):\n        signed = signer.sign(\"value\")\n        freeze.tick()\n        assert signer.unsign(signed, max_age=10) == b\"value\"\n        freeze.tick(timedelta(seconds=10))\n\n        with pytest.raises(SignatureExpired) as exc_info:\n            signer.unsign(signed, max_age=10)\n\n        assert exc_info.value.date_signed == ts",
+          "raw_score": 0.7306,
+          "lexical_score": 0.1806,
+          "ast_boost_score": 0.55,
+          "symbols": [
+            "TestTimestampSigner.test_max_age"
+          ],
+          "imports": [
+            "datetime.timedelta",
+            "itsdangerous.exc.SignatureExpired",
+            "pytest"
+          ],
+          "evidence_type": "test_code",
+          "permalink": "https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/tests/test_itsdangerous/test_timed.py#L34-L43",
+          "is_test": true,
+          "redactions": []
+        },
+        {
+          "evidence_id": "E104",
+          "snapshot_id": "8f1a816e40b3",
+          "evidence_index_id": "e09db93c04a617fa",
+          "repository": "pallets/itsdangerous",
+          "commit_sha": "672971d66a2ef9f85151e53283113f33d642dabd",
+          "file_path": "src/itsdangerous/timed.py",
+          "start_line": 160,
+          "end_line": 167,
+          "excerpt": "    def validate(self, signed_value: str | bytes, max_age: int | None = None) -> bool:\n        \"\"\"Only validates the given signed value. Returns ``True`` if\n        the signature exists and is valid.\"\"\"\n        try:\n            self.unsign(signed_value, max_age=max_age)\n            return True\n        except BadSignature:\n            return False",
+          "raw_score": 0.712,
+          "lexical_score": 0.182,
+          "ast_boost_score": 0.53,
+          "symbols": [
+            "TimestampSigner.validate"
+          ],
+          "imports": [
+            ".exc.BadSignature"
+          ],
+          "evidence_type": "python_method",
+          "permalink": "https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/src/itsdangerous/timed.py#L160-L167",
+          "is_test": false,
+          "redactions": []
+        }
+      ],
+      "context_budget_used_chars": 4301,
+      "truncated_by_budget": false,
+      "coverage_limitations": []
+    },
+    {
+      "claim_id": "C2",
+      "query": "HMACAlgorithm uses SHA-512 as its default_digest_method out of the box.",
+      "snapshot_id": "8f1a816e40b3",
+      "evidence_index_id": "e09db93c04a617fa",
+      "repository": "pallets/itsdangerous",
+      "commit_sha": "672971d66a2ef9f85151e53283113f33d642dabd",
+      "sub_queries": [
+        "HMACAlgorithm uses SHA-512 as its default_digest_method out of the box."
+      ],
+      "match_strength": "strong",
+      "items": [
+        {
+          "evidence_id": "E149",
+          "snapshot_id": "8f1a816e40b3",
+          "evidence_index_id": "e09db93c04a617fa",
+          "repository": "pallets/itsdangerous",
+          "commit_sha": "672971d66a2ef9f85151e53283113f33d642dabd",
+          "file_path": "tests/test_itsdangerous/test_signer.py",
+          "start_line": 84,
+          "end_line": 92,
+          "excerpt": "    @pytest.mark.parametrize(\n        \"algorithm\", (None, NoneAlgorithm(), HMACAlgorithm(), _ReverseAlgorithm())\n    )\n    def test_algorithm(self, signer_factory, algorithm):\n        signer = signer_factory(algorithm=algorithm)\n        assert signer.unsign(signer.sign(\"value\")) == b\"value\"\n\n        if algorithm is None:\n            assert signer.algorithm.digest_method == signer.digest_method",
+          "raw_score": 0.7485,
+          "lexical_score": 0.2585,
+          "ast_boost_score": 0.49,
+          "symbols": [
+            "TestSigner.test_algorithm"
+          ],
+          "imports": [
+            "itsdangerous.signer.HMACAlgorithm",
+            "itsdangerous.signer.NoneAlgorithm",
+            "pytest"
+          ],
+          "evidence_type": "test_code",
+          "permalink": "https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/tests/test_itsdangerous/test_signer.py#L84-L92",
+          "is_test": true,
+          "redactions": []
+        },
+        {
+          "evidence_id": "E084",
+          "snapshot_id": "8f1a816e40b3",
+          "evidence_index_id": "e09db93c04a617fa",
+          "repository": "pallets/itsdangerous",
+          "commit_sha": "672971d66a2ef9f85151e53283113f33d642dabd",
+          "file_path": "src/itsdangerous/signer.py",
+          "start_line": 48,
+          "end_line": 64,
+          "excerpt": "class HMACAlgorithm(SigningAlgorithm):\n    \"\"\"Provides signature generation using HMACs.\"\"\"\n\n    #: The digest method to use with the MAC algorithm. This defaults to\n    #: SHA1, but can be changed to any other function in the hashlib\n    #: module.\n    default_digest_method: t.Any = staticmethod(_lazy_sha1)\n\n    def __init__(self, digest_method: t.Any = None):\n        if digest_method is None:\n            digest_method = self.default_digest_method\n\n        self.digest_method: t.Any = digest_method\n\n    def get_signature(self, key: bytes, value: bytes) -> bytes:\n        mac = hmac.new(key, msg=value, digestmod=self.digest_method)\n        return mac.digest()",
+          "raw_score": 0.7439,
+          "lexical_score": 0.2739,
+          "ast_boost_score": 0.47,
+          "symbols": [
+            "HMACAlgorithm",
+            "HMACAlgorithm.__init__",
+            "HMACAlgorithm.get_signature"
+          ],
+          "imports": [
+            "hmac",
+            "typing as t"
+          ],
+          "evidence_type": "python_class",
+          "permalink": "https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/src/itsdangerous/signer.py#L48-L64",
+          "is_test": false,
+          "redactions": []
+        },
+        {
+          "evidence_id": "E082",
+          "snapshot_id": "8f1a816e40b3",
+          "evidence_index_id": "e09db93c04a617fa",
+          "repository": "pallets/itsdangerous",
+          "commit_sha": "672971d66a2ef9f85151e53283113f33d642dabd",
+          "file_path": "src/itsdangerous/signer.py",
+          "start_line": 31,
+          "end_line": 37,
+          "excerpt": "class NoneAlgorithm(SigningAlgorithm):\n    \"\"\"Provides an algorithm that does not perform any signing and\n    returns an empty signature.\n    \"\"\"\n\n    def get_signature(self, key: bytes, value: bytes) -> bytes:\n        return b\"\"",
+          "raw_score": 0.5055,
+          "lexical_score": 0.1355,
+          "ast_boost_score": 0.37,
+          "symbols": [
+            "NoneAlgorithm",
+            "NoneAlgorithm.get_signature"
+          ],
+          "imports": [],
+          "evidence_type": "python_class",
+          "permalink": "https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/src/itsdangerous/signer.py#L31-L37",
+          "is_test": false,
+          "redactions": []
+        },
+        {
+          "evidence_id": "E136",
+          "snapshot_id": "8f1a816e40b3",
+          "evidence_index_id": "e09db93c04a617fa",
+          "repository": "pallets/itsdangerous",
+          "commit_sha": "672971d66a2ef9f85151e53283113f33d642dabd",
+          "file_path": "tests/test_itsdangerous/test_signer.py",
+          "start_line": 1,
+          "end_line": 10,
+          "excerpt": "import hashlib\nfrom functools import partial\n\nimport pytest\n\nfrom itsdangerous.exc import BadSignature\nfrom itsdangerous.signer import HMACAlgorithm\nfrom itsdangerous.signer import NoneAlgorithm\nfrom itsdangerous.signer import Signer\nfrom itsdangerous.signer import SigningAlgorithm",
+          "raw_score": 0.5009,
+          "lexical_score": 0.1309,
+          "ast_boost_score": 0.37,
+          "symbols": [
+            "test_signer"
+          ],
+          "imports": [
+            "functools.partial",
+            "hashlib",
+            "itsdangerous.exc.BadSignature",
+            "itsdangerous.signer.HMACAlgorithm",
+            "itsdangerous.signer.NoneAlgorithm",
+            "itsdangerous.signer.Signer",
+            "itsdangerous.signer.SigningAlgorithm",
+            "pytest"
+          ],
+          "evidence_type": "test_code",
+          "permalink": "https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/tests/test_itsdangerous/test_signer.py#L1-L10",
+          "is_test": true,
+          "redactions": []
+        },
+        {
+          "evidence_id": "E086",
+          "snapshot_id": "8f1a816e40b3",
+          "evidence_index_id": "e09db93c04a617fa",
+          "repository": "pallets/itsdangerous",
+          "commit_sha": "672971d66a2ef9f85151e53283113f33d642dabd",
+          "file_path": "src/itsdangerous/signer.py",
+          "start_line": 76,
+          "end_line": 128,
+          "excerpt": "class Signer:\n    \"\"\"A signer securely signs bytes, then unsigns them to verify that\n    the value hasn't been changed.\n\n    The secret key should be a random string of ``bytes`` and should not\n    be saved to code or version control. Different salts should be used\n    to distinguish signing in different contexts. See :doc:`/concepts`\n    for information about the security of the secret key and salt.\n\n    :param secret_key: The secret key to sign and verify with. Can be a\n        list of keys, oldest to newest, to support key rotation.\n    :param salt: Extra key to combine with ``secret_key`` to distinguish\n        signatures in different contexts.\n    :param sep: Separator between the signature and value.\n    :param key_derivation: How to derive the signing key from the secret\n        key and salt. Possible values are ``concat``, ``django-concat``,\n        or ``hmac``. Defaults to :attr:`default_key_derivation`, which\n        defaults to ``django-concat``.\n    :param digest_method: Hash function to use when generating the HMAC\n        signature. Defaults to :attr:`default_digest_method`, which\n        defaults to :func:`hashlib.sha1`. Note that the security of the\n        hash alone doesn't apply when used intermediately in HMAC.\n    :param algorithm: A :class:`SigningAlgorithm` instance to use\n        instead of building a default :class:`HMACAlgorithm` with the\n        ``digest_method``.\n\n    .. versionchanged:: 2.0\n        Added support for key rotation by passing a list to\n        ``secret_key``.\n\n    .. versionchanged:: 0.18\n        ``algorithm`` was added as an argument to the class constructor.\n\n    .. versionchanged:: 0.14\n        ``key_derivation`` and ``digest_method`` were added as arguments\n        to the class constructor.\n    \"\"\"\n\n    #: The default digest method to use for the signer. The default is\n    #: :func:`hashlib.sha1`, but can be changed to any :mod:`hashlib` or\n    #: compatible object. Note that the security of the hash alone\n    #: doesn't apply when used intermediately in HMAC.\n    #:\n    #: .. versionadded:: 0.14\n    default_digest_method: t.Any = staticmethod(_lazy_sha1)\n\n    #: The default scheme to use to derive the signing key from the\n    #: secret key and salt. The default is ``django-concat``. Possible\n    #: values are ``concat``, ``django-concat``, and ``hmac``.\n    #:\n    #: .. versionadded:: 0.14\n    default_key_derivation: str = \"django-concat\"\n",
+          "raw_score": 0.4576,
+          "lexical_score": 0.1676,
+          "ast_boost_score": 0.29,
+          "symbols": [
+            "Signer"
+          ],
+          "imports": [
+            ".encoding._base64_alphabet",
+            ".encoding.base64_decode",
+            ".encoding.base64_encode",
+            ".encoding.want_bytes",
+            ".exc.BadSignature",
+            "collections.abc as cabc",
+            "hmac",
+            "typing as t"
+          ],
+          "evidence_type": "python_class",
+          "permalink": "https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/src/itsdangerous/signer.py#L76-L128",
+          "is_test": false,
+          "redactions": []
+        }
+      ],
+      "context_budget_used_chars": 4001,
+      "truncated_by_budget": false,
+      "coverage_limitations": []
+    },
+    {
+      "claim_id": "C3",
+      "query": "The repository includes side-channel timing benchmarks proving verify_signature resists remote network jitter attacks.",
+      "snapshot_id": "8f1a816e40b3",
+      "evidence_index_id": "e09db93c04a617fa",
+      "repository": "pallets/itsdangerous",
+      "commit_sha": "672971d66a2ef9f85151e53283113f33d642dabd",
+      "sub_queries": [
+        "The repository includes side-channel timing benchmarks proving verify_signature resists remote network jitter attacks."
+      ],
+      "match_strength": "strong",
+      "items": [
+        {
+          "evidence_id": "E054",
+          "snapshot_id": "8f1a816e40b3",
+          "evidence_index_id": "e09db93c04a617fa",
+          "repository": "pallets/itsdangerous",
+          "commit_sha": "672971d66a2ef9f85151e53283113f33d642dabd",
+          "file_path": "src/itsdangerous/exc.py",
+          "start_line": 60,
+          "end_line": 63,
+          "excerpt": "class SignatureExpired(BadTimeSignature):\n    \"\"\"Raised if a signature timestamp is older than ``max_age``. This\n    is a subclass of :exc:`BadTimeSignature`.\n    \"\"\"",
+          "raw_score": 0.6148,
+          "lexical_score": 0.2448,
+          "ast_boost_score": 0.37,
+          "symbols": [
+            "SignatureExpired"
+          ],
+          "imports": [],
+          "evidence_type": "python_class",
+          "permalink": "https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/src/itsdangerous/exc.py#L60-L63",
+          "is_test": false,
+          "redactions": []
+        },
+        {
+          "evidence_id": "E053",
+          "snapshot_id": "8f1a816e40b3",
+          "evidence_index_id": "e09db93c04a617fa",
+          "repository": "pallets/itsdangerous",
+          "commit_sha": "672971d66a2ef9f85151e53283113f33d642dabd",
+          "file_path": "src/itsdangerous/exc.py",
+          "start_line": 36,
+          "end_line": 57,
+          "excerpt": "class BadTimeSignature(BadSignature):\n    \"\"\"Raised if a time-based signature is invalid. This is a subclass\n    of :class:`BadSignature`.\n    \"\"\"\n\n    def __init__(\n        self,\n        message: str,\n        payload: t.Any | None = None,\n        date_signed: datetime | None = None,\n    ):\n        super().__init__(message, payload)\n\n        #: If the signature expired this exposes the date of when the\n        #: signature was created. This can be helpful in order to\n        #: tell the user how long a link has been gone stale.\n        #:\n        #: .. versionchanged:: 2.0\n        #:     The datetime value is timezone-aware rather than naive.\n        #:\n        #: .. versionadded:: 0.14\n        self.date_signed = date_signed",
+          "raw_score": 0.5089,
+          "lexical_score": 0.1389,
+          "ast_boost_score": 0.37,
+          "symbols": [
+            "BadTimeSignature",
+            "BadTimeSignature.__init__"
+          ],
+          "imports": [
+            "datetime.datetime",
+            "typing as t"
+          ],
+          "evidence_type": "python_class",
+          "permalink": "https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/src/itsdangerous/exc.py#L36-L57",
+          "is_test": false,
+          "redactions": []
+        },
+        {
+          "evidence_id": "E125",
+          "snapshot_id": "8f1a816e40b3",
+          "evidence_index_id": "e09db93c04a617fa",
+          "repository": "pallets/itsdangerous",
+          "commit_sha": "672971d66a2ef9f85151e53283113f33d642dabd",
+          "file_path": "tests/test_itsdangerous/test_serializer.py",
+          "start_line": 71,
+          "end_line": 78,
+          "excerpt": "    def test_bad_signature_exception(self, serializer: Serializer, value: Any):\n        bad_signed = serializer.dumps(value)[:-1]\n\n        with pytest.raises(BadSignature) as exc_info:\n            serializer.loads(bad_signed)\n\n        payload = cast(bytes, exc_info.value.payload)\n        assert serializer.load_payload(payload) == value",
+          "raw_score": 0.4783,
+          "lexical_score": 0.0583,
+          "ast_boost_score": 0.42,
+          "symbols": [
+            "TestSerializer.test_bad_signature_exception"
+          ],
+          "imports": [
+            "itsdangerous.exc.BadSignature",
+            "itsdangerous.serializer.Serializer",
+            "pytest",
+            "typing.Any",
+            "typing.cast"
+          ],
+          "evidence_type": "test_code",
+          "permalink": "https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/tests/test_itsdangerous/test_serializer.py#L71-L78",
+          "is_test": true,
+          "redactions": []
+        },
+        {
+          "evidence_id": "E052",
+          "snapshot_id": "8f1a816e40b3",
+          "evidence_index_id": "e09db93c04a617fa",
+          "repository": "pallets/itsdangerous",
+          "commit_sha": "672971d66a2ef9f85151e53283113f33d642dabd",
+          "file_path": "src/itsdangerous/exc.py",
+          "start_line": 22,
+          "end_line": 33,
+          "excerpt": "class BadSignature(BadData):\n    \"\"\"Raised if a signature does not match.\"\"\"\n\n    def __init__(self, message: str, payload: t.Any | None = None):\n        super().__init__(message)\n\n        #: The payload that failed the signature test. In some\n        #: situations you might still want to inspect this, even if\n        #: you know it was tampered with.\n        #:\n        #: .. versionadded:: 0.14\n        self.payload: t.Any | None = payload",
+          "raw_score": 0.4359,
+          "lexical_score": 0.0659,
+          "ast_boost_score": 0.37,
+          "symbols": [
+            "BadSignature",
+            "BadSignature.__init__"
+          ],
+          "imports": [
+            "typing as t"
+          ],
+          "evidence_type": "python_class",
+          "permalink": "https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/src/itsdangerous/exc.py#L22-L33",
+          "is_test": false,
+          "redactions": []
+        },
+        {
+          "evidence_id": "E143",
+          "snapshot_id": "8f1a816e40b3",
+          "evidence_index_id": "e09db93c04a617fa",
+          "repository": "pallets/itsdangerous",
+          "commit_sha": "672971d66a2ef9f85151e53283113f33d642dabd",
+          "file_path": "tests/test_itsdangerous/test_signer.py",
+          "start_line": 42,
+          "end_line": 51,
+          "excerpt": "    def test_broken_signature(self, signer):\n        signed = signer.sign(\"b\")\n        bad_signed = signed[:-1]\n        bad_sig = bad_signed.rsplit(b\".\", 1)[1]\n        assert not signer.verify_signature(b\"b\", bad_sig)\n\n        with pytest.raises(BadSignature) as exc_info:\n            signer.unsign(bad_signed)\n\n        assert exc_info.value.payload == b\"b\"",
+          "raw_score": 0.4015,
+          "lexical_score": 0.1015,
+          "ast_boost_score": 0.3,
+          "symbols": [
+            "TestSigner.test_broken_signature"
+          ],
+          "imports": [
+            "itsdangerous.exc.BadSignature",
+            "pytest"
+          ],
+          "evidence_type": "test_code",
+          "permalink": "https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/tests/test_itsdangerous/test_signer.py#L42-L51",
+          "is_test": true,
+          "redactions": []
+        }
+      ],
+      "context_budget_used_chars": 2037,
+      "truncated_by_budget": false,
+      "coverage_limitations": []
+    }
+  ],
+  "claim_audits": [
+    {
+      "claim_id": "C1",
+      "original_claim": "TimestampSigner.unsign checks signature age against max_age and raises SignatureExpired when expired.",
+      "status": "validated",
+      "classification": "supported",
+      "raw_model_classification": "supported",
+      "referenced_evidence_ids": [
+        "E103",
+        "E156"
+      ],
+      "citations": [
+        {
+          "evidence_id": "E103",
+          "snapshot_id": "8f1a816e40b3",
+          "evidence_index_id": "e09db93c04a617fa",
+          "file_path": "src/itsdangerous/timed.py",
+          "start_line": 132,
+          "end_line": 158,
+          "permalink": "https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/src/itsdangerous/timed.py#L132-L158",
+          "evidence_type": "python_method",
+          "excerpt": "        # Signature was okay but the timestamp is actually not there or\n        # malformed. Should not happen, but we handle it anyway.\n        if ts_int is None:\n            raise BadTimeSignature(\"Malformed timestamp\", payload=value)\n\n        # Check timestamp is not older than max_age\n        if max_age is not None:\n            age = self.get_timestamp() - ts_int\n\n            if age > max_age:\n                raise SignatureExpired(\n                    f\"Signature age {age} > {max_age} seconds\",\n                    payload=value,\n                    date_signed=self.timestamp_to_datetime(ts_int),\n                )\n\n            if age < 0:\n                raise SignatureExpired(\n                    f\"Signature age {age} < 0 seconds\",\n                    payload=value,\n                    date_signed=self.timestamp_to_datetime(ts_int),\n                )\n\n        if return_timestamp:\n            return value, self.timestamp_to_datetime(ts_int)\n\n        return value"
+        },
+        {
+          "evidence_id": "E156",
+          "snapshot_id": "8f1a816e40b3",
+          "evidence_index_id": "e09db93c04a617fa",
+          "file_path": "tests/test_itsdangerous/test_timed.py",
+          "start_line": 34,
+          "end_line": 43,
+          "permalink": "https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/tests/test_itsdangerous/test_timed.py#L34-L43",
+          "evidence_type": "test_code",
+          "excerpt": "    def test_max_age(self, signer, ts, freeze):\n        signed = signer.sign(\"value\")\n        freeze.tick()\n        assert signer.unsign(signed, max_age=10) == b\"value\"\n        freeze.tick(timedelta(seconds=10))\n\n        with pytest.raises(SignatureExpired) as exc_info:\n            signer.unsign(signed, max_age=10)\n\n        assert exc_info.value.date_signed == ts"
+        }
+      ],
+      "explanation": "Visible implementation code in src/itsdangerous/timed.py and test code in tests/test_itsdangerous/test_timed.py establish that TimestampSigner.unsign checks signature age against max_age and raises SignatureExpired when expired.",
+      "missing_evidence": [],
+      "limitations": [],
+      "human_review_recommended": false,
+      "human_review_reason": null,
+      "validation_errors": [],
+      "correction_attempted": false,
+      "execution_error": null,
+      "is_mock": false
+    },
+    {
+      "claim_id": "C2",
+      "original_claim": "HMACAlgorithm uses SHA-512 as its default_digest_method out of the box.",
+      "status": "validated",
+      "classification": "contradicted",
+      "raw_model_classification": "contradicted",
+      "referenced_evidence_ids": [
+        "E084"
+      ],
+      "citations": [
+        {
+          "evidence_id": "E084",
+          "snapshot_id": "8f1a816e40b3",
+          "evidence_index_id": "e09db93c04a617fa",
+          "file_path": "src/itsdangerous/signer.py",
+          "start_line": 48,
+          "end_line": 64,
+          "permalink": "https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/src/itsdangerous/signer.py#L48-L64",
+          "evidence_type": "python_class",
+          "excerpt": "class HMACAlgorithm(SigningAlgorithm):\n    \"\"\"Provides signature generation using HMACs.\"\"\"\n\n    #: The digest method to use with the MAC algorithm. This defaults to\n    #: SHA1, but can be changed to any other function in the hashlib\n    #: module.\n    default_digest_method: t.Any = staticmethod(_lazy_sha1)\n\n    def __init__(self, digest_method: t.Any = None):\n        if digest_method is None:\n            digest_method = self.default_digest_method\n\n        self.digest_method: t.Any = digest_method\n\n    def get_signature(self, key: bytes, value: bytes) -> bytes:\n        mac = hmac.new(key, msg=value, digestmod=self.digest_method)\n        return mac.digest()"
+        }
+      ],
+      "explanation": "Visible evidence E084 explicitly shows that HMACAlgorithm.default_digest_method defaults to staticmethod(_lazy_sha1) (SHA-1), not SHA-512.",
+      "missing_evidence": [],
+      "limitations": [],
+      "human_review_recommended": false,
+      "human_review_reason": null,
+      "validation_errors": [],
+      "correction_attempted": false,
+      "execution_error": null,
+      "is_mock": false
+    },
+    {
+      "claim_id": "C3",
+      "original_claim": "The repository includes side-channel timing benchmarks proving verify_signature resists remote network jitter attacks.",
+      "status": "validated",
+      "classification": "insufficient_evidence",
+      "raw_model_classification": "insufficient_evidence",
+      "referenced_evidence_ids": [],
+      "citations": [],
+      "explanation": "The repository inventory and visible test files contain standard unit tests but do not include any side-channel timing benchmarks or evaluations of remote network jitter attacks.",
+      "missing_evidence": [
+        "Side-channel timing benchmarks and jitter resistance test scripts"
+      ],
+      "limitations": [],
+      "human_review_recommended": false,
+      "human_review_reason": null,
+      "validation_errors": [],
+      "correction_attempted": false,
+      "execution_error": null,
+      "is_mock": false
+    }
+  ],
+  "questions": [
+    {
+      "question_id": "Q1",
+      "is_follow_up": false,
+      "parent_question_id": null,
+      "related_claim_id": "C2",
+      "relevant_evidence_ids": [
+        "E084"
+      ],
+      "citations": [
+        {
+          "evidence_id": "E084",
+          "snapshot_id": "8f1a816e40b3",
+          "evidence_index_id": "e09db93c04a617fa",
+          "file_path": "src/itsdangerous/signer.py",
+          "start_line": 48,
+          "end_line": 64,
+          "permalink": "https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/src/itsdangerous/signer.py#L48-L64",
+          "evidence_type": "python_class",
+          "excerpt": "class HMACAlgorithm(SigningAlgorithm):\n    \"\"\"Provides signature generation using HMACs.\"\"\"\n\n    #: The digest method to use with the MAC algorithm. This defaults to\n    #: SHA1, but can be changed to any other function in the hashlib\n    #: module.\n    default_digest_method: t.Any = staticmethod(_lazy_sha1)\n\n    def __init__(self, digest_method: t.Any = None):\n        if digest_method is None:\n            digest_method = self.default_digest_method\n\n        self.digest_method: t.Any = digest_method\n\n    def get_signature(self, key: bytes, value: bytes) -> bytes:\n        mac = hmac.new(key, msg=value, digestmod=self.digest_method)\n        return mac.digest()"
+        }
+      ],
+      "technical_question": "Examine HMACAlgorithm in src/itsdangerous/signer.py. What is its actual default digest method out of the box, and what evidence refutes the claim that SHA-512 is used?",
+      "assessment_objective": "Verify the candidate's understanding of default cryptographic algorithm configurations and ability to inspect source code evidence.",
+      "expected_answer_criteria": [
+        "Identifies SHA-1 (via _lazy_sha1) as the actual default digest method",
+        "Points to E084 showing default_digest_method is staticmethod(_lazy_sha1)"
+      ],
+      "common_misconceptions": [
+        "Assuming modern libraries default to SHA-256 or SHA-512",
+        "Confusing optional parameter defaults with base class defaults"
+      ],
+      "provisional_rubric": [
+        {
+          "score": 0,
+          "description": "Fails to identify the correct default digest method or cites incorrect evidence."
+        },
+        {
+          "score": 1,
+          "description": "Correctly identifies SHA-1 but fails to cite E084 or explain code structure."
+        },
+        {
+          "score": 2,
+          "description": "Identifies SHA-1 and references E084, but misses the lazy evaluation detail."
+        },
+        {
+          "score": 3,
+          "description": "Accurately states SHA-1 via _lazy_sha1, cites E084, and explains default_digest_method."
+        },
+        {
+          "score": 4,
+          "description": "Comprehensive and precise analysis of HMACAlgorithm defaults, citing E084 and detailing why SHA-512 is incorrect."
+        }
+      ]
+    },
+    {
+      "question_id": "Q2",
+      "is_follow_up": false,
+      "parent_question_id": null,
+      "related_claim_id": "C3",
+      "relevant_evidence_ids": [
+        "E086"
+      ],
+      "citations": [
+        {
+          "evidence_id": "E086",
+          "snapshot_id": "8f1a816e40b3",
+          "evidence_index_id": "e09db93c04a617fa",
+          "file_path": "src/itsdangerous/signer.py",
+          "start_line": 76,
+          "end_line": 128,
+          "permalink": "https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/src/itsdangerous/signer.py#L76-L128",
+          "evidence_type": "python_class",
+          "excerpt": "class Signer:\n    \"\"\"A signer securely signs bytes, then unsigns them to verify that\n    the value hasn't been changed.\n\n    The secret key should be a random string of ``bytes`` and should not\n    be saved to code or version control. Different salts should be used\n    to distinguish signing in different contexts. See :doc:`/concepts`\n    for information about the security of the secret key and salt.\n\n    :param secret_key: The secret key to sign and verify with. Can be a\n        list of keys, oldest to newest, to support key rotation.\n    :param salt: Extra key to combine with ``secret_key`` to distinguish\n        signatures in different contexts.\n    :param sep: Separator between the signature and value.\n    :param key_derivation: How to derive the signing key from the secret\n        key and salt. Possible values are ``concat``, ``django-concat``,\n        or ``hmac``. Defaults to :attr:`default_key_derivation`, which\n        defaults to ``django-concat``.\n    :param digest_method: Hash function to use when generating the HMAC\n        signature. Defaults to :attr:`default_digest_method`, which\n        defaults to :func:`hashlib.sha1`. Note that the security of the\n        hash alone doesn't apply when used intermediately in HMAC.\n    :param algorithm: A :class:`SigningAlgorithm` instance to use\n        instead of building a default :class:`HMACAlgorithm` with the\n        ``digest_method``.\n\n    .. versionchanged:: 2.0\n        Added support for key rotation by passing a list to\n        ``secret_key``.\n\n    .. versionchanged:: 0.18\n        ``algorithm`` was added as an argument to the class constructor.\n\n    .. versionchanged:: 0.14\n        ``key_derivation`` and ``digest_method`` were added as arguments\n        to the class constructor.\n    \"\"\"\n\n    #: The default digest method to use for the signer. The default is\n    #: :func:`hashlib.sha1`, but can be changed to any :mod:`hashlib` or\n    #: compatible object. Note that the security of the hash alone\n    #: doesn't apply when used intermediately in HMAC.\n    #:\n    #: .. versionadded:: 0.14\n    default_digest_method: t.Any = staticmethod(_lazy_sha1)\n\n    #: The default scheme to use to derive the signing key from the\n    #: secret key and salt. The default is ``django-concat``. Possible\n    #: values are ``concat``, ``django-concat``, and ``hmac``.\n    #:\n    #: .. versionadded:: 0.14\n    default_key_derivation: str = \"django-concat\"\n"
+        }
+      ],
+      "technical_question": "Review the repository inventory and Signer implementation. What evidence exists regarding side-channel timing benchmarks or network jitter resistance for verify_signature, and why is the claim unsubstantiated?",
+      "assessment_objective": "Assess the candidate's ability to recognize missing evidence and evaluate claims against actual repository contents.",
+      "expected_answer_criteria": [
+        "Notes the complete absence of side-channel timing benchmarks or jitter tests in the repository",
+        "Explains that standard hmac.compare_digest is used internally without specific network jitter proof files"
+      ],
+      "common_misconceptions": [
+        "Assuming standard library HMAC functions automatically include network jitter benchmarks",
+        "Inventing test files that are not present in the inventory"
+      ],
+      "provisional_rubric": [
+        {
+          "score": 0,
+          "description": "Claims that side-channel benchmarks exist without repository support."
+        },
+        {
+          "score": 1,
+          "description": "Vaguely states benchmarks are missing without referencing code or inventory."
+        },
+        {
+          "score": 2,
+          "description": "Correctly identifies that no benchmarking scripts or jitter tests are present in the repository inventory."
+        },
+        {
+          "score": 3,
+          "description": "Identifies missing evidence, links to Signer/HMAC implementation context, and explains why the claim lacks support."
+        },
+        {
+          "score": 4,
+          "description": "Thoroughly evaluates the claim's insufficiency, cross-referencing the inventory and codebase to confirm the absence of side-channel timing benchmark artifacts."
+        }
+      ]
+    },
+    {
+      "question_id": "Q3",
+      "is_follow_up": false,
+      "parent_question_id": null,
+      "related_claim_id": "C1",
+      "relevant_evidence_ids": [
+        "E103",
+        "E156"
+      ],
+      "citations": [
+        {
+          "evidence_id": "E103",
+          "snapshot_id": "8f1a816e40b3",
+          "evidence_index_id": "e09db93c04a617fa",
+          "file_path": "src/itsdangerous/timed.py",
+          "start_line": 132,
+          "end_line": 158,
+          "permalink": "https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/src/itsdangerous/timed.py#L132-L158",
+          "evidence_type": "python_method",
+          "excerpt": "        # Signature was okay but the timestamp is actually not there or\n        # malformed. Should not happen, but we handle it anyway.\n        if ts_int is None:\n            raise BadTimeSignature(\"Malformed timestamp\", payload=value)\n\n        # Check timestamp is not older than max_age\n        if max_age is not None:\n            age = self.get_timestamp() - ts_int\n\n            if age > max_age:\n                raise SignatureExpired(\n                    f\"Signature age {age} > {max_age} seconds\",\n                    payload=value,\n                    date_signed=self.timestamp_to_datetime(ts_int),\n                )\n\n            if age < 0:\n                raise SignatureExpired(\n                    f\"Signature age {age} < 0 seconds\",\n                    payload=value,\n                    date_signed=self.timestamp_to_datetime(ts_int),\n                )\n\n        if return_timestamp:\n            return value, self.timestamp_to_datetime(ts_int)\n\n        return value"
+        },
+        {
+          "evidence_id": "E156",
+          "snapshot_id": "8f1a816e40b3",
+          "evidence_index_id": "e09db93c04a617fa",
+          "file_path": "tests/test_itsdangerous/test_timed.py",
+          "start_line": 34,
+          "end_line": 43,
+          "permalink": "https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/tests/test_itsdangerous/test_timed.py#L34-L43",
+          "evidence_type": "test_code",
+          "excerpt": "    def test_max_age(self, signer, ts, freeze):\n        signed = signer.sign(\"value\")\n        freeze.tick()\n        assert signer.unsign(signed, max_age=10) == b\"value\"\n        freeze.tick(timedelta(seconds=10))\n\n        with pytest.raises(SignatureExpired) as exc_info:\n            signer.unsign(signed, max_age=10)\n\n        assert exc_info.value.date_signed == ts"
+        }
+      ],
+      "technical_question": "Analyze TimestampSigner.unsign in src/itsdangerous/timed.py and the test in test_timed.py. How does max_age validation handle expiration and what exception is raised when the signature age exceeds max_age?",
+      "assessment_objective": "Evaluate the candidate's understanding of time-based signature validation logic and exception handling.",
+      "expected_answer_criteria": [
+        "Explains age calculation (current time minus timestamp integer)",
+        "Identifies that SignatureExpired is raised when age > max_age or age < 0",
+        "Cites evidence E103 and E156"
+      ],
+      "common_misconceptions": [
+        "Assuming BadSignature is raised instead of SignatureExpired for expiration",
+        "Confusing negative age handling with standard validity"
+      ],
+      "provisional_rubric": [
+        {
+          "score": 0,
+          "description": "Incorrectly describes the exception raised or how age is calculated."
+        },
+        {
+          "score": 1,
+          "description": "Identifies SignatureExpired but misinterprets the age check conditions."
+        },
+        {
+          "score": 2,
+          "description": "Correctly identifies that SignatureExpired is raised when age > max_age or < 0, referencing E103."
+        },
+        {
+          "score": 3,
+          "description": "Explains the age calculation and exception logic, citing both E103 and test behavior from E156."
+        },
+        {
+          "score": 4,
+          "description": "Detailed, precise breakdown of TimestampSigner.unsign max_age checks, exception attributes (like date_signed), and test verification citing E103 and E156."
+        }
+      ]
+    }
+  ],
+  "answer_evaluations": [
+    {
+      "question_id": "Q1",
+      "status": "evaluated",
+      "correct_concepts_demonstrated": [
+        "Recognizes that HMACAlgorithm uses hmac.new in get_signature"
+      ],
+      "missing_or_incorrect_concepts": [
+        "Fails to identify SHA-1 / _lazy_sha1 as the default digest method",
+        "Fails to cite E084 for default_digest_method"
+      ],
+      "reasoning_feedback": "The student mentions HMACAlgorithm and hmac.new but explicitly states they are unsure of the default digest function or lazy helper used, failing to identify SHA-1 and cite E084.",
+      "provisional_score": 0,
+      "recommended_learning_intervention": "Review the source code of HMACAlgorithm in itsdangerous to see how default_digest_method is configured using staticmethod(_lazy_sha1).",
+      "follow_up_justified": true,
+      "follow_up_focus": "Ask the student to inspect E084 to identify the exact default digest function used by HMACAlgorithm.",
+      "referenced_evidence_ids": [
+        "E084"
+      ],
+      "citations": [
+        {
+          "evidence_id": "E084",
+          "snapshot_id": "8f1a816e40b3",
+          "evidence_index_id": "e09db93c04a617fa",
+          "file_path": "src/itsdangerous/signer.py",
+          "start_line": 48,
+          "end_line": 64,
+          "permalink": "https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/src/itsdangerous/signer.py#L48-L64",
+          "evidence_type": "python_class",
+          "excerpt": "class HMACAlgorithm(SigningAlgorithm):\n    \"\"\"Provides signature generation using HMACs.\"\"\"\n\n    #: The digest method to use with the MAC algorithm. This defaults to\n    #: SHA1, but can be changed to any other function in the hashlib\n    #: module.\n    default_digest_method: t.Any = staticmethod(_lazy_sha1)\n\n    def __init__(self, digest_method: t.Any = None):\n        if digest_method is None:\n            digest_method = self.default_digest_method\n\n        self.digest_method: t.Any = digest_method\n\n    def get_signature(self, key: bytes, value: bytes) -> bytes:\n        mac = hmac.new(key, msg=value, digestmod=self.digest_method)\n        return mac.digest()"
+        }
+      ],
+      "validation_errors": [],
+      "execution_error": null,
+      "is_mock": false
+    }
+  ],
+  "follow_up_questions": [
+    {
+      "question_id": "Q1_F1",
+      "is_follow_up": true,
+      "parent_question_id": "Q1",
+      "related_claim_id": "C2",
+      "relevant_evidence_ids": [
+        "E084"
+      ],
+      "citations": [
+        {
+          "evidence_id": "E084",
+          "snapshot_id": "8f1a816e40b3",
+          "evidence_index_id": "e09db93c04a617fa",
+          "file_path": "src/itsdangerous/signer.py",
+          "start_line": 48,
+          "end_line": 64,
+          "permalink": "https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/src/itsdangerous/signer.py#L48-L64",
+          "evidence_type": "python_class",
+          "excerpt": "class HMACAlgorithm(SigningAlgorithm):\n    \"\"\"Provides signature generation using HMACs.\"\"\"\n\n    #: The digest method to use with the MAC algorithm. This defaults to\n    #: SHA1, but can be changed to any other function in the hashlib\n    #: module.\n    default_digest_method: t.Any = staticmethod(_lazy_sha1)\n\n    def __init__(self, digest_method: t.Any = None):\n        if digest_method is None:\n            digest_method = self.default_digest_method\n\n        self.digest_method: t.Any = digest_method\n\n    def get_signature(self, key: bytes, value: bytes) -> bytes:\n        mac = hmac.new(key, msg=value, digestmod=self.digest_method)\n        return mac.digest()"
+        }
+      ],
+      "technical_question": "Looking closely at evidence [E084] in src/itsdangerous/signer.py, what specific function or method is assigned to default_digest_method for HMACAlgorithm out of the box?",
+      "assessment_objective": "Determine whether the student correctly identifies _lazy_sha1 as the default digest method using evidence E084.",
+      "expected_answer_criteria": [
+        "Identifies _lazy_sha1 or SHA-1 as the default digest method",
+        "Explicitly cites evidence E084"
+      ],
+      "common_misconceptions": [
+        "Assumes SHA-512 or another modern hash is the default without reading the source code."
+      ],
+      "provisional_rubric": [
+        {
+          "score": 0,
+          "description": "Fails to identify _lazy_sha1 or SHA-1 and does not cite E084."
+        },
+        {
+          "score": 2,
+          "description": "Identifies SHA-1 conceptually but fails to mention _lazy_sha1 or omits citing E084."
+        },
+        {
+          "score": 4,
+          "description": "Accurately identifies _lazy_sha1 as the default digest method and cites evidence E084."
+        }
+      ]
+    }
+  ],
+  "reassessment": {
+    "question_id": "Q1",
+    "prior_score": 0,
+    "revised_student_answer": "HMACAlgorithm.default_digest_method defaults to _lazy_sha1 (SHA1), and TimestampSigner.unsign raises BadTimeSignature on missing/malformed ts_int and SignatureExpired when age > max_age.",
+    "evaluation": {
+      "question_id": "Q1",
+      "status": "evaluated",
+      "correct_concepts_demonstrated": [
+        "Identifies SHA-1 / _lazy_sha1 as the default digest method",
+        "References E084 showing default_digest_method"
+      ],
+      "missing_or_incorrect_concepts": [
+        "Brings in unrelated details about TimestampSigner and exceptions which are out of scope for this question"
+      ],
+      "reasoning_feedback": "The student correctly identifies SHA-1 via _lazy_sha1 and references the implementation matching E084, but includes extraneous information about TimestampSigner that was not asked.",
+      "provisional_score": 3,
+      "recommended_learning_intervention": "Review the specific question requirements to avoid including unrelated information, though technical understanding of the default digest method is solid.",
+      "follow_up_justified": false,
+      "follow_up_focus": null,
+      "referenced_evidence_ids": [
+        "E084"
+      ],
+      "citations": [
+        {
+          "evidence_id": "E084",
+          "snapshot_id": "8f1a816e40b3",
+          "evidence_index_id": "e09db93c04a617fa",
+          "file_path": "src/itsdangerous/signer.py",
+          "start_line": 48,
+          "end_line": 64,
+          "permalink": "https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/src/itsdangerous/signer.py#L48-L64",
+          "evidence_type": "python_class",
+          "excerpt": "class HMACAlgorithm(SigningAlgorithm):\n    \"\"\"Provides signature generation using HMACs.\"\"\"\n\n    #: The digest method to use with the MAC algorithm. This defaults to\n    #: SHA1, but can be changed to any other function in the hashlib\n    #: module.\n    default_digest_method: t.Any = staticmethod(_lazy_sha1)\n\n    def __init__(self, digest_method: t.Any = None):\n        if digest_method is None:\n            digest_method = self.default_digest_method\n\n        self.digest_method: t.Any = digest_method\n\n    def get_signature(self, key: bytes, value: bytes) -> bytes:\n        mac = hmac.new(key, msg=value, digestmod=self.digest_method)\n        return mac.digest()"
+        }
+      ],
+      "validation_errors": [],
+      "execution_error": null,
+      "is_mock": false
+    }
+  },
+  "call_metrics": [
+    {
+      "call_id": "call_001_bba3dc98",
+      "stage": "claim_audit:C1",
+      "attempt_number": 1,
+      "status": "succeeded",
+      "error_detail": null,
+      "model_id": "gemini-3.5-flash-lite",
+      "thinking_level": "medium",
+      "is_mock": false,
+      "latency_ms": 6086.74,
+      "input_tokens": 4502,
+      "output_tokens": 143,
+      "thought_tokens": 454,
+      "total_tokens": 5099,
+      "estimated_paid_usd": 0.002843
+    },
+    {
+      "call_id": "call_002_bba3dc98",
+      "stage": "claim_audit:C2",
+      "attempt_number": 1,
+      "status": "succeeded",
+      "error_detail": null,
+      "model_id": "gemini-3.5-flash-lite",
+      "thinking_level": "medium",
+      "is_mock": false,
+      "latency_ms": 4698.76,
+      "input_tokens": 4389,
+      "output_tokens": 125,
+      "thought_tokens": 287,
+      "total_tokens": 4801,
+      "estimated_paid_usd": 0.002347
+    },
+    {
+      "call_id": "call_003_bba3dc98",
+      "stage": "claim_audit:C3",
+      "attempt_number": 1,
+      "status": "succeeded",
+      "error_detail": null,
+      "model_id": "gemini-3.5-flash-lite",
+      "thinking_level": "medium",
+      "is_mock": false,
+      "latency_ms": 8599.09,
+      "input_tokens": 3831,
+      "output_tokens": 89,
+      "thought_tokens": 748,
+      "total_tokens": 4668,
+      "estimated_paid_usd": 0.003242
+    },
+    {
+      "call_id": "call_004_bba3dc98",
+      "stage": "question_generation",
+      "attempt_number": 1,
+      "status": "succeeded",
+      "error_detail": null,
+      "model_id": "gemini-3.5-flash-lite",
+      "thinking_level": "medium",
+      "is_mock": false,
+      "latency_ms": 10449.31,
+      "input_tokens": 4814,
+      "output_tokens": 1360,
+      "thought_tokens": 1771,
+      "total_tokens": 7945,
+      "estimated_paid_usd": 0.009272
+    },
+    {
+      "call_id": "call_005_18b19f61",
+      "stage": "answer_eval:Q1",
+      "attempt_number": 1,
+      "status": "succeeded",
+      "error_detail": null,
+      "model_id": "gemini-3.5-flash-lite",
+      "thinking_level": "medium",
+      "is_mock": false,
+      "latency_ms": 35346.11,
+      "input_tokens": 1010,
+      "output_tokens": 264,
+      "thought_tokens": 0,
+      "total_tokens": 1274,
+      "estimated_paid_usd": 0.000963
+    },
+    {
+      "call_id": "call_006_18b19f61",
+      "stage": "follow_up:Q1_F1",
+      "attempt_number": 1,
+      "status": "succeeded",
+      "error_detail": null,
+      "model_id": "gemini-3.5-flash-lite",
+      "thinking_level": "medium",
+      "is_mock": false,
+      "latency_ms": 6681.05,
+      "input_tokens": 501,
+      "output_tokens": 353,
+      "thought_tokens": 1393,
+      "total_tokens": 2247,
+      "estimated_paid_usd": 0.004515
+    },
+    {
+      "call_id": "call_007_5eedf511",
+      "stage": "answer_eval:Q1",
+      "attempt_number": 1,
+      "status": "succeeded",
+      "error_detail": null,
+      "model_id": "gemini-3.5-flash-lite",
+      "thinking_level": "medium",
+      "is_mock": false,
+      "latency_ms": 37414.44,
+      "input_tokens": 1025,
+      "output_tokens": 233,
+      "thought_tokens": 0,
+      "total_tokens": 1258,
+      "estimated_paid_usd": 0.00089
+    }
+  ],
+  "total_latency_ms": 109275.5,
+  "total_input_tokens": 20072,
+  "total_output_tokens": 2567,
+  "total_thought_tokens": 4653,
+  "estimated_paid_usd": 0.024072,
+  "ui_metadata": {
+    "project_title": "ItsDangerous \u2014 Cryptographic Data Signing in Python",
+    "project_description": "Sign untrusted strings and JSON payloads with HMAC and timestamps so tampering or expiration is detected before deserializing.",
+    "is_cached_demo": false,
+    "student_answers": {
+      "Q1": "HMACAlgorithm stores a digest_method and uses hmac.new in get_signature, though I am not sure what default digest function _lazy helper it uses."
+    }
+  }
+}

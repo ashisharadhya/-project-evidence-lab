@@ -1,0 +1,27 @@
+Project Evidence Lab — End-to-End Browser Verification Summary
+================================================================
+
+1. Fail-Closed & HTML Download Verification (http://localhost:8509, APP_ACCESS_CODE unset)
+   - Verified Screen 1 displays: "Live mode is locked (fail-closed): APP_ACCESS_CODE is not configured on the server."
+   - Verified submitting with permission checked blocks execution and retains Screen 1.
+   - Verified Screen 4 "Download HTML Capability Report" HTTP 200 OK (text/html; charset=utf-8, 6614 gzip bytes, begins with <!DOCTYPE html>).
+
+2. Full Live 4-Screen End-to-End Verification (http://localhost:8512, pallets/itsdangerous)
+   - Screen 1 Guardrails:
+     * Quota caption verified: Session calls 0/25, App-wide calls 0/120.
+     * Wrong APP_ACCESS_CODE -> "Invalid Server Access Code."
+     * Invalid URL (http://evil.example.com/bad) -> "Only HTTPS GitHub repository URLs are permitted."
+     * Missing repo (octocat/nonexistent-repo-xyz-99999) -> "HTTP 404" handled safely without traceback.
+   - Live 3-Claim Run (pallets/itsdangerous @ 672971d66a2ef9f85151e53283113f33d642dabd):
+     * C1 (supported): cited E103, E156
+     * C2 (contradicted): cited E084
+     * C3 (insufficient_evidence): cited []
+     * System/Val Errors: 0 | Files Analysed: 31/50
+   - Screen 3 Technical Defence:
+     * Pre-submission rubric hidden; partial answer on Q1 (HMACAlgorithm) scored 0/4 with intervention + follow-up Q1_F1 (1/2).
+     * Post-submission rubric revealed; Single-Gap Reassessment scored 0/4 -> 3/4.
+   - Screen 4 Report & Downloads:
+     * Cumulative telemetry verified: 7 API calls (call_001_bba3dc98..call_007_5eedf511), 109.3s (109,275.5 ms), 27,292 tokens, $0.024072.
+     * JSON download verified: 58,921 bytes (evidence_report_pallets_itsdangerous_672971d.json).
+     * HTML download verified: HTTP 200 OK, text/html; charset=utf-8, begins with <!DOCTYPE html> (sample_live_report_itsdangerous.html, 18,356 bytes).
+   - Note: External deployment verification (Streamlit Community Cloud URL) remains PENDING user publication approval.

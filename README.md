@@ -78,10 +78,11 @@ pip install -r requirements.txt
 
 ### Environment & Secrets Configuration (Never Commit Credentials)
 Create a gitignored `.env` (see [`.env.example`](.env.example)) or Streamlit Cloud Secrets (see [`.streamlit/secrets.toml.example`](.streamlit/secrets.toml.example)):
-- `GEMINI_API_KEY`: Google AI Studio key (required for live inference only).
-- `APP_ACCESS_CODE`: **Required** server passcode for live mode; Live Repository Analysis and Screen 3 submissions **fail closed** when unset.
+- `ENABLE_LIVE_INFERENCE`: Keep `false` (or unset) on public deployments so the app defaults strictly to **Cached Demonstration Mode** with live inference disabled. Set `true` only on controlled single-process instances.
+- `GEMINI_API_KEY`: Google AI Studio key (used only when live inference is enabled).
+- `APP_ACCESS_CODE`: **Required** server passcode whenever `ENABLE_LIVE_INFERENCE=true`; Live mode fails closed when unset.
 - `MODEL_ID`: `gemini-3.5-flash-lite` (default verified model).
-- `APP_MAX_MODEL_CALLS`: Server-process-wide live request cap (default `120`; combined with `MAX_SESSION_MODEL_CALLS = 25` and `MAX_LIVE_RUNS_PER_SESSION = 2`).
+- `APP_MAX_MODEL_CALLS`: Single-process reservation cap (default `120`; combined with `MAX_SESSION_MODEL_CALLS = 25` and `MAX_LIVE_RUNS_PER_SESSION = 2`). Note: process-local memory resets on restart and does not coordinate across multi-worker instances.
 - `GITHUB_TOKEN`: Optional read-only GitHub token to raise API limits from `60/hr` to `5,000/hr`.
 
 ### Run Automated Tests & Launch UI
@@ -131,9 +132,9 @@ Using frozen prompts and `gemini-3.5-flash-lite` (`thinking_level="medium"`) acr
 
 ## 7. Security, Limitations & Future Institutional Pilot Proposal
 
-- **Security & Privacy:** Approved HTTPS GitHub hosts only; `follow_redirects=False`; in-memory ZIP limits (`15 MB` compressed / `30 MB` uncompressed / `150` files / `100 KB` file cap); zero execution of untrusted code; disabled LLM tools; regex secret redaction at boundaries (defense-in-depth, not guaranteed exhaustive); fail-closed `APP_ACCESS_CODE`; `@st.cache_resource` process-wide + session request budgets including retries/failures; XSS-escaped HTML exports.
+- **Security & Privacy:** Approved HTTPS GitHub hosts only; `follow_redirects=False`; in-memory ZIP limits (`15 MB` compressed / `30 MB` uncompressed / `150` files / `100 KB` file cap); zero execution of untrusted code; disabled LLM tools; regex secret redaction at boundaries (defense-in-depth, not guaranteed exhaustive); public deployments default to Cached Demo with live inference disabled (`ENABLE_LIVE_INFERENCE=false`); fail-closed `APP_ACCESS_CODE`; single-process `@st.cache_resource` slot reservation (does not coordinate across multiple workers or survive restarts) + session budgets; XSS-escaped HTML exports.
 - **Limitations & Non-Claims:** Small benchmark (`12` held-out + `9` dev claims); `B1` is a deliberately naive alphabetical baseline; structural citation validation does not prove semantic correctness; Python/Markdown/manifests only; rubric scores, learning outcomes, and mentor time-savings assumptions remain **unvalidated**; system does **not** verify authorship, detect cheating, or replace human mentors.
-- **Future Institutional Pilot Proposal:** A bounded opt-in pilot with a small cohort of mentors and learners (e.g., 20–30 capstone repositories) comparing mentor triage time, human agreement with claim classifications, and learner pre/post-reassessment mastery—before any institutional workflow integration.
+- **Future Institutional Pilot Proposal:** A bounded opt-in pilot with a small cohort of mentors and learners (e.g., 20–30 capstone repositories) comparing mentor triage time, human agreement with claim classifications, and pre/post-reassessment provisional rubric score progression—before any institutional workflow integration.
 
 ## Documentation Index
 

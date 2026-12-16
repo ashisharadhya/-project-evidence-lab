@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Project Evidence Lab — Capability Evidence Report (Schedule — Python Job Scheduling Library)</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background:#F8FAFC; color:#0F172A; margin:0; padding:32px 16px; line-height:1.55; }
+    .container { max-width:960px; margin:0 auto; }
+    header { background:#FFFFFF; border:1px solid #E2E8F0; border-radius:12px; padding:24px; margin-bottom:20px; }
+    h1 { margin:0 0 6px 0; font-size:24px; }
+    h2 { font-size:18px; margin:24px 0 12px 0; border-bottom:1px solid #E2E8F0; padding-bottom:6px; }
+    .mode-banner { display:inline-block; background:#EFF6FF; color:#1D4ED8; border:1px solid #BFDBFE; padding:4px 10px; border-radius:6px; font-size:12px; font-weight:700; margin-bottom:10px; }
+    .disclaimer { background:#FFFBEB; border:1px solid #FDE68A; color:#92400E; padding:12px 16px; border-radius:8px; font-size:13px; margin-bottom:20px; }
+    .metrics { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:12px; margin-bottom:20px; }
+    .metric { background:#FFFFFF; border:1px solid #E2E8F0; border-radius:10px; padding:14px; }
+    .metric .num { font-size:22px; font-weight:700; }
+    .metric .lbl { font-size:12px; color:#475569; }
+    .card { background:#FFFFFF; border:1px solid #E2E8F0; border-radius:10px; padding:18px; margin-bottom:14px; }
+    .card-head { display:flex; align-items:center; gap:10px; margin-bottom:8px; flex-wrap:wrap; }
+    .id-pill { font-weight:700; font-size:13px; background:#F1F5F9; padding:2px 8px; border-radius:6px; }
+    .score-pill { font-weight:700; background:#EFF6FF; color:#1D4ED8; padding:2px 8px; border-radius:6px; }
+    .claim-text { font-size:15px; font-weight:600; margin:6px 0 10px 0; }
+    .citation { background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; padding:10px; margin-top:8px; }
+    .cit-meta { font-size:13px; margin-bottom:6px; }
+    pre { background:#0F172A; color:#E2E8F0; padding:10px; border-radius:6px; overflow-x:auto; font-size:12px; margin:0; }
+    .two-col { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .intervention { background:#F0FDF4; border-left:3px solid #16A34A; padding:8px 12px; border-radius:4px; }
+    .warn { background:#FEF2F2; border-left:3px solid #DC2626; padding:8px 12px; }
+    .note { background:#FFFBEB; border-left:3px solid #D97706; padding:8px 12px; }
+    .muted { color:#475569; font-size:13px; }
+    a { color:#1D4ED8; text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    @media (max-width:640px) { .two-col { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="mode-banner">CACHED DEMONSTRATION (Pre-computed trace)</div>
+      <h1>Project Evidence Lab — Capability Evidence Report</h1>
+      <p><strong>Project:</strong> Schedule — Python Job Scheduling Library</p>
+      <p class="muted">Cached demo</p>
+      <p class="muted">
+        <strong>Repository:</strong> <a href="https://github.com/dbader/schedule/tree/82a43db1b938d8fdf60103bd41f329e06c8d3651" target="_blank" rel="noopener noreferrer">dbader/schedule</a> ·
+        <strong>Commit:</strong> <code>82a43db1b938</code> ·
+        <strong>Snapshot ID:</strong> <code>565f2c24576e</code> ·
+        <strong>Index ID:</strong> <code>4e849da2985d0b48</code> ·
+        <strong>Model:</strong> <code>gemini-3.5-flash-lite</code>
+      </p>
+    </header>
+
+    <div class="disclaimer">
+      <strong>Scope &amp; Human-Review Notice:</strong> Project Evidence Lab is a complementary formative assessment and claim-auditing aid, not a replacement for human mentors or validated automated grading. This report summarizes static AST evidence and unvalidated 0–4 formative rubric evaluations; small-scale benchmark results do not establish general accuracy, prove individual authorship, detect cheating, or determine hiring eligibility.
+    </div>
+
+    <div class="metrics">
+      <div class="metric"><div class="num">2</div><div class="lbl">Supported Claims</div></div>
+      <div class="metric"><div class="num">2</div><div class="lbl">Contradicted Claims</div></div>
+      <div class="metric"><div class="num">1</div><div class="lbl">Insufficient Evidence</div></div>
+      <div class="metric"><div class="num">23/32</div><div class="lbl">Files Analysed</div></div>
+    </div>
+
+    <section>
+      <h2>Repository Coverage &amp; Dependencies</h2>
+      <div class="card">
+        <p><strong>Runtime Dependencies:</strong> (none declared)</p>
+        <p><strong>Optional Dependencies:</strong> pytz</p>
+        <p><strong>Development Dependencies:</strong> docutils, Pygments, pytest, pytest-cov, pytest-flake8, Sphinx, black, click, mypy, pytz, types-pytz</p>
+        <p><strong>Analysis Limitations:</strong> None reported for indexed Python/doc/manifest files.</p>
+        <p class="muted"><strong>Secret Redaction Notices:</strong> 0 boundary redaction event(s) recorded (raw secrets omitted).</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Technical Claim Audits</h2>
+      
+            <div class="card">
+              <div class="card-head">
+                <span class="id-pill">C1</span>
+                <span style="display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;background:#DCFCE7;color:#166534;">SUPPORTED</span>
+              </div>
+              <p class="claim-text">Scheduler.run_pending executes jobs whose should_run property indicates that they are due.</p>
+              <p><strong>Evidence Explanation:</strong> Visible evidence in schedule/__init__.py demonstrates that Scheduler.run_pending filters self.jobs using `if job.should_run` and iterates over those runnable jobs to execute them.</p>
+              
+              
+              <div class="sub"><strong>Missing Evidence:</strong><p class='muted'>None listed.</p></div>
+              <div class="sub"><strong>Validated Source Citations:</strong><div class="citation"><div class="cit-meta"><strong>E052</strong> · <a href="https://github.com/dbader/schedule/blob/82a43db1b938d8fdf60103bd41f329e06c8d3651/schedule/__init__.py#L89-L101" target="_blank" rel="noopener noreferrer">schedule/__init__.py#L89-L101</a> (python_method)</div><pre><code>    def run_pending(self) -&gt; None:
+        &quot;&quot;&quot;
+        Run all jobs that are scheduled to run.
+
+        Please note that it is *intended behavior that run_pending()
+        does not run missed jobs*. For example, if you&#x27;ve registered a job
+        that should run every minute and you only call run_pending()
+        in one hour increments then your job won&#x27;t be run 60 times in
+        between but only once.
+        &quot;&quot;&quot;
+        runnable_jobs = (job for job in self.jobs if job.should_run)
+        for job in sorted(runnable_jobs):
+            self._run_job(job)</code></pre></div><div class="citation"><div class="cit-meta"><strong>E089</strong> · <a href="https://github.com/dbader/schedule/blob/82a43db1b938d8fdf60103bd41f329e06c8d3651/schedule/__init__.py#L666-L672" target="_blank" rel="noopener noreferrer">schedule/__init__.py#L666-L672</a> (python_method)</div><pre><code>    @property
+    def should_run(self) -&gt; bool:
+        &quot;&quot;&quot;
+        :return: ``True`` if the job should be run now.
+        &quot;&quot;&quot;
+        assert self.next_run is not None, &quot;must run _schedule_next_run before&quot;
+        return datetime.datetime.now() &gt;= self.next_run</code></pre></div></div>
+            </div>
+            
+            <div class="card">
+              <div class="card-head">
+                <span class="id-pill">C2</span>
+                <span style="display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;background:#FEE2E2;color:#991B1B;">CONTRADICTED</span>
+              </div>
+              <p class="claim-text">Scheduler.run_pending automatically executes every missed scheduled occurrence.</p>
+              <p><strong>Evidence Explanation:</strong> The source code implementation and documentation for Scheduler.run_pending explicitly state that it is intended behavior that run_pending does not run missed jobs.</p>
+              
+              
+              <div class="sub"><strong>Missing Evidence:</strong><p class='muted'>None listed.</p></div>
+              <div class="sub"><strong>Validated Source Citations:</strong><div class="citation"><div class="cit-meta"><strong>E052</strong> · <a href="https://github.com/dbader/schedule/blob/82a43db1b938d8fdf60103bd41f329e06c8d3651/schedule/__init__.py#L89-L101" target="_blank" rel="noopener noreferrer">schedule/__init__.py#L89-L101</a> (python_method)</div><pre><code>    def run_pending(self) -&gt; None:
+        &quot;&quot;&quot;
+        Run all jobs that are scheduled to run.
+
+        Please note that it is *intended behavior that run_pending()
+        does not run missed jobs*. For example, if you&#x27;ve registered a job
+        that should run every minute and you only call run_pending()
+        in one hour increments then your job won&#x27;t be run 60 times in
+        between but only once.
+        &quot;&quot;&quot;
+        runnable_jobs = (job for job in self.jobs if job.should_run)
+        for job in sorted(runnable_jobs):
+            self._run_job(job)</code></pre></div><div class="citation"><div class="cit-meta"><strong>E191</strong> · <a href="https://github.com/dbader/schedule/blob/82a43db1b938d8fdf60103bd41f329e06c8d3651/test_schedule.py#L1387-L1425" target="_blank" rel="noopener noreferrer">test_schedule.py#L1387-L1425</a> (test_code)</div><pre><code>    def test_run_pending(self):
+        &quot;&quot;&quot;Check that run_pending() runs pending jobs.
+        We do this by overriding datetime.datetime with mock objects
+        that represent increasing system times.
+
+        Please note that it is *intended behavior that run_pending() does not
+        run missed jobs*. For example, if you&#x27;ve registered a job that
+        should run every minute and you only call run_pending() in one hour
+        increments then your job won&#x27;t be run 60 times in between but
+        only once.
+        &quot;&quot;&quot;
+        mock_job = make_mock_job()
+
+        with mock_datetime(2010, 1, 6, 12, 15):
+            every().minute.do(mock_job)
+            every().hour.do(mock_job)
+            every().day.do(mock_job)
+            every().sunday.do(mock_job)
+            schedule.run_pending()
+            assert mock_job.call_count == 0
+
+        with mock_datetime(2010, 1, 6, 12, 16):
+            schedule.run_pending()
+            assert mock_job.call_count == 1
+
+        with mock_datetime(2010, 1, 6, 13, 16):
+            mock_job.reset_mock()
+            schedule.run_pending()
+            assert mock_job.call_count == 2
+
+        with mock_datetime(2010, 1, 7, 13, 16):
+            mock_job.reset_mock()
+            schedule.run_pending()
+            assert mock_job.call_count == 3
+
+        with mock_datetime(2010, 1, 10, 13, 16):
+            mock_job.reset_mock()
+            schedule.run_pending()
+            assert mock_job.call_count == 4</code></pre></div></div>
+            </div>
+            
+            <div class="card">
+              <div class="card-head">
+                <span class="id-pill">C6</span>
+                <span style="display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;background:#FEF3C7;color:#92400E;">INSUFFICIENT EVIDENCE</span>
+              </div>
+              <p class="claim-text">Because Pytest appears in the development requirements, the complete test suite has passed.</p>
+              <p><strong>Evidence Explanation:</strong> While pytest is listed in the development requirements manifest (E044), a dependency declaration does not prove that tests were executed or that the test suite passed.</p>
+              
+              
+              <div class="sub"><strong>Missing Evidence:</strong><ul><li>Test execution logs or CI run results demonstrating that the test suite was run and passed successfully.</li></ul></div>
+              <div class="sub"><strong>Validated Source Citations:</strong><div class="citation"><div class="cit-meta"><strong>E044</strong> · <a href="https://github.com/dbader/schedule/blob/82a43db1b938d8fdf60103bd41f329e06c8d3651/requirements-dev.txt#L1-L11" target="_blank" rel="noopener noreferrer">requirements-dev.txt#L1-L11</a> (dependency_manifest)</div><pre><code>docutils
+Pygments
+pytest
+pytest-cov
+pytest-flake8
+Sphinx
+black==20.8b1
+click==8.0.4
+mypy
+pytz
+types-pytz</code></pre></div></div>
+            </div>
+            
+            <div class="card">
+              <div class="card-head">
+                <span class="id-pill">C8</span>
+                <span style="display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;background:#DCFCE7;color:#166534;">SUPPORTED</span>
+              </div>
+              <p class="claim-text">Timezone-aware scheduling via Job.at imports pytz on demand while declaring pytz as an optional dependency rather than a core runtime requirement.</p>
+              <p><strong>Evidence Explanation:</strong> Evidence E084 demonstrates that Job.at imports pytz on demand inside the conditional block when a timezone is provided. Evidence E043 confirms that pyproject.toml lists no core runtime dependencies while declaring pytz as an optional dependency under [project.optional-dependencies].</p>
+              
+              
+              <div class="sub"><strong>Missing Evidence:</strong><p class='muted'>None listed.</p></div>
+              <div class="sub"><strong>Validated Source Citations:</strong><div class="citation"><div class="cit-meta"><strong>E084</strong> · <a href="https://github.com/dbader/schedule/blob/82a43db1b938d8fdf60103bd41f329e06c8d3651/schedule/__init__.py#L471-L530" target="_blank" rel="noopener noreferrer">schedule/__init__.py#L471-L530</a> (python_method)</div><pre><code>    def at(self, time_str: str, tz: Optional[str] = None):
+        &quot;&quot;&quot;
+        Specify a particular time that the job should be run at.
+
+        :param time_str: A string in one of the following formats:
+
+            - For daily jobs -&gt; `HH:MM:SS` or `HH:MM`
+            - For hourly jobs -&gt; `MM:SS` or `:MM`
+            - For minute jobs -&gt; `:SS`
+
+            The format must make sense given how often the job is
+            repeating; for example, a job that repeats every minute
+            should not be given a string in the form `HH:MM:SS`. The
+            difference between `:MM` and `:SS` is inferred from the
+            selected time-unit (e.g. `every().hour.at(&#x27;:30&#x27;)` vs.
+            `every().minute.at(&#x27;:30&#x27;)`).
+
+        :param tz: The timezone that this timestamp refers to. Can be
+            a string that can be parsed by pytz.timezone(), or a pytz.BaseTzInfo object
+
+        :return: The invoked job instance
+        &quot;&quot;&quot;
+        if self.unit not in (&quot;days&quot;, &quot;hours&quot;, &quot;minutes&quot;) and not self.start_day:
+            raise ScheduleValueError(
+                &quot;Invalid unit (valid units are `days`, `hours`, and `minutes`)&quot;
+            )
+
+        if tz is not None:
+            import pytz
+
+            if isinstance(tz, str):
+                self.at_time_zone = pytz.timezone(tz)  # type: ignore
+            elif isinstance(tz, pytz.BaseTzInfo):
+                self.at_time_zone = tz
+            else:
+                raise ScheduleValueError(
+                    &quot;Timezone must be string or pytz.timezone object&quot;
+                )
+
+        if not isinstance(time_str, str):
+            raise TypeError(&quot;at() should be passed a string&quot;)
+        if self.unit == &quot;days&quot; or self.start_day:
+            if not re.match(r&quot;^[0-2]\d:[0-5]\d(:[0-5]\d)?$&quot;, time_str):
+                raise ScheduleValueError(
+                    &quot;Invalid time format for a daily job (valid format is HH:MM(:SS)?)&quot;
+                )
+        if self.unit == &quot;hours&quot;:
+            if not re.match(r&quot;^([0-5]\d)?:[0-5]\d$&quot;, time_str):
+                raise ScheduleValueError(
+                    &quot;Invalid time format for an hourly job (valid format is (MM)?:SS)&quot;
+                )
+
+        if self.unit == &quot;minutes&quot;:
+            if not re.match(r&quot;^:[0-5]\d$&quot;, time_str):
+                raise ScheduleValueError(
+                    &quot;Invalid time format for a minutely job (valid format is :SS)&quot;
+                )
+        time_values = time_str.split(&quot;:&quot;)
+        hour: Union[str, int]
+        minute: Union[str, int]</code></pre></div><div class="citation"><div class="cit-meta"><strong>E043</strong> · <a href="https://github.com/dbader/schedule/blob/82a43db1b938d8fdf60103bd41f329e06c8d3651/pyproject.toml#L1-L26" target="_blank" rel="noopener noreferrer">pyproject.toml#L1-L26</a> (dependency_manifest)</div><pre><code>[build-system]
+requires = [&quot;setuptools &gt;= 61.0&quot;]
+build-backend = &quot;setuptools.build_meta&quot;
+
+[project]
+name = &quot;schedule&quot;
+description = &quot;Job scheduling for humans.&quot;
+dynamic = [&quot;version&quot;, &quot;classifiers&quot;, &quot;keywords&quot;, &quot;authors&quot;]
+readme = &quot;README.rst&quot;
+license = {text = &quot;MIT License&quot;}
+
+requires-python = &quot;&gt;= 3.7&quot;
+dependencies = []
+
+maintainers = [
+  {name = &quot;Sijmen Huizenga&quot;}
+]
+
+[project.optional-dependencies]
+timezone = [&quot;pytz&quot;]
+
+[project.urls]
+Documentation = &quot;https://schedule.readthedocs.io&quot;
+Repository = &quot;https://github.com/dbader/schedule.git&quot;
+Issues = &quot;https://github.com/dbader/schedule/issues&quot;
+Changelog = &quot;https://github.com/dbader/schedule/blob/master/HISTORY.rst&quot;</code></pre></div></div>
+            </div>
+            
+            <div class="card">
+              <div class="card-head">
+                <span class="id-pill">C9</span>
+                <span style="display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;background:#FEE2E2;color:#991B1B;">CONTRADICTED</span>
+              </div>
+              <p class="claim-text">Schedule includes a built-in background daemon thread runner out of the box so callers do not need to manage threading.</p>
+              <p><strong>Evidence Explanation:</strong> The documentation in docs/background-execution.rst explicitly states that out of the box it is not possible to run the schedule in the background and that callers must create and manage threads themselves.</p>
+              
+              
+              <div class="sub"><strong>Missing Evidence:</strong><p class='muted'>None listed.</p></div>
+              <div class="sub"><strong>Validated Source Citations:</strong><div class="citation"><div class="cit-meta"><strong>E008</strong> · <a href="https://github.com/dbader/schedule/blob/82a43db1b938d8fdf60103bd41f329e06c8d3651/docs/background-execution.rst#L1-L50" target="_blank" rel="noopener noreferrer">docs/background-execution.rst#L1-L50</a> (documentation)</div><pre><code>Run in the background
+=====================
+
+Out of the box it is not possible to run the schedule in the background.
+However, you can create a thread yourself and use it to run jobs without blocking the main thread.
+This is an example of how you could do this:
+
+.. code-block:: python
+
+    import threading
+    import time
+
+    import schedule
+
+
+    def run_continuously(interval=1):
+        &quot;&quot;&quot;Continuously run, while executing pending jobs at each
+        elapsed time interval.
+        @return cease_continuous_run: threading. Event which can
+        be set to cease continuous run. Please note that it is
+        *intended behavior that run_continuously() does not run
+        missed jobs*. For example, if you&#x27;ve registered a job that
+        should run every minute and you set a continuous run
+        interval of one hour then your job won&#x27;t be run 60 times
+        at each interval but only once.
+        &quot;&quot;&quot;
+        cease_continuous_run = threading.Event()
+
+        class ScheduleThread(threading.Thread):
+            @classmethod
+            def run(cls):
+                while not cease_continuous_run.is_set():
+                    schedule.run_pending()
+                    time.sleep(interval)
+
+        continuous_thread = ScheduleThread()
+        continuous_thread.start()
+        return cease_continuous_run
+
+
+    def background_job():
+        print(&#x27;Hello from the background thread&#x27;)
+
+
+    schedule.every().second.do(background_job)
+
+    # Start the background thread
+    stop_run_continuously = run_continuously()
+
+    # Do some other things...</code></pre></div></div>
+            </div>
+            
+    </section>
+
+    <section>
+      <h2>Adaptive Technical Defence</h2>
+      
+            <div class="card">
+              <div class="card-head">
+                <span class="id-pill">Q1</span>
+                <span style="display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;background:#E2E8F0;color:#334155;">CORE QUESTION</span>
+                <span class="muted">Related claim: C2</span>
+              </div>
+              <p class="claim-text">Explain how Scheduler.run_pending() handles jobs that were scheduled to run multiple times while the scheduler was inactive (e.g. if a job is scheduled every minute and run_pending() is called only once an hour).</p>
+              <p class="muted"><strong>Grounded Citations:</strong> <a href="https://github.com/dbader/schedule/blob/82a43db1b938d8fdf60103bd41f329e06c8d3651/schedule/__init__.py#L89-L101" target="_blank" rel="noopener noreferrer">E052 (schedule/__init__.py#L89-L101)</a>, <a href="https://github.com/dbader/schedule/blob/82a43db1b938d8fdf60103bd41f329e06c8d3651/test_schedule.py#L1387-L1425" target="_blank" rel="noopener noreferrer">E191 (test_schedule.py#L1387-L1425)</a></p>
+              
+              <p><strong>Submitted Answer:</strong> It only runs the job once instead of 60 times when run_pending is called after an hour.</p>
+              <p><strong>Provisional Rubric Score:</strong> <span class="score-pill">2 / 4</span></p>
+              <p><strong>Reasoning Feedback:</strong> The student correctly identifies the core behavior that the job runs only once after an hour instead of catching up on all missed intervals. However, they explicitly note uncertainty regarding the internal check or property (job.should_run), which prevents them from scoring higher.</p>
+              <div class="two-col">
+                <div><strong>Demonstrated Concepts</strong><ul><li>Identifies that missed jobs are not run multiple times and that only a single execution occurs after an extended delay.</li></ul></div>
+                <div><strong>Gaps / Misconceptions</strong><ul><li>Fails to explain how job.should_run determines due jobs or the exact mechanism preventing catch-up executions.</li></ul></div>
+              </div>
+              <p class="intervention"><strong>Recommended Learning Intervention:</strong> Review schedule library&#x27;s run_pending method implementation and the job.should_run property to understand how execution intervals are checked without catch-up queuing.</p>
+            
+            </div>
+            
+            <div class="card">
+              <div class="card-head">
+                <span class="id-pill">Q2</span>
+                <span style="display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;background:#E2E8F0;color:#334155;">CORE QUESTION</span>
+                <span class="muted">Related claim: C9</span>
+              </div>
+              <p class="claim-text">Describe how background execution of scheduled jobs is supported out-of-the-box by the library, and what responsibility falls on the caller regarding thread management.</p>
+              <p class="muted"><strong>Grounded Citations:</strong> <a href="https://github.com/dbader/schedule/blob/82a43db1b938d8fdf60103bd41f329e06c8d3651/docs/background-execution.rst#L1-L50" target="_blank" rel="noopener noreferrer">E008 (docs/background-execution.rst#L1-L50)</a></p>
+              <p class='muted'>Question generated; no response evaluated in this export.</p>
+            </div>
+            
+            <div class="card">
+              <div class="card-head">
+                <span class="id-pill">Q3</span>
+                <span style="display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;background:#E2E8F0;color:#334155;">CORE QUESTION</span>
+                <span class="muted">Related claim: C6</span>
+              </div>
+              <p class="claim-text">Explain why the presence of pytest in requirements-dev.txt is insufficient to prove that the test suite has successfully passed.</p>
+              <p class="muted"><strong>Grounded Citations:</strong> <a href="https://github.com/dbader/schedule/blob/82a43db1b938d8fdf60103bd41f329e06c8d3651/requirements-dev.txt#L1-L11" target="_blank" rel="noopener noreferrer">E044 (requirements-dev.txt#L1-L11)</a></p>
+              <p class='muted'>Question generated; no response evaluated in this export.</p>
+            </div>
+            
+            <div class="card">
+              <div class="card-head">
+                <span class="id-pill">Q1_F1</span>
+                <span style="display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;background:#E2E8F0;color:#334155;">FOLLOW-UP</span>
+                <span class="muted">Related claim: C2</span>
+              </div>
+              <p class="claim-text">Explain how the job.should_run property is evaluated within Scheduler.run_pending() to determine if a job is ready to run, and how this mechanism prevents the execution of missed jobs when the scheduler is inactive.</p>
+              <p class="muted"><strong>Grounded Citations:</strong> <a href="https://github.com/dbader/schedule/blob/82a43db1b938d8fdf60103bd41f329e06c8d3651/schedule/__init__.py#L89-L101" target="_blank" rel="noopener noreferrer">E052 (schedule/__init__.py#L89-L101)</a></p>
+              <p class='muted'>Question generated; no response evaluated in this export.</p>
+            </div>
+            
+    </section>
+
+    
+
+    <section>
+      <h2>Telemetry &amp; Reproducibility Metadata</h2>
+      <div class="card">
+        <p class="muted">
+          <strong>Generated (UTC):</strong> 2026-12-14T17:02:01.679921+00:00 ·
+          <strong>Calls:</strong> 15 ·
+          <strong>Total Latency:</strong> 324944.55 ms ·
+          <strong>Tokens (In/Out/Thought):</strong> 35132 / 3991 / 6936 ·
+          <strong>Paid-Tier Ref Estimate:</strong> $0.037518
+        </p>
+        <p class="muted"><strong>Dependencies:</strong> {&quot;python&quot;: &quot;3.12.3&quot;, &quot;pydantic&quot;: &quot;2.14.4&quot;, &quot;httpx&quot;: &quot;0.29.0&quot;, &quot;scikit-learn&quot;: &quot;1.10.0&quot;, &quot;google-genai&quot;: &quot;3.9.0&quot;, &quot;pytest&quot;: &quot;9.2.0&quot;}</p>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

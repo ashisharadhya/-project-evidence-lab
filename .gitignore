@@ -17,9 +17,20 @@ __pycache__/
 *.pem
 *.key
 
-# Local caches, smoke outputs & OS artifacts
+# Local caches, raw snapshots & OS artifacts (keep sanitized benchmark & sample artifacts tracked)
 .DS_Store
-outputs/
+outputs/*
+!outputs/benchmark_results.json
+!outputs/benchmark_summary.csv
+!outputs/pytest_results.txt
+!outputs/browser_verification_summary.txt
+!outputs/screenshots/
+outputs/screenshots/*
+!outputs/screenshots/*.png
+!outputs/sample_cached_report_schedule.html
+!outputs/sample_cached_report_schedule.json
+!outputs/sample_live_report_itsdangerous.html
+!outputs/sample_live_report_itsdangerous.json
 *.log
 .coverage
 htmlcov/

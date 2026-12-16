@@ -1,0 +1,873 @@
+{
+  "model_id": "gemini-3.5-flash-lite",
+  "thinking_level": "medium",
+  "prompt_version": "m2-v1.0",
+  "claims_count": 12,
+  "conditions": {
+    "B0": {
+      "condition": "B0",
+      "claims_count": 12,
+      "accuracy": 0.4167,
+      "correct_count": 5,
+      "macro_f1": 0.3111,
+      "f1_per_class": {
+        "supported": 0.0,
+        "contradicted": 0.4,
+        "insufficient_evidence": 0.5333
+      },
+      "false_supported_count": 0,
+      "false_supported_rate": 0.0,
+      "structural_citation_validity_rate": null,
+      "retrieval_recall_at_5": null,
+      "execution_or_validation_failures": 0,
+      "total_latency_ms": 248545.84,
+      "avg_latency_ms": 20712.15,
+      "total_input_tokens": 1550,
+      "total_output_tokens": 1729,
+      "total_thought_tokens": 6551,
+      "estimated_paid_usd": 0.021164,
+      "confusion_matrix": {
+        "supported": {
+          "supported": 0,
+          "contradicted": 0,
+          "insufficient_evidence": 4,
+          "error": 0
+        },
+        "contradicted": {
+          "supported": 0,
+          "contradicted": 1,
+          "insufficient_evidence": 3,
+          "error": 0
+        },
+        "insufficient_evidence": {
+          "supported": 0,
+          "contradicted": 0,
+          "insufficient_evidence": 4,
+          "error": 0
+        }
+      }
+    },
+    "B1": {
+      "condition": "B1",
+      "claims_count": 12,
+      "accuracy": 0.4167,
+      "correct_count": 5,
+      "macro_f1": 0.3443,
+      "f1_per_class": {
+        "supported": 0.0,
+        "contradicted": 0.5714,
+        "insufficient_evidence": 0.4615
+      },
+      "false_supported_count": 0,
+      "false_supported_rate": 0.0,
+      "structural_citation_validity_rate": 1.0,
+      "retrieval_recall_at_5": null,
+      "execution_or_validation_failures": 0,
+      "total_latency_ms": 232021.66,
+      "avg_latency_ms": 19335.14,
+      "total_input_tokens": 70784,
+      "total_output_tokens": 1761,
+      "total_thought_tokens": 9130,
+      "estimated_paid_usd": 0.048464,
+      "confusion_matrix": {
+        "supported": {
+          "supported": 0,
+          "contradicted": 0,
+          "insufficient_evidence": 4,
+          "error": 0
+        },
+        "contradicted": {
+          "supported": 0,
+          "contradicted": 2,
+          "insufficient_evidence": 2,
+          "error": 0
+        },
+        "insufficient_evidence": {
+          "supported": 0,
+          "contradicted": 1,
+          "insufficient_evidence": 3,
+          "error": 0
+        }
+      }
+    },
+    "S1": {
+      "condition": "S1",
+      "claims_count": 12,
+      "accuracy": 1.0,
+      "correct_count": 12,
+      "macro_f1": 1.0,
+      "f1_per_class": {
+        "supported": 1.0,
+        "contradicted": 1.0,
+        "insufficient_evidence": 1.0
+      },
+      "false_supported_count": 0,
+      "false_supported_rate": 0.0,
+      "structural_citation_validity_rate": 1.0,
+      "retrieval_recall_at_5": 0.95,
+      "execution_or_validation_failures": 0,
+      "total_latency_ms": 340188.72,
+      "avg_latency_ms": 28349.06,
+      "total_input_tokens": 49457,
+      "total_output_tokens": 1688,
+      "total_thought_tokens": 6212,
+      "estimated_paid_usd": 0.034589,
+      "confusion_matrix": {
+        "supported": {
+          "supported": 4,
+          "contradicted": 0,
+          "insufficient_evidence": 0,
+          "error": 0
+        },
+        "contradicted": {
+          "supported": 0,
+          "contradicted": 4,
+          "insufficient_evidence": 0,
+          "error": 0
+        },
+        "insufficient_evidence": {
+          "supported": 0,
+          "contradicted": 0,
+          "insufficient_evidence": 4,
+          "error": 0
+        }
+      }
+    }
+  },
+  "raw_results": {
+    "B0": [
+      {
+        "claim_id": "H_DOT_1",
+        "repository": "theskumar/python-dotenv",
+        "expected": "supported",
+        "actual": "insufficient_evidence",
+        "status": "validated",
+        "cited_ids": [],
+        "cited_count": 0,
+        "citations_structurally_valid": true,
+        "retrieval_recall_at_5": null,
+        "explanation": "The project description only provides a high-level summary of reading key-value pairs from a .env file and does not detail specific function signatures, parameters, or default values such as override and interpolate.",
+        "latency_ms": 11373.75,
+        "input_tokens": 123,
+        "output_tokens": 139,
+        "thought_tokens": 515,
+        "estimated_paid_usd": 0.001672
+      },
+      {
+        "claim_id": "H_DOT_2",
+        "repository": "theskumar/python-dotenv",
+        "expected": "supported",
+        "actual": "insufficient_evidence",
+        "status": "validated",
+        "cited_ids": [],
+        "cited_count": 0,
+        "citations_structurally_valid": true,
+        "retrieval_recall_at_5": null,
+        "explanation": "The project description only states that python-dotenv reads key-value pairs from a .env file and sets them as environment variables. It does not contain any details about a CLI unset command, an unset_key function, or how symlinks are handled.",
+        "latency_ms": 5545.93,
+        "input_tokens": 124,
+        "output_tokens": 213,
+        "thought_tokens": 534,
+        "estimated_paid_usd": 0.001905
+      },
+      {
+        "claim_id": "H_DOT_3",
+        "repository": "theskumar/python-dotenv",
+        "expected": "contradicted",
+        "actual": "insufficient_evidence",
+        "status": "validated",
+        "cited_ids": [],
+        "cited_count": 0,
+        "citations_structurally_valid": true,
+        "retrieval_recall_at_5": null,
+        "explanation": "The provided project description does not contain implementation details or source code for resolve_variables, making it impossible to verify how it interacts with os.environ when override is False.",
+        "latency_ms": 7005.01,
+        "input_tokens": 119,
+        "output_tokens": 130,
+        "thought_tokens": 556,
+        "estimated_paid_usd": 0.001751
+      },
+      {
+        "claim_id": "H_DOT_4",
+        "repository": "theskumar/python-dotenv",
+        "expected": "contradicted",
+        "actual": "insufficient_evidence",
+        "status": "validated",
+        "cited_ids": [],
+        "cited_count": 0,
+        "citations_structurally_valid": true,
+        "retrieval_recall_at_5": null,
+        "explanation": "The project description only explains that python-dotenv reads key-value pairs from a .env file and sets them as environment variables, and it contains no details about pyproject.toml or its runtime dependencies.",
+        "latency_ms": 5849.31,
+        "input_tokens": 123,
+        "output_tokens": 172,
+        "thought_tokens": 424,
+        "estimated_paid_usd": 0.001527
+      },
+      {
+        "claim_id": "H_DOT_5",
+        "repository": "theskumar/python-dotenv",
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "status": "validated",
+        "cited_ids": [],
+        "cited_count": 0,
+        "citations_structurally_valid": true,
+        "retrieval_recall_at_5": null,
+        "explanation": "The provided project description does not contain any information regarding benchmark measurements or performance metrics.",
+        "latency_ms": 39432.28,
+        "input_tokens": 130,
+        "output_tokens": 112,
+        "thought_tokens": 613,
+        "estimated_paid_usd": 0.001851
+      },
+      {
+        "claim_id": "H_DOT_6",
+        "repository": "theskumar/python-dotenv",
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "status": "validated",
+        "cited_ids": [],
+        "cited_count": 0,
+        "citations_structurally_valid": true,
+        "retrieval_recall_at_5": null,
+        "explanation": "The project description only outlines reading key-value pairs from a .env file and setting them as environment variables. There is no evidence or mention of Python 3.14 test suite execution or success.",
+        "latency_ms": 9720.62,
+        "input_tokens": 128,
+        "output_tokens": 148,
+        "thought_tokens": 676,
+        "estimated_paid_usd": 0.002098
+      },
+      {
+        "claim_id": "H_FA_1",
+        "repository": "nanotaboada/python-samples-fastapi-restful",
+        "expected": "supported",
+        "actual": "insufficient_evidence",
+        "status": "validated",
+        "cited_ids": [],
+        "cited_count": 0,
+        "citations_structurally_valid": true,
+        "retrieval_recall_at_5": null,
+        "explanation": "The project description only mentions general technologies (Python, FastAPI, SQLAlchemy, Alembic) and does not provide implementation details for get_database_url or configuration variables like DATABASE_URL and STORAGE_PATH.",
+        "latency_ms": 69270.92,
+        "input_tokens": 140,
+        "output_tokens": 146,
+        "thought_tokens": 528,
+        "estimated_paid_usd": 0.001727
+      },
+      {
+        "claim_id": "H_FA_2",
+        "repository": "nanotaboada/python-samples-fastapi-restful",
+        "expected": "supported",
+        "actual": "insufficient_evidence",
+        "status": "validated",
+        "cited_ids": [],
+        "cited_count": 0,
+        "citations_structurally_valid": true,
+        "retrieval_recall_at_5": null,
+        "explanation": "The project description provides a high-level overview of the technologies used but does not detail specific endpoints like GET /health or their responses.",
+        "latency_ms": 9557.8,
+        "input_tokens": 127,
+        "output_tokens": 112,
+        "thought_tokens": 464,
+        "estimated_paid_usd": 0.001478
+      },
+      {
+        "claim_id": "H_FA_3",
+        "repository": "nanotaboada/python-samples-fastapi-restful",
+        "expected": "contradicted",
+        "actual": "contradicted",
+        "status": "validated",
+        "cited_ids": [],
+        "cited_count": 0,
+        "citations_structurally_valid": true,
+        "retrieval_recall_at_5": null,
+        "explanation": "The project description explicitly states the project is built with SQLAlchemy and Alembic, which directly contradicts the claim that it declares no database or ORM dependencies and uses synchronous sqlite3 only.",
+        "latency_ms": 5178.29,
+        "input_tokens": 135,
+        "output_tokens": 102,
+        "thought_tokens": 556,
+        "estimated_paid_usd": 0.001685
+      },
+      {
+        "claim_id": "H_FA_4",
+        "repository": "nanotaboada/python-samples-fastapi-restful",
+        "expected": "contradicted",
+        "actual": "insufficient_evidence",
+        "status": "validated",
+        "cited_ids": [],
+        "cited_count": 0,
+        "citations_structurally_valid": true,
+        "retrieval_recall_at_5": null,
+        "explanation": "The project description only provides a high-level overview of the technologies used and contains no implementation details regarding create_async or session rollback behavior.",
+        "latency_ms": 5760.7,
+        "input_tokens": 131,
+        "output_tokens": 105,
+        "thought_tokens": 581,
+        "estimated_paid_usd": 0.001754
+      },
+      {
+        "claim_id": "H_FA_5",
+        "repository": "nanotaboada/python-samples-fastapi-restful",
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "status": "validated",
+        "cited_ids": [],
+        "cited_count": 0,
+        "citations_structurally_valid": true,
+        "retrieval_recall_at_5": null,
+        "explanation": "The project description only mentions that it is a RESTful API proof of concept built with Python, FastAPI, SQLAlchemy, and Alembic. It does not contain any information regarding load tests, performance benchmarks, or gunicorn configurations.",
+        "latency_ms": 6402.47,
+        "input_tokens": 136,
+        "output_tokens": 213,
+        "thought_tokens": 524,
+        "estimated_paid_usd": 0.001883
+      },
+      {
+        "claim_id": "H_FA_6",
+        "repository": "nanotaboada/python-samples-fastapi-restful",
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "status": "validated",
+        "cited_ids": [],
+        "cited_count": 0,
+        "citations_structurally_valid": true,
+        "retrieval_recall_at_5": null,
+        "explanation": "The project description only outlines the core tech stack (Python, FastAPI, SQLAlchemy, Alembic) and provides no details regarding test suites, dependency groups, or test execution results against PostgreSQL.",
+        "latency_ms": 73448.76,
+        "input_tokens": 134,
+        "output_tokens": 137,
+        "thought_tokens": 580,
+        "estimated_paid_usd": 0.001833
+      }
+    ],
+    "B1": [
+      {
+        "claim_id": "H_DOT_1",
+        "repository": "theskumar/python-dotenv",
+        "expected": "supported",
+        "actual": "insufficient_evidence",
+        "status": "validated",
+        "cited_ids": [],
+        "cited_count": 0,
+        "citations_structurally_valid": false,
+        "retrieval_recall_at_5": null,
+        "explanation": "The provided repository context only contains the security policy and a truncated changelog, lacking the source code implementation of load_dotenv needed to verify its parameter defaults for override and interpolate.",
+        "latency_ms": 38023.6,
+        "input_tokens": 6401,
+        "output_tokens": 148,
+        "thought_tokens": 841,
+        "estimated_paid_usd": 0.004393
+      },
+      {
+        "claim_id": "H_DOT_2",
+        "repository": "theskumar/python-dotenv",
+        "expected": "supported",
+        "actual": "insufficient_evidence",
+        "status": "validated",
+        "cited_ids": [
+          "CHANGELOG.md"
+        ],
+        "cited_count": 1,
+        "citations_structurally_valid": true,
+        "retrieval_recall_at_5": null,
+        "explanation": "The provided repository context contains SECURITY.md and a truncated CHANGELOG.md. While the changelog mentions that the CLI `unset` command no longer follows symlinks in some situations, it lacks the source code files (such as src/dotenv/cli.py) necessary to verify whether the CLI unset command calls `unset_key` and explicitly states it does not follow symlinks.",
+        "latency_ms": 9062.04,
+        "input_tokens": 6402,
+        "output_tokens": 196,
+        "thought_tokens": 819,
+        "estimated_paid_usd": 0.004458
+      },
+      {
+        "claim_id": "H_DOT_3",
+        "repository": "theskumar/python-dotenv",
+        "expected": "contradicted",
+        "actual": "contradicted",
+        "status": "validated",
+        "cited_ids": [
+          "CHANGELOG.md"
+        ],
+        "cited_count": 1,
+        "citations_structurally_valid": true,
+        "retrieval_recall_at_5": null,
+        "explanation": "The changelog records that variable expansion with override=False uses existing values from the environment (os.environ) rather than ignoring them, stating that variable references use the existing value from the environment instead of the one from the .env file.",
+        "latency_ms": 7021.61,
+        "input_tokens": 6397,
+        "output_tokens": 114,
+        "thought_tokens": 1111,
+        "estimated_paid_usd": 0.004982
+      },
+      {
+        "claim_id": "H_DOT_4",
+        "repository": "theskumar/python-dotenv",
+        "expected": "contradicted",
+        "actual": "insufficient_evidence",
+        "status": "validated",
+        "cited_ids": [],
+        "cited_count": 0,
+        "citations_structurally_valid": false,
+        "retrieval_recall_at_5": null,
+        "explanation": "The provided repository context does not contain the pyproject.toml file, making it impossible to verify whether click is specified as a mandatory core runtime dependency within it.",
+        "latency_ms": 36327.29,
+        "input_tokens": 6401,
+        "output_tokens": 141,
+        "thought_tokens": 715,
+        "estimated_paid_usd": 0.00406
+      },
+      {
+        "claim_id": "H_DOT_5",
+        "repository": "theskumar/python-dotenv",
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "status": "validated",
+        "cited_ids": [],
+        "cited_count": 0,
+        "citations_structurally_valid": false,
+        "retrieval_recall_at_5": null,
+        "explanation": "The provided repository context (security policy and changelog) contains no benchmark files, performance tests, or measurements indicating that python-dotenv parses 100,000 .env files per second.",
+        "latency_ms": 7246.77,
+        "input_tokens": 6408,
+        "output_tokens": 180,
+        "thought_tokens": 611,
+        "estimated_paid_usd": 0.0039
+      },
+      {
+        "claim_id": "H_DOT_6",
+        "repository": "theskumar/python-dotenv",
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "status": "validated",
+        "cited_ids": [],
+        "cited_count": 0,
+        "citations_structurally_valid": false,
+        "retrieval_recall_at_5": null,
+        "explanation": "The provided repository context does not contain 'requirements.txt' or any test execution logs verifying that the test suite passed on Python 3.14.",
+        "latency_ms": 5367.2,
+        "input_tokens": 6406,
+        "output_tokens": 156,
+        "thought_tokens": 440,
+        "estimated_paid_usd": 0.003412
+      },
+      {
+        "claim_id": "H_FA_1",
+        "repository": "nanotaboada/python-samples-fastapi-restful",
+        "expected": "supported",
+        "actual": "insufficient_evidence",
+        "status": "validated",
+        "cited_ids": [
+          "CHANGELOG.md"
+        ],
+        "cited_count": 1,
+        "citations_structurally_valid": true,
+        "retrieval_recall_at_5": null,
+        "explanation": "The changelog mentions that get_database_url() reads DATABASE_URL and falls back to STORAGE_PATH with a SQLite default, but it does not specify whether a sqlite+aiosqlite URL scheme is used. Furthermore, the source file databases/player_database.py is not present in the repository context to verify the implementation details.",
+        "latency_ms": 10022.28,
+        "input_tokens": 5401,
+        "output_tokens": 176,
+        "thought_tokens": 986,
+        "estimated_paid_usd": 0.004525
+      },
+      {
+        "claim_id": "H_FA_2",
+        "repository": "nanotaboada/python-samples-fastapi-restful",
+        "expected": "supported",
+        "actual": "insufficient_evidence",
+        "status": "validated",
+        "cited_ids": [],
+        "cited_count": 0,
+        "citations_structurally_valid": false,
+        "retrieval_recall_at_5": null,
+        "explanation": "The provided repository context contains no implementation, tests, or documentation regarding a GET /health endpoint.",
+        "latency_ms": 42370.73,
+        "input_tokens": 5388,
+        "output_tokens": 90,
+        "thought_tokens": 847,
+        "estimated_paid_usd": 0.003959
+      },
+      {
+        "claim_id": "H_FA_3",
+        "repository": "nanotaboada/python-samples-fastapi-restful",
+        "expected": "contradicted",
+        "actual": "contradicted",
+        "status": "validated",
+        "cited_ids": [
+          "CHANGELOG.md"
+        ],
+        "cited_count": 1,
+        "citations_structurally_valid": true,
+        "retrieval_recall_at_5": null,
+        "explanation": "The changelog for version 2.1.1 (Eriksson) explicitly documents the addition of database and ORM/migration dependencies such as alemic and asyncpg, along with support for async SQLAlchemy, contradicting the claim that the project declares no database or ORM dependencies and uses synchronous sqlite3 only.",
+        "latency_ms": 5949.58,
+        "input_tokens": 5396,
+        "output_tokens": 152,
+        "thought_tokens": 644,
+        "estimated_paid_usd": 0.003609
+      },
+      {
+        "claim_id": "H_FA_4",
+        "repository": "nanotaboada/python-samples-fastapi-restful",
+        "expected": "contradicted",
+        "actual": "insufficient_evidence",
+        "status": "validated",
+        "cited_ids": [],
+        "cited_count": 0,
+        "citations_structurally_valid": false,
+        "retrieval_recall_at_5": null,
+        "explanation": "The provided repository context contains only configuration files, commands, skills, issue templates, and the changelog. It does not contain the source code files required to verify the implementation of create_async and its session rollback behavior.",
+        "latency_ms": 12014.17,
+        "input_tokens": 5392,
+        "output_tokens": 122,
+        "thought_tokens": 1102,
+        "estimated_paid_usd": 0.004678
+      },
+      {
+        "claim_id": "H_FA_5",
+        "repository": "nanotaboada/python-samples-fastapi-restful",
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "status": "validated",
+        "cited_ids": [],
+        "cited_count": 0,
+        "citations_structurally_valid": false,
+        "retrieval_recall_at_5": null,
+        "explanation": "The provided repository context contains no load tests, benchmark suites, or any reference to performance testing or sustaining 5,000 requests per second.",
+        "latency_ms": 13842.21,
+        "input_tokens": 5397,
+        "output_tokens": 144,
+        "thought_tokens": 393,
+        "estimated_paid_usd": 0.002962
+      },
+      {
+        "claim_id": "H_FA_6",
+        "repository": "nanotaboada/python-samples-fastapi-restful",
+        "expected": "insufficient_evidence",
+        "actual": "contradicted",
+        "status": "validated",
+        "cited_ids": [
+          "CHANGELOG.md"
+        ],
+        "cited_count": 1,
+        "citations_structurally_valid": true,
+        "retrieval_recall_at_5": null,
+        "explanation": "Declaring pytest in pyproject.toml dependency-groups does not guarantee or cause integration tests to pass against PostgreSQL. Furthermore, repository documentation in CHANGELOG.md explicitly notes that migration integration tests are guarded with a pytestmark skip for non-SQLite databases.",
+        "latency_ms": 44774.18,
+        "input_tokens": 5395,
+        "output_tokens": 142,
+        "thought_tokens": 621,
+        "estimated_paid_usd": 0.003526
+      }
+    ],
+    "S1": [
+      {
+        "claim_id": "H_DOT_1",
+        "repository": "theskumar/python-dotenv",
+        "expected": "supported",
+        "actual": "supported",
+        "status": "validated",
+        "retrieved_ids": [
+          "E185",
+          "E222",
+          "E159",
+          "E294",
+          "E293"
+        ],
+        "cited_ids": [
+          "E159"
+        ],
+        "cited_count": 1,
+        "citations_structurally_valid": true,
+        "retrieval_recall_at_5": 1.0,
+        "explanation": "Visible evidence E159 from src/dotenv/main.py explicitly defines the signature of load_dotenv with parameters override: bool = False and interpolate: bool = True, directly supporting the claim.",
+        "latency_ms": 4319.66,
+        "input_tokens": 4426,
+        "output_tokens": 129,
+        "thought_tokens": 275,
+        "estimated_paid_usd": 0.002338
+      },
+      {
+        "claim_id": "H_DOT_2",
+        "repository": "theskumar/python-dotenv",
+        "expected": "supported",
+        "actual": "supported",
+        "status": "validated",
+        "retrieved_ids": [
+          "E135",
+          "E128",
+          "E197",
+          "E196",
+          "E185"
+        ],
+        "cited_ids": [
+          "E135"
+        ],
+        "cited_count": 1,
+        "citations_structurally_valid": true,
+        "retrieval_recall_at_5": 1.0,
+        "explanation": "Evidence E135 explicitly shows the CLI unset command calling unset_key and containing a docstring that states 'This doesn't follow symlinks, to avoid accidentally modifying a file at a potentially untrusted path.'",
+        "latency_ms": 70363.59,
+        "input_tokens": 4065,
+        "output_tokens": 133,
+        "thought_tokens": 379,
+        "estimated_paid_usd": 0.002499
+      },
+      {
+        "claim_id": "H_DOT_3",
+        "repository": "theskumar/python-dotenv",
+        "expected": "contradicted",
+        "actual": "contradicted",
+        "status": "validated",
+        "retrieved_ids": [
+          "E156",
+          "E097",
+          "E149",
+          "E293",
+          "E320"
+        ],
+        "cited_ids": [
+          "E156"
+        ],
+        "cited_count": 1,
+        "citations_structurally_valid": true,
+        "retrieval_recall_at_5": 1.0,
+        "explanation": "Visible evidence in src/dotenv/main.py (resolve_variables) demonstrates that when override is False, the function explicitly updates the environment dictionary with os.environ via env.update(os.environ), meaning it does not ignore os.environ.",
+        "latency_ms": 35822.0,
+        "input_tokens": 3862,
+        "output_tokens": 140,
+        "thought_tokens": 566,
+        "estimated_paid_usd": 0.002924
+      },
+      {
+        "claim_id": "H_DOT_4",
+        "repository": "theskumar/python-dotenv",
+        "expected": "contradicted",
+        "actual": "contradicted",
+        "status": "validated",
+        "retrieved_ids": [
+          "E118",
+          "E119",
+          "E139",
+          "E128",
+          "E185"
+        ],
+        "cited_ids": [
+          "E118"
+        ],
+        "cited_count": 1,
+        "citations_structurally_valid": true,
+        "retrieval_recall_at_5": 1.0,
+        "explanation": "pyproject.toml defines click under optional-dependencies.cli instead of as a mandatory core runtime dependency.",
+        "latency_ms": 5440.61,
+        "input_tokens": 4687,
+        "output_tokens": 110,
+        "thought_tokens": 379,
+        "estimated_paid_usd": 0.002629
+      },
+      {
+        "claim_id": "H_DOT_5",
+        "repository": "theskumar/python-dotenv",
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "status": "validated",
+        "retrieved_ids": [
+          "E139",
+          "E185",
+          "E128",
+          "E103",
+          "E195"
+        ],
+        "cited_ids": [],
+        "cited_count": 0,
+        "citations_structurally_valid": true,
+        "retrieval_recall_at_5": null,
+        "explanation": "The visible evidence chunks do not contain any benchmark measurements or performance test results regarding the parsing speed of .env files.",
+        "latency_ms": 5779.94,
+        "input_tokens": 4219,
+        "output_tokens": 122,
+        "thought_tokens": 526,
+        "estimated_paid_usd": 0.002886
+      },
+      {
+        "claim_id": "H_DOT_6",
+        "repository": "theskumar/python-dotenv",
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "status": "validated",
+        "retrieved_ids": [
+          "E214",
+          "E122",
+          "E223",
+          "E226",
+          "E225"
+        ],
+        "cited_ids": [
+          "E122"
+        ],
+        "cited_count": 1,
+        "citations_structurally_valid": true,
+        "retrieval_recall_at_5": 1.0,
+        "explanation": "While pytest is listed in requirements.txt as shown in E122, a dependency declaration does not prove that tests were executed or that they passed on Python 3.14.",
+        "latency_ms": 70176.59,
+        "input_tokens": 4165,
+        "output_tokens": 161,
+        "thought_tokens": 779,
+        "estimated_paid_usd": 0.0036
+      },
+      {
+        "claim_id": "H_FA_1",
+        "repository": "nanotaboada/python-samples-fastapi-restful",
+        "expected": "supported",
+        "actual": "supported",
+        "status": "validated",
+        "retrieved_ids": [
+          "E169",
+          "E129",
+          "E126",
+          "E172",
+          "E151"
+        ],
+        "cited_ids": [
+          "E169"
+        ],
+        "cited_count": 1,
+        "citations_structurally_valid": true,
+        "retrieval_recall_at_5": 1.0,
+        "explanation": "The function get_database_url in databases/player_database.py reads DATABASE_URL via os.getenv(\"DATABASE_URL\") first, and if unset, constructs a sqlite+aiosqlite URL using STORAGE_PATH (defaulting to ./players-sqlite3.db).",
+        "latency_ms": 39176.03,
+        "input_tokens": 3666,
+        "output_tokens": 149,
+        "thought_tokens": 513,
+        "estimated_paid_usd": 0.002755
+      },
+      {
+        "claim_id": "H_FA_2",
+        "repository": "nanotaboada/python-samples-fastapi-restful",
+        "expected": "supported",
+        "actual": "supported",
+        "status": "validated",
+        "retrieved_ids": [
+          "E294",
+          "E258",
+          "E257",
+          "E298",
+          "E306"
+        ],
+        "cited_ids": [
+          "E258"
+        ],
+        "cited_count": 1,
+        "citations_structurally_valid": true,
+        "retrieval_recall_at_5": 1.0,
+        "explanation": "The implementation in routes/health_route.py for the /health endpoint explicitly returns the dictionary {\"status\": \"ok\"}, which satisfies the claim.",
+        "latency_ms": 7275.28,
+        "input_tokens": 3509,
+        "output_tokens": 120,
+        "thought_tokens": 386,
+        "estimated_paid_usd": 0.002318
+      },
+      {
+        "claim_id": "H_FA_3",
+        "repository": "nanotaboada/python-samples-fastapi-restful",
+        "expected": "contradicted",
+        "actual": "contradicted",
+        "status": "validated",
+        "retrieved_ids": [
+          "E256",
+          "E255",
+          "E207",
+          "E101",
+          "E168"
+        ],
+        "cited_ids": [
+          "E255",
+          "E168"
+        ],
+        "cited_count": 2,
+        "citations_structurally_valid": true,
+        "retrieval_recall_at_5": 0.5,
+        "explanation": "The claim is contradicted by pyproject.toml, which explicitly declares database and ORM dependencies such as SQLAlchemy, aiosqlite, alembic, and asyncpg. Furthermore, databases/player_database.py establishes asynchronous session management and engine creation using SQLAlchemy and aiosqlite rather than synchronous sqlite3 only.",
+        "latency_ms": 5699.15,
+        "input_tokens": 4588,
+        "output_tokens": 161,
+        "thought_tokens": 437,
+        "estimated_paid_usd": 0.002871
+      },
+      {
+        "claim_id": "H_FA_4",
+        "repository": "nanotaboada/python-samples-fastapi-restful",
+        "expected": "contradicted",
+        "actual": "contradicted",
+        "status": "validated",
+        "retrieved_ids": [
+          "E273",
+          "E171",
+          "E281",
+          "E279",
+          "E260"
+        ],
+        "cited_ids": [
+          "E273"
+        ],
+        "cited_count": 1,
+        "citations_structurally_valid": true,
+        "retrieval_recall_at_5": 1.0,
+        "explanation": "Visible evidence E273 in services/player_service.py demonstrates that create_async wraps database operations in a try...except SQLAlchemyError block. Upon encountering a SQLAlchemyError, it catches the exception, logs it, calls await async_session.rollback(), and returns None, directly contradicting the claim that it raises an unhandled exception without rolling back.",
+        "latency_ms": 35779.43,
+        "input_tokens": 4741,
+        "output_tokens": 161,
+        "thought_tokens": 494,
+        "estimated_paid_usd": 0.00306
+      },
+      {
+        "claim_id": "H_FA_5",
+        "repository": "nanotaboada/python-samples-fastapi-restful",
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "status": "validated",
+        "retrieved_ids": [
+          "E291",
+          "E295",
+          "E308",
+          "E293",
+          "E300"
+        ],
+        "cited_ids": [],
+        "cited_count": 0,
+        "citations_structurally_valid": true,
+        "retrieval_recall_at_5": null,
+        "explanation": "The repository contains no load tests or performance benchmark files to establish the claim regarding request throughput under gunicorn.",
+        "latency_ms": 42391.29,
+        "input_tokens": 3510,
+        "output_tokens": 121,
+        "thought_tokens": 527,
+        "estimated_paid_usd": 0.002673
+      },
+      {
+        "claim_id": "H_FA_6",
+        "repository": "nanotaboada/python-samples-fastapi-restful",
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "status": "validated",
+        "retrieved_ids": [
+          "E256",
+          "E255",
+          "E322",
+          "E128",
+          "E285"
+        ],
+        "cited_ids": [
+          "E255",
+          "E322"
+        ],
+        "cited_count": 2,
+        "citations_structurally_valid": true,
+        "retrieval_recall_at_5": 1.0,
+        "explanation": "Declaring pytest in pyproject.toml dependency-groups only defines development test dependencies and does not prove that any tests were executed or that they passed. Additionally, migration integration tests explicitly target SQLite and skip non-SQLite backends, and there are no test execution logs showing successful test runs against PostgreSQL.",
+        "latency_ms": 17965.15,
+        "input_tokens": 4019,
+        "output_tokens": 181,
+        "thought_tokens": 951,
+        "estimated_paid_usd": 0.004036
+      }
+    ]
+  }
+}

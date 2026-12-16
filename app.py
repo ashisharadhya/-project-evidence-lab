@@ -56,6 +56,11 @@ def _read_server_secret(name: str) -> str:
         return ""
 
 
+def _is_live_mode_enabled() -> bool:
+    """Live inference fails closed unless ENABLE_LIVE_INFERENCE=true is set explicitly server-side."""
+    return _read_server_secret("ENABLE_LIVE_INFERENCE").strip().lower() in {"1", "true", "yes"}
+
+
 def _inject_styles() -> None:
     st.markdown(
         """
@@ -239,12 +244,12 @@ def _build_session_chunks_from_report(report: Milestone2Report) -> tuple[GlobalR
 
 @st.cache_resource
 def _get_app_wide_quota_state() -> dict[str, Any]:
-    """Process-wide (cross-session) counter and lock for application-wide abuse protection."""
-    return {"lock": threading.Lock(), "calls_used": 0}
+    """Single-process counter, reservation tracker, and lock (not shared across multiple workers or restarts)."""
+    return {"lock": threading.Lock(), "calls_used": 0, "reserved": 0}
 
 
 def _get_app_wide_budget() -> tuple[int, int]:
-    """Return (app_wide_calls_used, app_wide_max_calls)."""
+    """Return (app_wide_calls_used_or_reserved, app_wide_max_calls)."""
     raw = _read_server_secret("APP_MAX_MODEL_CALLS")
     try:
         cap = max(1, int(raw)) if raw else DEFAULT_APP_WIDE_MODEL_CALLS
@@ -252,20 +257,29 @@ def _get_app_wide_budget() -> tuple[int, int]:
         cap = DEFAULT_APP_WIDE_MODEL_CALLS
     state = _get_app_wide_quota_state()
     with state["lock"]:
-        used = int(state["calls_used"])
+        used = int(state["calls_used"]) + int(state["reserved"])
     return used, cap
 
 
-def _make_live_client() -> GeminiStructuredClient:
-    """Create a live Gemini client bounded by both session and application-wide budgets."""
+def _reserve_app_wide_slots(requested: int) -> int:
+    """Atomically reserve up to `requested` slots in single-process budget; returns granted slots (0 if full)."""
+    _, cap = _get_app_wide_budget()
+    state = _get_app_wide_quota_state()
+    with state["lock"]:
+        avail = max(0, cap - (int(state["calls_used"]) + int(state["reserved"])))
+        granted = min(max(1, requested), avail)
+        state["reserved"] += granted
+        return granted
+
+
+def _make_live_client(max_additional_calls: Optional[int] = None) -> GeminiStructuredClient:
+    """Create a live Gemini client bounded by session budget and granted single-process slots."""
     cfg = resolve_llm_config()
     cfg.timeout_seconds = max(45.0, float(cfg.timeout_seconds))
     session_budget = int(st.session_state.get("session_call_budget", cfg.max_model_calls))
     prior_used = int(st.session_state.get("session_model_calls_used", 0))
     session_rem = max(0, session_budget - prior_used)
-    app_used, app_cap = _get_app_wide_budget()
-    app_rem = max(0, app_cap - app_used)
-    allowed_more = min(session_rem, app_rem)
+    allowed_more = session_rem if max_additional_calls is None else min(session_rem, max(0, max_additional_calls))
     cfg.max_model_calls = max(1, prior_used + allowed_more)
     return GeminiStructuredClient(
         config=cfg,
@@ -274,21 +288,23 @@ def _make_live_client() -> GeminiStructuredClient:
     )
 
 
-def _commit_client_telemetry(client: GeminiStructuredClient) -> None:
-    """Persist cumulative session & app-wide API call counts and report metrics (including failures/retries)."""
-    st.session_state["session_model_calls_used"] = client.calls_used
-    existing = list(st.session_state.get("report_call_metrics") or [])
-    existing_ids = {m.call_id for m in existing}
+def _commit_client_telemetry(client: Optional[GeminiStructuredClient], reserved_slots: int = 0) -> None:
+    """Persist cumulative session & single-process API counts (including failures/retries) and release reservation."""
     new_count = 0
-    for m in client.metrics:
-        if m.call_id not in existing_ids:
-            existing.append(m)
-            existing_ids.add(m.call_id)
-            new_count += 1
-    st.session_state["report_call_metrics"] = existing
-    if new_count:
-        state = _get_app_wide_quota_state()
-        with state["lock"]:
+    if client is not None:
+        st.session_state["session_model_calls_used"] = client.calls_used
+        existing = list(st.session_state.get("report_call_metrics") or [])
+        existing_ids = {m.call_id for m in existing}
+        for m in client.metrics:
+            if m.call_id not in existing_ids:
+                existing.append(m)
+                existing_ids.add(m.call_id)
+                new_count += 1
+        st.session_state["report_call_metrics"] = existing
+    state = _get_app_wide_quota_state()
+    with state["lock"]:
+        state["reserved"] = max(0, int(state["reserved"]) - max(0, reserved_slots))
+        if new_count:
             state["calls_used"] += new_count
 
 
@@ -369,27 +385,33 @@ def _render_screen_1_intake() -> None:
                 st.session_state["active_screen"] = SCREENS[1]
                 st.rerun()
         else:
+            live_enabled = _is_live_mode_enabled()
             budget = int(st.session_state.get("session_call_budget", MAX_SESSION_MODEL_CALLS))
             used = int(st.session_state.get("session_model_calls_used", 0))
-            if not has_api_key:
+            if not live_enabled:
+                st.error(
+                    "Live inference is **disabled** (`ENABLE_LIVE_INFERENCE` is not enabled). "
+                    "Public deployments default strictly to Cached Demonstration Mode unless concurrency-safe distributed API budgeting is configured."
+                )
+            elif not has_api_key:
                 st.error("Server `GEMINI_API_KEY` is not configured. Live inference is unavailable.")
-            if not access_code_required:
+            if live_enabled and not access_code_required:
                 st.error(
                     "Live mode is **locked (fail-closed)**: `APP_ACCESS_CODE` is not configured on the server. "
                     "Set `APP_ACCESS_CODE` in `.env` or deployment secrets to unlock Live Repository Analysis."
                 )
-            else:
+            elif live_enabled:
                 entered_code = st.text_input(
                     "Server Access Code",
                     type="password",
                     help="Required on all deployments to prevent unauthorized Gemini API quota consumption.",
                 )
-            if has_api_key and access_code_required:
+            if live_enabled and has_api_key and access_code_required:
                 app_used, app_cap = _get_app_wide_budget()
                 st.caption(
                     f"Server model: `{resolve_llm_config().model_id}` · "
                     f"Live runs: `{st.session_state['live_runs_count']}/{MAX_LIVE_RUNS_PER_SESSION}` · "
-                    f"Session calls: `{used}/{budget}` · App-wide calls: `{app_used}/{app_cap}`"
+                    f"Session calls: `{used}/{budget}` · Single-process calls: `{app_used}/{app_cap}`"
                 )
             st.caption("Tip: Focus live demos on **2–3 technical claims** (~15–45s total).")
 
@@ -427,6 +449,9 @@ def _render_screen_1_intake() -> None:
                 if st.session_state.get("analysis_running"):
                     st.warning("Analysis is already running.")
                     return
+                if not _is_live_mode_enabled():
+                    st.error("Live Repository Analysis is disabled (`ENABLE_LIVE_INFERENCE` is not set to true).")
+                    return
                 if not permission_ok:
                     st.error("Please confirm repository inspection permission before running live analysis.")
                     return
@@ -443,12 +468,6 @@ def _render_screen_1_intake() -> None:
                 used = int(st.session_state.get("session_model_calls_used", 0))
                 if used >= budget:
                     st.error(f"Cumulative session API request budget reached ({used}/{budget}).")
-                    return
-                app_used, app_cap = _get_app_wide_budget()
-                if app_used >= app_cap:
-                    st.error(
-                        f"Application-wide API request budget reached ({app_used}/{app_cap}). Use Cached Demonstration Mode."
-                    )
                     return
                 if st.session_state["live_runs_count"] >= MAX_LIVE_RUNS_PER_SESSION:
                     st.error(f"Session live-analysis limit reached ({MAX_LIVE_RUNS_PER_SESSION}). Use Cached Demonstration or restart session.")
@@ -476,6 +495,14 @@ def _render_screen_1_intake() -> None:
                     st.session_state["active_screen"] = SCREENS[1]
                     st.rerun()
 
+                reserved = _reserve_app_wide_slots(min(budget - used, len(claims_inputs) * 2 + 2))
+                if reserved <= 0:
+                    app_used, app_cap = _get_app_wide_budget()
+                    st.error(
+                        f"Application-wide API request budget reached ({app_used}/{app_cap}). Use Cached Demonstration Mode."
+                    )
+                    return
+
                 st.session_state["live_authorized"] = True
                 st.session_state["analysis_running"] = True
                 client: Optional[GeminiStructuredClient] = None
@@ -494,7 +521,7 @@ def _render_screen_1_intake() -> None:
                             f"{inventory.files_analysed}/{inventory.files_discovered} files · {len(chunks)} evidence chunks."
                         )
 
-                        client = _make_live_client()
+                        client = _make_live_client(max_additional_calls=reserved)
                         session = AssessmentSession(inventory, chunks, client, RetrievalConfig(top_k=5))
 
                         claim_pairs = [(f"C{i+1}", text) for i, text in enumerate(safe_claims)]
@@ -530,7 +557,6 @@ def _render_screen_1_intake() -> None:
                             reassessment=None,
                             redactions=redactions,
                         )
-                        _commit_client_telemetry(client)
                         status_box.update(label="Analysis complete", state="complete", expanded=False)
 
                     st.session_state["is_cached_demo"] = False
@@ -553,11 +579,10 @@ def _render_screen_1_intake() -> None:
                     st.session_state["active_screen"] = SCREENS[1]
                     st.rerun()
                 except (IngestionError, LLMError, Exception) as exc:
-                    if client is not None:
-                        _commit_client_telemetry(client)
                     safe_err, _ = sanitize_text_for_model(str(exc), "ui_error", "intake")
                     st.error(f"Live analysis failed safely: {safe_err}")
                 finally:
+                    _commit_client_telemetry(client, reserved_slots=reserved)
                     st.session_state["analysis_running"] = False
 
 
@@ -657,20 +682,21 @@ def _render_question_card(q: TechnicalQuestion, is_demo: bool) -> None:
                     if not ans_text.strip():
                         st.warning("Please write a response before submitting.")
                         return
-                    if not _read_server_secret("APP_ACCESS_CODE") or not _read_server_secret("GEMINI_API_KEY") or not st.session_state.get("live_authorized"):
-                        st.error("Live defence submission fails closed unless authorized with server APP_ACCESS_CODE and GEMINI_API_KEY.")
+                    if not _is_live_mode_enabled() or not _read_server_secret("APP_ACCESS_CODE") or not _read_server_secret("GEMINI_API_KEY") or not st.session_state.get("live_authorized"):
+                        st.error("Live defence submission fails closed unless ENABLE_LIVE_INFERENCE=true and authorized with APP_ACCESS_CODE and GEMINI_API_KEY.")
                         return
                     budget = int(st.session_state.get("session_call_budget", MAX_SESSION_MODEL_CALLS))
                     used = int(st.session_state.get("session_model_calls_used", 0))
                     if used >= budget:
                         st.error(f"Cumulative session API request budget reached ({used}/{budget}).")
                         return
-                    app_used, app_cap = _get_app_wide_budget()
-                    if app_used >= app_cap:
+                    reserved = _reserve_app_wide_slots(min(budget - used, 2))
+                    if reserved <= 0:
+                        app_used, app_cap = _get_app_wide_budget()
                         st.error(f"Application-wide API request budget reached ({app_used}/{app_cap}).")
                         return
                     inv, chunks = _build_session_chunks_from_report(st.session_state["report"])
-                    client = _make_live_client()
+                    client = _make_live_client(max_additional_calls=reserved)
                     session = AssessmentSession(
                         inv,
                         chunks,
@@ -700,7 +726,7 @@ def _render_question_card(q: TechnicalQuestion, is_demo: bool) -> None:
                                     st.session_state["follow_ups"].append(fq)
                                     st.session_state["follow_ups_used"] += 1
                     finally:
-                        _commit_client_telemetry(client)
+                        _commit_client_telemetry(client, reserved_slots=reserved)
                     _refresh_report_object()
                     st.rerun()
         else:
@@ -748,26 +774,27 @@ def _render_question_card(q: TechnicalQuestion, is_demo: bool) -> None:
                             if not rev_ans.strip():
                                 st.warning("Enter a revised explanation first.")
                                 return
-                            if not _read_server_secret("APP_ACCESS_CODE") or not _read_server_secret("GEMINI_API_KEY") or not st.session_state.get("live_authorized"):
-                                st.error("Live reassessment fails closed unless authorized with server APP_ACCESS_CODE and GEMINI_API_KEY.")
+                            if not _is_live_mode_enabled() or not _read_server_secret("APP_ACCESS_CODE") or not _read_server_secret("GEMINI_API_KEY") or not st.session_state.get("live_authorized"):
+                                st.error("Live reassessment fails closed unless ENABLE_LIVE_INFERENCE=true and authorized with APP_ACCESS_CODE and GEMINI_API_KEY.")
                                 return
                             budget = int(st.session_state.get("session_call_budget", MAX_SESSION_MODEL_CALLS))
                             used = int(st.session_state.get("session_model_calls_used", 0))
                             if used >= budget:
                                 st.error(f"Cumulative session API request budget reached ({used}/{budget}).")
                                 return
-                            app_used, app_cap = _get_app_wide_budget()
-                            if app_used >= app_cap:
+                            reserved = _reserve_app_wide_slots(min(budget - used, 1))
+                            if reserved <= 0:
+                                app_used, app_cap = _get_app_wide_budget()
                                 st.error(f"Application-wide API request budget reached ({app_used}/{app_cap}).")
                                 return
                             inv, chunks = _build_session_chunks_from_report(st.session_state["report"])
-                            client = _make_live_client()
+                            client = _make_live_client(max_additional_calls=reserved)
                             session = AssessmentSession(inv, chunks, client)
                             try:
                                 with st.spinner("Running single-gap reassessment..."):
                                     ra, ra_err = session.reassess_single_gap(q, ev, rev_ans.strip())
                             finally:
-                                _commit_client_telemetry(client)
+                                _commit_client_telemetry(client, reserved_slots=reserved)
                             if ra is not None:
                                 st.session_state["reassessment"] = ra
                                 st.session_state["reassessment_used"] = True
