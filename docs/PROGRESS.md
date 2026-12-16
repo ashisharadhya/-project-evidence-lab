@@ -27,15 +27,9 @@
   - **B0 (Ungrounded LLM):** `5/12` accuracy (`0.4167`), Macro F1 `0.3111`, False-Supported `0.0`, Failures `0`, Avg Latency `20,712.15 ms`, Input Tokens `1,550`, Paid Est `$0.021164`.
   - **B1 (Naive Alphabetical Full-Context, 18K chars):** `5/12` accuracy (`0.4167`), Macro F1 `0.3443`, False-Supported `0.0` (`1` false contradiction on `H_FA_6`), Citation Validity `1.0`, Failures `0`, Avg Latency `19,335.14 ms`, Input Tokens `70,784`, Paid Est `$0.048464`.
   - **S1 (Project Evidence Lab):** **`12/12` accuracy (`1.0000`)**, **Macro F1 `1.0000`**, False-Supported `0.0`, Structural Citation Validity `1.0`, Retrieval Recall@5 `0.95` (`100%` human-confirmed semantic relevance across all `11` cited IDs), Failures `0`, Avg Latency `28,349.06 ms`, Input Tokens `49,457` (`30.1%` fewer than B1), Paid Est `$0.034589` (`28.6%` cheaper than B1).
-- [x] Executed full automated test suite after all edits: **`55 passed in 4.32s`** (`outputs/pytest_results.txt`), covering unit, regression, fail-closed auth, cumulative multi-client API budget, unique call IDs, `_refresh_report_object()` telemetry recomputation, pinned commit ingestion, HTML/JSON sanitization, Streamlit `AppTest`, and benchmark metric tests.
-- [x] Pre-deployment security & reproducibility audit fixes verified (`55/55` tests + live browser check of fail-closed `APP_ACCESS_CODE` gate and `200 OK` HTML report download):
-  - Live mode now fails closed whenever `APP_ACCESS_CODE` is unset on Screen 1 and Screen 3.
-  - Cumulative session request budget (`session_model_calls_used`, `MAX_SESSION_MODEL_CALLS=25`) tracks all Screen 1, Screen 3, follow-up, reassessment, retry, and failed attempts via `prior_calls_used`.
-  - `_refresh_report_object()` recomputes `call_metrics`, `total_latency_ms`, `total_input_tokens`, `total_output_tokens`, `total_thought_tokens`, `estimated_paid_usd`, and `redaction_notices` after Screen 3 updates.
-  - `GeminiStructuredClient` and `MockStructuredClient` emit globally unique instance-tagged `call_id`s (`call_001_<tag>`).
-  - `cli_ingest.py --commit` and `evaluation/run_benchmark.py --prepare-snapshots` regenerate exact pinned held-out snapshots cleanly.
-  - `requirements.txt` pins exact tested dependency versions (`pydantic==2.14.4`, `httpx==0.29.0`, `pytest==9.2.0`, `google-genai==3.9.0`, `scikit-learn==1.10.0`, `streamlit==1.68.0`).
-- [x] Updated `README.md`, `docs/architecture.md`, `docs/limitations.md`, and packaged sanitized `outputs/milestone3_review_package.zip`.
+- [x] Executed full automated test suite after final application-wide quota guard & doc updates: **`56 passed in 5.06s`** (`outputs/pytest_results.txt`), including cross-session `@st.cache_resource` quota blocking.
+- [x] Verified complete live browser workflow (`pallets/itsdangerous`, `3` claims: `C1=supported`, `C2=contradicted`, `C3=insufficient_evidence`; pre-submission hidden rubric; `0/4 -> 3/4` reassessment; `7/7` unique `call_id`s across `3` client instances; `109.3s`, `27,292` tokens, `$0.0241`; `58,921`-byte JSON + `HTTP 200 OK` HTML download).
+- [x] Completed `README.md` (with Mermaid architecture & workflow diagrams), `docs/SUBMISSION_GUIDE.md` (demo script, reflection, Q&A, security summary, checklist), and sanitized `outputs/final_review_package.zip`.
 
 ## Benchmark Repositories Recorded (Held-Out Untouched During Development)
 1. **Development:** `dbader/schedule` (`MIT`, `master`, `82a43db1b938d8fdf60103bd41f329e06c8d3651`)

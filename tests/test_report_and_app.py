@@ -331,3 +331,120 @@ def test_app_cumulative_budget_unique_ids_and_report_telemetry_refresh(monkeypat
     next(b for b in at.button if "Submit Answer for Q1_F1" in b.label).click().run()
     assert any("budget reached" in e.value for e in at.error)
     assert at.session_state["session_model_calls_used"] == 6
+
+
+def test_app_wide_quota_blocks_second_browser_session(monkeypatch) -> None:
+    from types import SimpleNamespace
+    import streamlit as st
+    import core.evidence as evidence_mod
+    import core.ingestion as ingestion_mod
+    import core.llm as llm_mod
+    from core.evidence import extract_evidence
+    from core.ingestion import ExtractedArchive, FetchedRepository, RepoReference
+
+    st.cache_resource.clear()
+    monkeypatch.setenv("APP_ACCESS_CODE", "judge-pass-2026")
+    monkeypatch.setenv("GEMINI_API_KEY", "AQ.DummyKeyForAppTest1234567890abcdef")
+    monkeypatch.setenv("APP_MAX_MODEL_CALLS", "2")
+
+    inv, chunks = extract_evidence(
+        repo_full_name="org/quota-repo",
+        repo_url="https://github.com/org/quota-repo",
+        default_branch="main",
+        commit_sha="2" * 40,
+        license_spdx="MIT",
+        files={"app.py": "def fn():\n    return 42\n"},
+        files_discovered=1,
+        skipped_files=[],
+        partial_coverage=False,
+        initial_limitations=[],
+    )
+    eid = chunks[0].evidence_id
+    fake_fetched = FetchedRepository(
+        reference=RepoReference(owner="org", repo="quota-repo", canonical_url="https://github.com/org/quota-repo"),
+        default_branch="main",
+        commit_sha="2" * 40,
+        license_spdx="MIT",
+        archive=ExtractedArchive(files={"app.py": "def fn():\n    return 42\n"}, skipped_files=[], files_discovered=1, partial_coverage=False, limitations=[]),
+        network_requests=[],
+        api_calls_count=0,
+        redirects_count=0,
+        processing_time_seconds=0.01,
+    )
+    monkeypatch.setattr(ingestion_mod, "fetch_github_repository", lambda **kwargs: fake_fetched)
+    monkeypatch.setattr(evidence_mod, "extract_evidence", lambda **kwargs: (inv, chunks))
+
+    class _FakeInteractions:
+        def create(self, **kwargs):
+            schema_txt = json.dumps(kwargs.get("response_format", {}).get("schema", {}))
+            if "classification" in schema_txt:
+                payload = {
+                    "claim_id": "C1",
+                    "classification": "supported",
+                    "referenced_evidence_ids": [eid],
+                    "explanation": "Supported.",
+                    "missing_evidence": [],
+                    "limitations": [],
+                    "human_review_recommended": False,
+                }
+            else:
+                payload = {
+                    "questions": [
+                        {
+                            "question_id": "Q1",
+                            "related_claim_id": "C1",
+                            "relevant_evidence_ids": [eid],
+                            "technical_question": "What does fn return?",
+                            "assessment_objective": "Return value",
+                            "expected_answer_criteria": ["Returns 42"],
+                            "common_misconceptions": [],
+                            "provisional_rubric": [
+                                {"score": 0, "description": "0"},
+                                {"score": 2, "description": "2"},
+                                {"score": 4, "description": "4"},
+                            ],
+                        }
+                    ]
+                }
+            return SimpleNamespace(
+                output_text=json.dumps(payload),
+                usage=SimpleNamespace(total_input_tokens=50, total_output_tokens=20, total_thought_tokens=0, total_tokens=70),
+            )
+
+    orig_cls = llm_mod.GeminiStructuredClient
+
+    class _PatchedClient(orig_cls):
+        def __init__(self, config=None, api_key=None, sdk_client=None, prior_calls_used=0):
+            super().__init__(
+                config=config,
+                api_key=api_key,
+                sdk_client=SimpleNamespace(interactions=_FakeInteractions()),
+                prior_calls_used=prior_calls_used,
+            )
+
+    monkeypatch.setattr(llm_mod, "GeminiStructuredClient", _PatchedClient)
+
+    app_path = str(Path(__file__).resolve().parent.parent / "app.py")
+    # Session 1 consumes the 2 app-wide allowed calls (1 audit + 1 question)
+    at1 = AppTest.from_file(app_path, default_timeout=15).run()
+    at1.radio[0].set_value("Live Repository Analysis").run()
+    next(t for t in at1.text_input if t.label == "Public GitHub Repository URL").set_value("https://github.com/org/quota-repo")
+    next(t for t in at1.text_input if t.label == "Server Access Code").set_value("judge-pass-2026")
+    at1.slider[0].set_value(1).run()
+    next(t for t in at1.text_input if t.label == "Claim 1").set_value("fn returns 42.")
+    at1.checkbox[0].check().run()
+    next(b for b in at1.button if "Analyse Project" in b.label).click().run()
+    assert at1.session_state["session_model_calls_used"] == 2
+
+    # Fresh Session 2 has 0 session calls yet is STILL blocked by application-wide budget (2/2)!
+    at2 = AppTest.from_file(app_path, default_timeout=15).run()
+    assert at2.session_state["session_model_calls_used"] == 0
+    at2.radio[0].set_value("Live Repository Analysis").run()
+    next(t for t in at2.text_input if t.label == "Public GitHub Repository URL").set_value("https://github.com/org/quota-repo")
+    next(t for t in at2.text_input if t.label == "Server Access Code").set_value("judge-pass-2026")
+    at2.slider[0].set_value(1).run()
+    next(t for t in at2.text_input if t.label == "Claim 1").set_value("fn returns 42.")
+    at2.checkbox[0].check().run()
+    next(b for b in at2.button if "Analyse Project" in b.label).click().run()
+    assert any("Application-wide API request budget reached" in e.value for e in at2.error)
+    st.cache_resource.clear()

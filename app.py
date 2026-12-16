@@ -5,6 +5,7 @@ from __future__ import annotations
 import hmac
 import importlib.metadata
 import os
+import threading
 from pathlib import Path
 from typing import Any, Optional
 
@@ -32,6 +33,7 @@ from core.schemas import (
 DEMO_REPORT_PATH = Path(__file__).resolve().parent / "demo" / "cached_schedule_demo.json"
 MAX_LIVE_RUNS_PER_SESSION = 2
 MAX_SESSION_MODEL_CALLS = 25
+DEFAULT_APP_WIDE_MODEL_CALLS = 120
 
 SCREENS = [
     "1. Intake",
@@ -235,13 +237,36 @@ def _build_session_chunks_from_report(report: Milestone2Report) -> tuple[GlobalR
     raise RuntimeError("Live repository chunks are not loaded in session state.")
 
 
+@st.cache_resource
+def _get_app_wide_quota_state() -> dict[str, Any]:
+    """Process-wide (cross-session) counter and lock for application-wide abuse protection."""
+    return {"lock": threading.Lock(), "calls_used": 0}
+
+
+def _get_app_wide_budget() -> tuple[int, int]:
+    """Return (app_wide_calls_used, app_wide_max_calls)."""
+    raw = _read_server_secret("APP_MAX_MODEL_CALLS")
+    try:
+        cap = max(1, int(raw)) if raw else DEFAULT_APP_WIDE_MODEL_CALLS
+    except ValueError:
+        cap = DEFAULT_APP_WIDE_MODEL_CALLS
+    state = _get_app_wide_quota_state()
+    with state["lock"]:
+        used = int(state["calls_used"])
+    return used, cap
+
+
 def _make_live_client() -> GeminiStructuredClient:
-    """Create a live Gemini client seeded with cumulative session API request usage and cap."""
+    """Create a live Gemini client bounded by both session and application-wide budgets."""
     cfg = resolve_llm_config()
     cfg.timeout_seconds = max(45.0, float(cfg.timeout_seconds))
-    budget = int(st.session_state.get("session_call_budget", cfg.max_model_calls))
-    cfg.max_model_calls = budget
+    session_budget = int(st.session_state.get("session_call_budget", cfg.max_model_calls))
     prior_used = int(st.session_state.get("session_model_calls_used", 0))
+    session_rem = max(0, session_budget - prior_used)
+    app_used, app_cap = _get_app_wide_budget()
+    app_rem = max(0, app_cap - app_used)
+    allowed_more = min(session_rem, app_rem)
+    cfg.max_model_calls = max(1, prior_used + allowed_more)
     return GeminiStructuredClient(
         config=cfg,
         api_key=_read_server_secret("GEMINI_API_KEY"),
@@ -250,15 +275,21 @@ def _make_live_client() -> GeminiStructuredClient:
 
 
 def _commit_client_telemetry(client: GeminiStructuredClient) -> None:
-    """Persist cumulative API call count and report telemetry (including failed attempts & retries)."""
+    """Persist cumulative session & app-wide API call counts and report metrics (including failures/retries)."""
     st.session_state["session_model_calls_used"] = client.calls_used
     existing = list(st.session_state.get("report_call_metrics") or [])
     existing_ids = {m.call_id for m in existing}
+    new_count = 0
     for m in client.metrics:
         if m.call_id not in existing_ids:
             existing.append(m)
             existing_ids.add(m.call_id)
+            new_count += 1
     st.session_state["report_call_metrics"] = existing
+    if new_count:
+        state = _get_app_wide_quota_state()
+        with state["lock"]:
+            state["calls_used"] += new_count
 
 
 def _dedupe_redaction_notices(notices: list[RedactionNotice]) -> list[RedactionNotice]:
@@ -354,10 +385,11 @@ def _render_screen_1_intake() -> None:
                     help="Required on all deployments to prevent unauthorized Gemini API quota consumption.",
                 )
             if has_api_key and access_code_required:
+                app_used, app_cap = _get_app_wide_budget()
                 st.caption(
                     f"Server model: `{resolve_llm_config().model_id}` · "
                     f"Live runs: `{st.session_state['live_runs_count']}/{MAX_LIVE_RUNS_PER_SESSION}` · "
-                    f"API calls: `{used}/{budget}`"
+                    f"Session calls: `{used}/{budget}` · App-wide calls: `{app_used}/{app_cap}`"
                 )
             st.caption("Tip: Focus live demos on **2–3 technical claims** (~15–45s total).")
 
@@ -411,6 +443,12 @@ def _render_screen_1_intake() -> None:
                 used = int(st.session_state.get("session_model_calls_used", 0))
                 if used >= budget:
                     st.error(f"Cumulative session API request budget reached ({used}/{budget}).")
+                    return
+                app_used, app_cap = _get_app_wide_budget()
+                if app_used >= app_cap:
+                    st.error(
+                        f"Application-wide API request budget reached ({app_used}/{app_cap}). Use Cached Demonstration Mode."
+                    )
                     return
                 if st.session_state["live_runs_count"] >= MAX_LIVE_RUNS_PER_SESSION:
                     st.error(f"Session live-analysis limit reached ({MAX_LIVE_RUNS_PER_SESSION}). Use Cached Demonstration or restart session.")
@@ -627,6 +665,10 @@ def _render_question_card(q: TechnicalQuestion, is_demo: bool) -> None:
                     if used >= budget:
                         st.error(f"Cumulative session API request budget reached ({used}/{budget}).")
                         return
+                    app_used, app_cap = _get_app_wide_budget()
+                    if app_used >= app_cap:
+                        st.error(f"Application-wide API request budget reached ({app_used}/{app_cap}).")
+                        return
                     inv, chunks = _build_session_chunks_from_report(st.session_state["report"])
                     client = _make_live_client()
                     session = AssessmentSession(
@@ -713,6 +755,10 @@ def _render_question_card(q: TechnicalQuestion, is_demo: bool) -> None:
                             used = int(st.session_state.get("session_model_calls_used", 0))
                             if used >= budget:
                                 st.error(f"Cumulative session API request budget reached ({used}/{budget}).")
+                                return
+                            app_used, app_cap = _get_app_wide_budget()
+                            if app_used >= app_cap:
+                                st.error(f"Application-wide API request budget reached ({app_used}/{app_cap}).")
                                 return
                             inv, chunks = _build_session_chunks_from_report(st.session_state["report"])
                             client = _make_live_client()
