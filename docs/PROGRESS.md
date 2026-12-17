@@ -27,7 +27,8 @@
   - **B0 (Ungrounded LLM):** `5/12` accuracy (`0.4167`), Macro F1 `0.3111`, False-Supported `0.0`, Failures `0`, Avg Latency `20,712.15 ms`, Input Tokens `1,550`, Paid Est `$0.021164`.
   - **B1 (Naive Alphabetical Full-Context, 18K chars):** `5/12` accuracy (`0.4167`), Macro F1 `0.3443`, False-Supported `0.0` (`1` false contradiction on `H_FA_6`), Citation Validity `1.0`, Failures `0`, Avg Latency `19,335.14 ms`, Input Tokens `70,784`, Paid Est `$0.048464`.
   - **S1 (Project Evidence Lab):** **`12/12` accuracy (`1.0000`)**, **Macro F1 `1.0000`**, False-Supported `0.0`, Structural Citation Validity `1.0`, Retrieval Recall@5 `0.95` (`100%` human-confirmed semantic relevance across all `11` cited IDs), Failures `0`, Avg Latency `28,349.06 ms`, Input Tokens `49,457` (`30.1%` fewer than B1), Paid Est `$0.034589` (`28.6%` cheaper than B1).
-- [x] Executed full automated test suite after final application-wide quota guard & doc updates: **`56 passed in 5.06s`** (`outputs/pytest_results.txt`), including cross-session `@st.cache_resource` quota blocking.
+- [x] Executed full automated test suite after all final security, `0/4` HTML formatting, and submission doc reconciliations: **`59 passed in 4.88s+`** (`outputs/pytest_results.txt`).
+- [x] Pushed clean repository to GitHub (`https://github.com/ashisharadhya/-project-evidence-lab`, `main`).
 - [x] Verified complete live browser workflow (`pallets/itsdangerous`, `3` claims: `C1=supported`, `C2=contradicted`, `C3=insufficient_evidence`; pre-submission hidden rubric; `0/4 -> 3/4` reassessment; `7/7` unique `call_id`s across `3` client instances; `109.3s`, `27,292` tokens, `$0.0241`; `58,921`-byte JSON + `HTTP 200 OK` HTML download).
 - [x] Completed `README.md` (with Mermaid architecture & workflow diagrams), `docs/SUBMISSION_GUIDE.md` (demo script, reflection, Q&A, security summary, checklist), and sanitized `outputs/final_review_package.zip`.
 

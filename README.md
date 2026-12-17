@@ -61,7 +61,7 @@ flowchart LR
 | AI SDK & Model | `google-genai==3.9.0` (`interactions.create`, `gemini-3.5-flash-lite`, `thinking_level="medium"`) |
 | HTTP & Archive | `httpx==0.29.0` + stdlib `zipfile`, `ast`, `tomllib` |
 | Hybrid Retrieval | `scikit-learn==1.10.0` (TF-IDF) + AST symbol/alias signals |
-| Verification | `pytest==9.2.0` (`56` automated tests) |
+| Verification | `pytest==9.2.0` (`59` automated tests) |
 
 ---
 
@@ -87,7 +87,7 @@ Create a gitignored `.env` (see [`.env.example`](.env.example)) or Streamlit Clo
 
 ### Run Automated Tests & Launch UI
 ```bash
-# Run full automated test suite (56 tests)
+# Run full automated test suite (59 tests)
 .venv/bin/pytest -v
 
 # Launch 4-screen Streamlit interface

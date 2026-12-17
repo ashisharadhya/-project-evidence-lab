@@ -29,7 +29,7 @@
 
 ## 4. Builder Reflection
 - **Key Architectural Decisions:** Separated deterministic software engineering (in-memory ZIP limits, AST symbol inventory, snapshot/index fingerprinting, structural citation validation) from bounded AI reasoning (`gemini-3.5-flash-lite` structured JSON outputs with tool execution disabled). Replaced naive full-context packing with hybrid TF-IDF + AST symbol/alias retrieval.
-- **Challenges & Fixes:** Initial candidate Gemini 4/3.8 preview identifiers timed out or returned `503 UNAVAILABLE` during live API probing, resolved cleanly via systematic smoke testing and keeping `MODEL_ID` configurable (`gemini-3.5-flash-lite`). Independent adversarial reviews caught repair-prompt context gaps, pre-truncation ID tracking, telemetry gaps in `_refresh_report_object()`, fail-open behavior when `APP_ACCESS_CODE` was unset, and session-only vs. process-wide quotas—each fixed and covered by regression tests (`56 passed`).
+- **Challenges & Fixes:** Initial candidate Gemini 4/3.8 preview identifiers timed out or returned `503 UNAVAILABLE` during live API probing, resolved cleanly via systematic smoke testing and keeping `MODEL_ID` configurable (`gemini-3.5-flash-lite`). Independent adversarial reviews caught repair-prompt context gaps, pre-truncation ID tracking, telemetry gaps in `_refresh_report_object()`, fail-open behavior when `APP_ACCESS_CODE` was unset, session-only vs. process-wide quotas, and HTML `0/4` score display formatting—each fixed and covered by regression tests (`59 passed`).
 - **Lessons Learned & Future Improvements:** Structural citation validation guarantees traceability to supplied chunks but not semantic truth; small held-out benchmarks quantify baseline gains (`12/12` vs `5/12`) without proving classroom efficacy. Future work includes multi-language AST parsers (TypeScript/Java), opt-in mentor validation trials, and persistent institutional audit logs.
 
 ## 5. Technical Interview Q&A Prep (Concise Answers)
@@ -45,15 +45,14 @@
    No—by explicit design. Static repository inspection cannot establish who typed the code, and rubrics are unvalidated formative aids requiring human mentor review.
 
 ## 6. Security Audit Summary
-- Git history & tracked file regex scan (`31` tracked files): zero real credentials committed; `.env`, `.streamlit/secrets.toml`, `.venv/`, `outputs/` excluded via `.gitignore`.
+- Git history & tracked file regex scan (`45` tracked files): zero real credentials committed; `.env`, `.streamlit/secrets.toml`, `.venv/`, `.pytest_cache/`, raw repo dumps, and `.zip` archives excluded via `.gitignore`.
 - **Fail-closed live gate & single-process quota limits:** `ENABLE_LIVE_INFERENCE=false` by default (public deployment runs Cached Demonstration Mode only); `APP_ACCESS_CODE` fail-closed check + atomic `@st.cache_resource` single-process slot reservation (`120` calls) + per-session (`25` calls) + unique instance-tagged `call_id`s verified by automated tests. Process-level memory does not coordinate across multiple workers or survive restarts.
 - In-memory ZIP bounds (`15 MB` compressed / `30 MB` uncompressed / `150` files), zip-slip & symlink rejection, approved HTTPS GitHub hosts (`follow_redirects=False`), disabled model tools, regex boundary secret redaction, and XSS-escaped HTML exports.
 
 ## 7. Final Submission Checklist
-- [x] `56/56` automated tests passing after final edits (`outputs/pytest_results.txt`)
-- [x] Live browser QA completed across all 4 screens (`pallets/itsdangerous` + Cached Demo + downloads)
-- [x] Clean local commit on `main` (`README.md`, `docs/`, `core/`, `app.py`, `tests/`, `evaluation/`, `demo/`, `requirements.txt`)
-- [ ] **Personal acceptance walkthrough** on `http://localhost:8501` (User)
-- [ ] **Approve & push** to public GitHub repo `project-evidence-lab` (User + Auth)
-- [ ] **Deploy & set Secrets** on Streamlit Community Cloud + verify deployed public URL (User + Auth)
-- [ ] **Record 90–120s demo video** & submit on Atrisi portal (User)
+- [x] `59/59` automated tests passing (`outputs/pytest_results.txt`)
+- [x] Live browser QA & personal live acceptance walkthrough completed (`pallets/itsdangerous` + Cached Demo + HTML/JSON downloads)
+- [x] Pushed clean repository to GitHub (`https://github.com/ashisharadhya/-project-evidence-lab`, `main`)
+- [ ] **Update GitHub About** (Description, deployed URL, topics)
+- [ ] **Deploy & verify cached-only app** on Streamlit Community Cloud (`main` → `app.py`, `ENABLE_LIVE_INFERENCE = false`, no `GEMINI_API_KEY`)
+- [ ] **Record 90–120s demo video** (transparently edited live footage + Cached Demo) & submit on Atrisi portal (User)

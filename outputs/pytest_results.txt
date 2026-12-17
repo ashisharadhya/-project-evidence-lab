@@ -67,4 +67,4 @@ tests/test_report_and_app.py::test_live_analysis_fails_closed_when_public_live_d
 tests/test_report_and_app.py::test_concurrent_slot_reservation_prevents_oversubscription PASSED [ 98%]
 tests/test_report_and_app.py::test_html_report_displays_zero_initial_reassessment_score PASSED [100%]
 
-============================== 59 passed in 4.88s ==============================
+============================== 59 passed in 5.25s ==============================

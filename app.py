@@ -378,7 +378,9 @@ def _render_screen_1_intake() -> None:
         entered_code = ""
         if mode_choice == "Cached Demonstration":
             st.info(
-                "Loads the pre-computed `dbader/schedule` evidence trace (`5` claims, `3` questions, evaluation & follow-up) with zero API spend."
+                "**Cached Demonstration Mode (Default):** Uses precomputed Gemini inference and source evidence for "
+                "`dbader/schedule` (`5` claims, `3` questions, evaluation & follow-up) with zero API spend. "
+                "Live inference is disabled publicly by default (`ENABLE_LIVE_INFERENCE=false`); live Gemini workflows have been verified locally."
             )
             if st.button("Load Cached Demonstration", type="primary", use_container_width=True):
                 _load_cached_demo_into_state()
